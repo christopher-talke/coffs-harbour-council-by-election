@@ -23,19 +23,22 @@ button.mark{font:750 var(--cf-t-h2)/1 var(--cf-sans);color:var(--cf-ink);cursor:
 button.mark:hover{box-shadow:var(--cf-lift)}
 .tray-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cf-s2) var(--cf-s3);padding:var(--cf-s3) 0;border-bottom:1px solid var(--cf-line);position:sticky;top:0;z-index:4;background:var(--cf-paper)}
 button.mark:empty{border-style:dashed;border-color:var(--cf-line-mid)}
-button.mark:not(:empty){background:var(--cf-paper)}
+button.mark:not(:empty){background:var(--cf-paper);border-style:solid;border-color:var(--cf-line-strong);box-shadow:var(--cf-lift);transform:rotate(var(--r,0deg))}
+button.mark.stuck{animation:stick .28s cubic-bezier(.2,1.3,.4,1)}
+@keyframes stick{0%{transform:scale(1.35) rotate(calc(var(--r,0deg) - 8deg));box-shadow:0 14px 28px rgba(60,40,0,.22)}100%{transform:scale(1) rotate(var(--r,0deg))}}
 button.mark:empty::after{content:"?";color:var(--cf-soft);font-size:var(--cf-t-body);display:inline-block;animation:qwig 4.2s ease-in-out infinite}
 .ballot>li:nth-child(2) button.mark::after{animation-delay:.7s}.ballot>li:nth-child(3) button.mark::after{animation-delay:1.4s}.ballot>li:nth-child(4) button.mark::after{animation-delay:2.1s}.ballot>li:nth-child(5) button.mark::after{animation-delay:2.8s}
 @keyframes qwig{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-9deg)}92%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}98%{transform:rotate(2deg)}}
 .rp-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.12)}
 .rp{position:fixed;z-index:61;width:0;height:0}
-.rp button{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid var(--cf-line-strong);background:var(--cf-paper);color:var(--cf-ink);font:750 var(--cf-t-body)/1 var(--cf-sans);font-variant-numeric:tabular-nums;box-shadow:var(--cf-lift);cursor:pointer;transform:translate(0,0) scale(.4);opacity:0;transition:transform .22s cubic-bezier(.2,1.4,.4,1),opacity .15s}
-.rp.open button{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
+.rp button{position:absolute;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:var(--cf-r-sm);border:2px solid var(--cf-line-strong);background:var(--cf-paper);color:var(--cf-ink);font:750 var(--cf-t-body)/1 var(--cf-sans);font-variant-numeric:tabular-nums;box-shadow:var(--cf-lift);cursor:pointer;transform:translate(0,0) scale(.4);opacity:0;transition:transform .22s cubic-bezier(.2,1.4,.4,1),opacity .15s}
+.rp.open button{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r,0deg)) scale(1)}
+.rp.open button:hover{transform:translate(var(--x),var(--y)) rotate(0deg) scale(1.08)}
 .rp button.used{color:var(--cf-soft);border-style:dashed}
 .rp button[aria-pressed="true"]{background:var(--cf-solid);color:var(--cf-on-solid);border-color:var(--cf-solid)}
-.rp button.rp-x{width:36px;height:36px;margin:-18px 0 0 -18px;font-size:var(--cf-t-small)}
+.rp button.rp-x{width:44px;height:44px;margin:-22px 0 0 -22px;font-size:var(--cf-t-tiny);box-shadow:none;border-style:dashed}
 .rp button:focus-visible{outline:3px solid var(--cf-ink);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){button.mark:empty::after{animation:none}.rp button{transition:none}}
+@media (prefers-reduced-motion:reduce){button.mark:empty::after,button.mark.stuck{animation:none}.rp button{transition:none}}
 .tray-row>.cf-small{flex:1 1 260px}
 .ballot>li{align-items:flex-start;padding:var(--cf-s4) 0}
 .cname{display:flex;align-items:center;gap:var(--cf-s2);flex-wrap:wrap}
@@ -272,7 +275,8 @@ function paintMarks(){
   document.querySelectorAll("button.mark").forEach(b=>{const n=marks[b.dataset.box];b.textContent=n||"";b.setAttribute("aria-label",`Square for ${byId[b.dataset.box].name}${n?`, marked ${n}`:", empty"}. Choose a number`)});
   store.set("coffs-marks",marks);
 }
-function place(slug,n){ for(const k in marks) if(marks[k]===n) delete marks[k]; marks[slug]=n; paintMarks(); }
+function place(slug,n){ for(const k in marks) if(marks[k]===n) delete marks[k]; marks[slug]=n; paintMarks();
+  const b=document.querySelector(`button.mark[data-box="${slug}"]`); if(b){ b.classList.remove("stuck"); void b.offsetWidth; b.classList.add("stuck"); } }
 let rp=null;
 function closePicker(focusBox){ if(!rp) return; const {back,ring,box}=rp; rp=null; ring.classList.remove("open"); back.remove(); setTimeout(()=>ring.remove(),180); if(focusBox) box.focus(); }
 function openPicker(box){
@@ -286,7 +290,7 @@ function openPicker(box){
   const full=bx>=need&&bx<=innerWidth-need, dir=bx<innerWidth/2?1:-1, span=200*Math.PI/180;
   const ang=n=>full? -Math.PI/2+(n-1)*2*Math.PI/N : (dir>0?0:Math.PI)+dir*(-span/2+(n-1)*span/(N-1));
   for(let n=1;n<=N;n++){ const a=ang(n);
-    h+=`<button type="button" data-n="${n}" class="${used.has(n)&&cur!==n?"used":""}" aria-pressed="${cur===n}" aria-label="${n}${used.has(n)&&cur!==n?", moves it from another square":""}" style="--x:${Math.round(Math.cos(a)*R)}px;--y:${Math.round(Math.sin(a)*R)}px;transition-delay:${(n-1)*25}ms">${n}</button>`; }
+    h+=`<button type="button" data-n="${n}" class="${used.has(n)&&cur!==n?"used":""}" aria-pressed="${cur===n}" aria-label="${n}${used.has(n)&&cur!==n?", moves it from another square":""}" style="--x:${Math.round(Math.cos(a)*R)}px;--y:${Math.round(Math.sin(a)*R)}px;--r:${[-3,2,-2,3,-1,2,-3,1,-2][n-1]}deg;transition-delay:${(n-1)*25}ms">${n}</button>`; }
   h+=`<button type="button" class="rp-x" data-n="0" aria-label="${cur?"Clear this square":"Close"}" style="--x:0px;--y:0px">${cur?"Clear":"✕"}</button>`;
   ring.innerHTML=h; document.body.append(back,ring);
   rp={back,ring,box}; placeRing();
@@ -309,7 +313,7 @@ function placeRing(){ if(!rp) return; const r=rp.box.getBoundingClientRect(), pa
   rp.ring.style.top=Math.min(Math.max(r.top+r.height/2,pad),innerHeight-pad)+"px"; }
 addEventListener("scroll",placeRing,{passive:true});
 addEventListener("resize",placeRing);
-document.querySelectorAll("button.mark").forEach(b=>{b.setAttribute("aria-haspopup","dialog"); b.onclick=()=>openPicker(b);});
+document.querySelectorAll("button.mark").forEach((b,i)=>{b.setAttribute("aria-haspopup","dialog"); b.style.setProperty("--r",[-2,1.5,-1,2,-1.5,1][i%6]+"deg"); b.onclick=()=>openPicker(b);});
 document.getElementById("clearMarks").onclick=()=>{marks={};paintMarks();};
 paintMarks();
 
