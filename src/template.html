@@ -80,7 +80,7 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
 .stance .who{font-weight:700;font-size:var(--cf-t-small)}
 .stance .none{color:var(--cf-soft)}
 /* matcher */
-.mt{display:grid;gap:var(--cf-s4)}
+.mt{display:grid;gap:var(--cf-s4);overflow-anchor:none}
 .row{display:flex;gap:var(--cf-s2);flex-wrap:wrap;align-items:center}
 .stmt{border:1px solid var(--cf-line-mid);border-radius:var(--cf-r-sm);padding:var(--cf-s3) var(--cf-s4);display:grid;gap:var(--cf-s2);background:var(--cf-paper)}
 .stmt p{margin:0}
@@ -316,6 +316,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function phases(){}
 let inMatch=true;
 
+function toTop(){ const r=M.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.4) window.scrollTo({top:window.scrollY+r.top-12,behavior:"instant"}); }
 function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
 function start(){
   const saved = store.get("coffs-last",null);
@@ -335,12 +336,12 @@ function render(){
         <li><span class="cf-count">3</span><span class="cf-grow">See who you lined up with<span class="cf-meta">Names, sources and who said what are revealed at the end</span></span></li>
       </ul>
       <div class="nav"><span class="cf-small cf-soft" style="align-self:center">7 questions · about 3 minutes</span><button class="cf-btn cf-btn--main" id="begin">Start the questions</button></div>`;
-    document.getElementById("begin").onclick=()=>{S.step=0;render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+    document.getElementById("begin").onclick=()=>{S.step=0;render();toTop()};
     return;
   }
   const iss=issues[S.step], order=S.order[iss.id], w=S.weights[iss.id], L="ABCDE";
   const missing=5-order.length;
-  M.innerHTML = `<div class="row" style="justify-content:space-between"><span class="cf-label">Question ${S.step+1} of ${issues.length}</span><span class="cf-small cf-soft">${Object.keys(S.votes).length} rated</span></div>
+  M.innerHTML = `<div class="row" style="justify-content:space-between"><span class="cf-label">Question ${S.step+1} of ${issues.length}</span><span class="cf-small cf-soft" id="ratedCount">${Object.keys(S.votes).length} rated</span></div>
    <div class="cf-meter"><i style="width:${S.step/issues.length*100}%"></i></div>
    <div><h3 class="cf-h2">${esc(iss.title)}</h3><p class="cf-soft cf-small" style="margin:var(--cf-s1) 0 0">${esc(iss.prompt)}</p></div>
    <div class="row"><span class="cf-small" style="font-weight:650">How much does this matter to you?</span>
@@ -350,10 +351,14 @@ function render(){
      <span class="cf-seg" role="group" aria-label="Your view on candidate ${L[i]}">${[[2,"Agree"],[0,"Unsure"],[-2,"Disagree"]].map(([val,l])=>`<button data-k="${k}" data-v="${val}" aria-pressed="${v===val}">${l}</button>`).join("")}</span></div>`}).join("")}
    ${missing&&w?`<p class="cf-small cf-soft" style="margin:0">Could not find a public statement on this from ${missing} candidate${missing>1?"s":""} at this time.</p>`:""}
    <div class="nav"><button class="cf-btn" id="back">Back</button><button class="cf-btn cf-btn--main" id="next" ${w===undefined?"disabled":""}>${S.step===issues.length-1?"See my result":"Next issue"}</button></div>`;
-  M.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.weights[iss.id]=+b.dataset.w;render()});
-  M.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.votes[b.dataset.k]=+b.dataset.v;render()});
-  document.getElementById("back").onclick=()=>{S.step--;render()};
-  document.getElementById("next").onclick=()=>{S.step++;render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+  M.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const y=window.scrollY;S.weights[iss.id]=+b.dataset.w;render();window.scrollTo({top:y,behavior:"instant"})});
+  M.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+    S.votes[b.dataset.k]=+b.dataset.v;
+    b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    const rc=document.getElementById("ratedCount"); if(rc) rc.textContent=`${Object.keys(S.votes).length} rated`;
+  });
+  document.getElementById("back").onclick=()=>{S.step--;render();toTop()};
+  document.getElementById("next").onclick=()=>{S.step++;render();toTop()};
 }
 function score(st){
   const r=Object.fromEntries(C.map(c=>[c.slug,{got:0,max:0,n:0}]));
@@ -377,7 +382,7 @@ function results(){
      `<li>${av(byId[c.cand],true)}<div class="cf-grow"><b>${esc(byId[c.cand].name)}</b> <span class="cf-tag">${words[S.votes[k]]}</span><span class="cf-meta">${esc(c.text)} ${src(c.url||(byId[c.cand].issues[c.issue]?.urls||[])[0],"source")}</span></div></li>`).join("")}</ul></details>
    <div class="nav"><button class="cf-btn" id="redo">Change answers</button><button class="cf-btn cf-btn--main" id="again">Start again</button></div>`;
   document.getElementById("redo").onclick=()=>{S.step=0;render()};
-  document.getElementById("again").onclick=()=>{store.set("coffs-last",null);fresh();render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+  document.getElementById("again").onclick=()=>{store.set("coffs-last",null);fresh();render();toTop()};
 }
 start();
 </script>
