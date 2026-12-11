@@ -4,7 +4,7 @@ R = pathlib.Path(__file__).parent
 
 # Required if published publicly during the election period: name and street address (no PO box).
 # Cloudflare Worker URL for the corrections form (see worker/). Empty = show the GitHub link instead.
-CORRECTIONS_ENDPOINT = ""
+CORRECTIONS_ENDPOINT = "https://coffs-corrections.talke.workers.dev"
 
 AUTHORISATION = "Authorised by Christopher Talke Buscaino, 5 Broadwater Street, Sandy Beach NSW 2450."  # e.g. "Authorised by Jane Citizen, 1 Example St, Coffs Harbour NSW 2450."
 order = ["rose", "johnston", "fox", "towells", "obrien"]

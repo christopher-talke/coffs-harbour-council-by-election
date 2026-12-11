@@ -717,7 +717,7 @@ function bindTray(){
 paintMarks();
 
 /* corrections form: only shown when the Worker endpoint is set at build time */
-const ENDPOINT = "";
+const ENDPOINT = "https://coffs-corrections.talke.workers.dev";
 if (ENDPOINT) {
   const T=["Correction","Missing information","Out of date","Other"];
   const SEC=["General",...C.map(c=>c.name),"Council governance","Jetty Foreshores","City centre after the bypass","Housing","Water, roads and infrastructure","Rates, finances and parking","Quiz","Methodology"];
