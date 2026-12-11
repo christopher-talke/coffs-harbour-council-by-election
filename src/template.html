@@ -7,13 +7,9 @@
 <style>/*CAMPFIRE*/</style>
 <style>
 /* page glue: --cf- tokens only */
-.privacy{font-size:var(--cf-t-small);font-weight:600;padding:var(--cf-s3) var(--cf-s4);line-height:1.45}
-.privacy b{font-size:var(--cf-t-body);margin-right:var(--cf-s1)}
-.privacy span{display:block;font-weight:500;font-size:var(--cf-t-tiny);opacity:.8;margin-top:2px}
 .page{max-width:880px;margin:0 auto;padding:0 var(--cf-s4) var(--cf-s6)}
 .head{text-align:center;padding:var(--cf-s6) 0 var(--cf-s4);display:grid;gap:var(--cf-s3);justify-items:center}
 .head p{margin:0;color:var(--cf-soft)}
-.cf-phases{margin:var(--cf-s2) 0 var(--cf-s5)}
 .sec{margin-top:var(--cf-s6);scroll-margin-top:var(--cf-s6)}
 .sec>header{display:flex;align-items:baseline;justify-content:space-between;gap:var(--cf-s3);margin-bottom:var(--cf-s2)}
 .sec>p{margin:0 0 var(--cf-s4);color:var(--cf-soft);font-size:var(--cf-t-small)}
@@ -90,13 +86,11 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
 .note{margin-top:var(--cf-s4)}
 .foot{margin-top:var(--cf-s6);color:var(--cf-soft);font-size:var(--cf-t-tiny);text-align:left}
 .foot+.foot{margin-top:var(--cf-s1)}
-@media (max-width:600px){.tray-row .hint{display:none}.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.tray .cf-chip{min-width:36px;min-height:32px}.tray{gap:6px}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.cf-bar .cf-nav{display:none}.head{padding-top:var(--cf-s5)}}
+@media (max-width:600px){.tray-row .hint{display:none}.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.tray .cf-chip{min-width:36px;min-height:32px}.tray{gap:6px}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.head{padding-top:var(--cf-s5)}}
 </style></head>
 <body class="cf">
-<div class="cf-strip privacy" role="note"><b>This site collects nothing about you.</b> No analytics, no tracking, no cookies, no sign-up. It's for information only, and your quiz answers never leave your device.<span>GitHub, which hosts this page, keeps its own standard server logs.</span></div>
 <div class="cf-bar">
   <nav class="cf-nav"><a href="#match">Your match</a><a href="#ballot">Candidates</a><a href="#issues">Issues</a></nav>
-  <div class="cf-push"><span class="cf-seg" role="group" aria-label="Theme"><button data-theme-set="day" aria-pressed="true">Day</button><button data-theme-set="night" aria-pressed="false">Night</button></span></div>
 </div>
 
 <main class="page">
@@ -106,7 +100,6 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
     <p>Collated information about candidates and issues, all info linked from sources and double checked.</p>
     <span id="ball"></span>
   </div>
-  <div class="cf-phases" id="phases"></div>
 
   <section class="sec" id="match">
     <header><h2 class="cf-h2">Find your match</h2></header>
@@ -136,7 +129,7 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
 
 
 
-  <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. Your answers stay in this browser.</p>
+  <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. No analytics, tracking or cookies. Your quiz answers and practice ballot stay in this browser. GitHub, which hosts this page, keeps its own standard server logs.</p>
   <!--AUTH-->
 </main>
 
@@ -153,10 +146,6 @@ const av = (c,s) => `<span class="cf-av av-n${s?" cf-av--s":""}" aria-hidden="tr
 const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
                set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-/* theme: day by default, night only from the switch, remembered */
-function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.themeSet===t));store.set("coffs-theme",t)}
-document.querySelectorAll("[data-theme-set]").forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
-setTheme(store.get("coffs-theme","day"));
 
 /* the ball: before 6pm on election day it's the viewer's move */
 (function(){
@@ -268,13 +257,8 @@ const issues = B.issues.filter(i=>B.cards.some(c=>c.issue===i.id));
 const M = document.getElementById("matcher");
 let S = null;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function phases(stage){
-  const names=["Questions","Result","Candidates","Issues"];
-  document.getElementById("phases").innerHTML = names.map((n,i)=>`<span class="${i===stage?"is-now":(i<stage&&i<2)?"is-done":""}">${(i<stage&&i<2)?"✓ ":""}${n}</span>`).join("");
-}
+function phases(){}
 let inMatch=true;
-const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ if(e.target.id==="match") phases(S&&S.step>=issues.length?1:0); else phases({ballot:2,issues:3}[e.target.id]); }}),{threshold:.25});
-["match","ballot","issues"].forEach(id=>io.observe(document.getElementById(id)));
 
 function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
 function start(){
