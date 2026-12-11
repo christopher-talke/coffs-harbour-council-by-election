@@ -63,6 +63,7 @@ q{quotes:"\201C" "\201D"}
 a.src{font-size:var(--cf-t-tiny);white-space:nowrap;margin-left:var(--cf-s1)}
 /* issues */
 .issues{display:grid;gap:var(--cf-s3)}
+.meth{padding-top:var(--cf-s1);padding-bottom:var(--cf-s1)}
 details.issue>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--cf-s3)}
 details.issue>summary::-webkit-details-marker{display:none}
 details.issue>summary .cf-h3::before{content:"+ ";color:var(--cf-soft)}
@@ -88,7 +89,7 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
 </style></head>
 <body class="cf">
 <div class="cf-bar">
-  <nav class="cf-nav"><a href="#match">Your match</a><a href="#ballot">Candidates</a><a href="#issues">Issues</a></nav>
+  <nav class="cf-nav"><a href="#match">Your match</a><a href="#ballot">Candidates</a><a href="#issues">Issues</a><a href="#method">Methodology</a></nav>
 </div>
 
 <main class="page">
@@ -125,6 +126,29 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
   </section>
 
 
+
+  <section class="sec" id="method">
+    <header><h2 class="cf-h2">Methodology</h2></header>
+    <p>How the information on this page was gathered, checked and cut down.</p>
+    <div class="cf-card meth">
+      <section class="pf"><h4 class="cf-label">1. Gathering public information</h4>
+        <p>Only publicly available sources were used: the NSW Electoral Commission's candidate information sheets and election notices, the City of Coffs Harbour's media releases, candidates' own websites and public campaign pages on Facebook and Instagram, local media (Coffs Coast News Of The Area, The Mid North Coaster) and the Shire Bosses candidate questionnaire. No private groups, private messages or locked accounts were accessed.</p>
+        <p>Artificial intelligence research tools were used to search these public sources and collate what they found into notes by candidate and by issue. Every item in those notes carried a link back to where it came from.</p></section>
+      <section class="pf"><h4 class="cf-label">2. Sorting and summarising</h4>
+        <p>Each candidate's material was reviewed separately, with the help of artificial intelligence, and sorted into three groups: <b>published</b> (a candidate's own public words or actions, an official record, or a local media report, with a link), <b>flagged</b> (credible but not confirmed, such as a summary of a video with no exact wording, or a single unconfirmed source), and <b>excluded</b>. Only published items appear on this page.</p>
+        <p>Words in quotation marks were copied exactly from a candidate's own post, graphic or website, or from a news report. Everything else is a summary and is labelled as one.</p></section>
+      <section class="pf"><h4 class="cf-label">3. Removing irrelevant personal information</h4>
+        <p>Information about a candidate's private life was stripped out, even where it was public: home and business addresses, phone numbers and emails, business registry numbers, family members, religious roles that aren't part of their campaign, sporting results and similar details. Nothing was inferred from what candidates like, follow or share, or from who they interact with online. Comments and allegations made by other people about candidates were left out.</p></section>
+      <section class="pf"><h4 class="cf-label">4. Checking</h4>
+        <p>Key facts were checked directly against the original sources, including the election dates and the Shire Bosses questionnaire. A separate artificial intelligence review then compared every sentence on this page against the research notes, looking for claims without a source, quotes that weren't exact, and any candidate being treated differently from the others. Problems it found were fixed or removed. Items that couldn't be checked were held back. The page was reviewed manually before publishing.</p></section>
+      <section class="pf"><h4 class="cf-label">5. Building the page</h4>
+        <p>Scripts turn the checked information into this page, so every candidate is shown in the same format, with the same issues, and with "No public statement" wherever nothing was found. Candidates are shown in ballot paper order, and the circles beside their names are the same neutral outline for everyone so nothing reads as a party colour.</p></section>
+      <section class="pf"><h4 class="cf-label">6. The quiz</h4>
+        <p>The quiz uses the same published statements, rewritten without names, pronouns or 2024-only positions, and shuffled as candidates A to E. Your result is how much you agreed with each candidate's statements, weighted by how much you said each issue matters. 50% is neutral. It runs entirely in your browser.</p></section>
+      <section class="pf"><h4 class="cf-label">Limitations</h4>
+        <p>Candidates have said very different amounts in public, and some positions come only from short videos. "No public statement" means none was found in the sources searched, not that a candidate has no view. Something said in person, in print or late in the campaign may have been missed. This page does not recommend how to vote.</p></section>
+    </div>
+  </section>
 
   <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. No analytics, tracking or cookies. Your quiz answers and practice ballot stay in this browser. GitHub, which hosts this page, keeps its own standard server logs.</p>
   <!--AUTH-->
