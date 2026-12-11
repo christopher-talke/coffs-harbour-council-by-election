@@ -304,6 +304,7 @@ paintMarks();
 
 /* corrections form: only shown when the Worker endpoint is set at build time */
 const ENDPOINT = /*ENDPOINT*/"";
+const NEED_EMAIL = /*NEED_EMAIL*/false;
 if (ENDPOINT) {
   const T=["Correction","Missing information","Out of date","Other"];
   const SEC=["General",...C.map(c=>c.name),"Council governance","Jetty Foreshores","City centre after the bypass","Housing","Water, roads and infrastructure","Rates, finances and parking","Quiz","Methodology"];
@@ -313,15 +314,15 @@ if (ENDPOINT) {
       <label class="cf-field">About<select class="cf-input" name="section">${SEC.map(t=>`<option>${esc(t)}</option>`).join("")}</select></label></div>
     <label class="cf-field">What's wrong or missing?<textarea class="cf-input" name="message" maxlength="2000" required></textarea></label>
     <label class="cf-field">Source link <span class="cf-hint">Optional, but it helps</span><input class="cf-input" name="source" type="url" placeholder="https://"></label>
-    <label class="cf-field">Your email <span class="cf-hint">Required, never published</span><input class="cf-input" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+${NEED_EMAIL?`<label class="cf-field">Your email <span class="cf-hint">Required, never published</span><input class="cf-input" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>`:""}
     <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <p class="cf-small cf-soft" style="margin:0">Your email is kept privately for 90 days so a correction can be followed up, and is never posted. Everything else you send is posted publicly as an issue on GitHub, so don't put your name or contact details in the message.</p>
+    <p class="cf-small cf-soft" style="margin:0">${NEED_EMAIL?"Your email is kept privately for 90 days so a correction can be followed up, and is never posted. Everything else you send is posted publicly as an issue on GitHub, so don't put your name or contact details in the message.":"What you send is posted publicly as an issue on GitHub. Don't include your name, contact details or anything personal."}</p>
     <div class="nav"><span class="cf-small" id="corrMsg" aria-live="polite"></span><button class="cf-btn cf-btn--sm" type="submit" id="corrBtn">Send correction</button></div></form>`;
   const form=document.getElementById("corrForm"), msg=document.getElementById("corrMsg"), btn=document.getElementById("corrBtn");
   form.onsubmit=async e=>{
     e.preventDefault(); const data=Object.fromEntries(new FormData(form));
     if((data.message||"").trim().length<10){ msg.textContent="Please describe the problem in a sentence or two."; return; }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((data.email||"").trim())){ msg.textContent="Please enter a valid email address."; return; }
+    if(NEED_EMAIL&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((data.email||"").trim())){ msg.textContent="Please enter a valid email address."; return; }
     btn.disabled=true; msg.textContent="Sending…";
     try{
       const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
