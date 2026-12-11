@@ -4,7 +4,7 @@
 // Does not log IP addresses or request bodies.
 
 const REPO = "christopher-talke/coffs-harbour-council-by-election";
-const ORIGIN = "https://coffs-by-election-2026.pages.dev";
+const ORIGIN = "https://coffs-by-election.talke.dev";
 
 const KEEP_SECONDS = 90 * 24 * 60 * 60;
 const EMAIL_RE = /^[^\s@<>()\[\],;:"]+@[^\s@<>()\[\],;:"]+\.[^\s@<>()\[\],;:"]{2,}$/;

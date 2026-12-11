@@ -1,6 +1,6 @@
 # Coffs Harbour council by-election 2026: candidate guide
 
-Live site: https://coffs-by-election-2026.pages.dev/ (the GitHub Pages address redirects there).
+Live site: https://coffs-by-election.talke.dev/ (the GitHub Pages address redirects there).
 
 A neutral, sourced guide to the five candidates in the City of Coffs Harbour council by-election (Saturday 12 December 2026), with a blind "find your match" quiz.
 

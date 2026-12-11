@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 GITHUB_REPO = "christopher-talke/coffs-harbour-council-by-election"
-ALLOWED_ORIGIN = "https://coffs-by-election-2026.pages.dev"
+ALLOWED_ORIGIN = "https://coffs-by-election.talke.dev"
 
 [[kv_namespaces]]
 binding = "CONTACTS"
