@@ -779,7 +779,7 @@ function closeFS(fromPop){ if(!fsOn())return; M.classList.remove("fs"); document
   if(!fromPop&&history.state&&history.state.fs) history.back();
   render(); M.scrollIntoView({block:"start",behavior:"instant"}); }
 window.addEventListener("popstate",()=>closeFS(true));
-const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--quiet cf-btn--sm" id="exitfs">Exit</button></div>`:"";
+const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--sm" id="exitfs" aria-label="Exit quiz and return to the page"><span aria-hidden="true">✕</span>&nbsp;Exit quiz</button></div>`:"";
 function wireExit(){ const b=document.getElementById("exitfs"); if(b) b.onclick=()=>closeFS(false); }
 function toTop(){ if(fsOn()){M.scrollTop=0;return;} const r=M.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.4) window.scrollTo({top:window.scrollY+r.top-12,behavior:"instant"}); }
 function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
