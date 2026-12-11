@@ -20,7 +20,7 @@ _bad=[c["text"] for c in _bl["cards"] if any(w in c["text"].lower() for w in ("s
 assert not _bad, f"quiz must not use summaries of posts: {_bad}"
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 css = (R / "campfire/campfire.css").read_text(encoding="utf-8")
-html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace('/*ENDPOINT*/""', json.dumps(CORRECTIONS_ENDPOINT)).replace("<!--AUTH-->", (f'<p class="foot">{AUTHORISATION}</p>' if AUTHORISATION else ""))
+html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace('/*ENDPOINT*/""', json.dumps(CORRECTIONS_ENDPOINT)).replace("<!--AUTH-->", (f'<p class="foot">{AUTHORISATION.replace("Christopher Talke Buscaino", '<button type="button" class="who" aria-haspopup="dialog">Christopher Talke Buscaino</button>')}</p>' if AUTHORISATION else ""))
 out = R.parent / "dist" / "index.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(html, encoding="utf-8")

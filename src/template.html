@@ -99,6 +99,12 @@ html.fs-lock,html.fs-lock body{overflow:hidden;height:100%}
 .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cf-s4)}
 .note{margin-top:var(--cf-s4)}
 .foot{margin-top:var(--cf-s6);color:var(--cf-soft);font-size:var(--cf-t-tiny);text-align:left}
+.foot .who{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px;color:inherit}
+.foot .who:focus-visible{outline:2px solid var(--cf-ink);outline-offset:2px}
+dialog.about{max-width:min(560px,calc(100vw - 2*var(--cf-s4)));max-height:calc(100dvh - 2*var(--cf-s5));overflow:auto;padding:var(--cf-s4) var(--cf-s5);background:var(--cf-paper);color:var(--cf-ink)}
+dialog.about::backdrop{background:rgba(0,0,0,.45)}
+dialog.about p{margin:var(--cf-s3) 0 0;font-size:var(--cf-t-small)}
+.about-head{display:flex;justify-content:space-between;align-items:center;gap:var(--cf-s3)}
 .foot+.foot{margin-top:var(--cf-s1)}
 @media (max-width:600px){.tray-row .hint{flex-basis:100%}.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.tray .cf-chip{min-width:36px;min-height:32px}.tray{gap:6px}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.head{padding-top:var(--cf-s5)}}
 </style></head>
@@ -160,10 +166,6 @@ html.fs-lock,html.fs-lock body{overflow:hidden;height:100%}
         <p>Scripts turn the checked information into this page, so every candidate is shown in the same format, with the same issues, and with "Could not find a public statement at this time" wherever nothing was found. Candidates are shown in ballot paper order, and the circles beside their names are the same neutral outline for everyone so nothing reads as a party colour.</p></section>
       <section class="pf"><h4 class="cf-label">6. The quiz</h4>
         <p>The quiz uses the same published statements, rewritten without names, pronouns or 2024-only positions, and shuffled as candidates A to E. Your result is how much you agreed with each candidate's statements, weighted by how much you said each issue matters. 50% is neutral. It runs entirely in your browser.</p></section>
-      <section class="pf"><h4 class="cf-label">Who made this</h4>
-        <p>Made by a local resident, Christopher Talke Buscaino, in my own time. I grew up here, went to school here and have lived in the area for 25 years, and I care about it. I'm not paid by, a member of, or working for any candidate, party or campaign, and I don't know any of the candidates personally.</p>
-        <p>I do have strong political views. I'm a Labor supporter (not a party member), and my views generally run against the Nationals and Liberals, who hold this area's state and federal seats. One candidate, Kyal Towells, is a declared Labor Party member. I have no connection to his campaign, and his profile is held to the same rules as everyone else's. That is why this page is built the way it is: every claim is linked to its source, every candidate gets the same format, the quiz hides names, and anyone can check the data or send a correction. If you think a candidate has been treated unfairly, please tell me.</p>
-        <p>I believe in information over sensationalism. If someone I lean towards politically does something wrong, I won't back it. People are people: we unite on values, and if those values aren't held to account, there is no point to any of it. I care deeply about political freedom. I won't always agree with views that oppose mine, but being informed and fair matters more to me than winning an argument.</p></section>
       <section class="pf"><h4 class="cf-label">Limitations</h4>
         <p>Candidates have said very different amounts in public, and some positions come only from short videos. "Could not find a public statement at this time" means none was found in the sources searched, not that a candidate has no view. Something said in person, in print or late in the campaign may have been missed. This page does not recommend how to vote.</p></section>
       <section class="pf"><h4 class="cf-label">Corrections and contact</h4>
@@ -174,6 +176,13 @@ html.fs-lock,html.fs-lock body{overflow:hidden;height:100%}
 
   <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. No analytics, tracking or cookies. Your quiz answers and practice ballot stay in this browser. GitHub, which hosts this page, keeps its own standard server logs. Corrections: <a href="https://github.com/christopher-talke/coffs-harbour-council-by-election/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a>.</p>
   <!--AUTH-->
+<dialog id="about" class="cf-card about" aria-labelledby="aboutTitle">
+  <div class="about-head"><h2 class="cf-h3" id="aboutTitle">Who made this</h2><button class="cf-btn cf-btn--sm" id="aboutClose"><span aria-hidden="true">✕</span>&nbsp;Close</button></div>
+  <p>Made by a local resident, Christopher Talke Buscaino, in my own time. I grew up here, went to school here and have lived in the area for 25 years, and I care about it. I'm not paid by, a member of, or working for any candidate, party or campaign, and I don't know any of the candidates personally.</p>
+  <p>I do have strong political views. I'm a Labor supporter (not a party member), and my views generally run against the Nationals and Liberals, who hold this area's state and federal seats. One candidate, Kyal Towells, is a declared Labor Party member. I have no connection to his campaign, and his profile is held to the same rules as everyone else's. That is why this page is built the way it is: every claim is linked to its source, every candidate gets the same format, the quiz hides names, and anyone can check the data or send a correction. If you think a candidate has been treated unfairly, please tell me.</p>
+  <p>I believe in information over sensationalism. If someone I lean towards politically does something wrong, I won't back it. People are people: we unite on values, and if those values aren't held to account, there is no point to any of it. I care deeply about political freedom. I won't always agree with views that oppose mine, but being informed and fair matters more to me than winning an argument.</p>
+</dialog>
+
 </main>
 
 <script>
@@ -407,6 +416,11 @@ function results(){
   document.getElementById("redo").onclick=()=>{S.step=0;openFS();render();toTop()};
   document.getElementById("again").onclick=()=>{store.set("coffs-last",null);fresh();if(fsOn())closeFS(false);else{render();toTop()}};
 }
+/* about modal */
+(()=>{const d=document.getElementById("about"),w=document.querySelector(".foot .who");if(!d||!w)return;
+ w.onclick=()=>{try{d.showModal()}catch(e){d.setAttribute("open","")}};
+ document.getElementById("aboutClose").onclick=()=>d.close();
+ d.addEventListener("click",e=>{if(e.target===d)d.close()});})();
 start();
 </script>
 </body></html>
