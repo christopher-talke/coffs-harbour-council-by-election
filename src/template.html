@@ -185,7 +185,7 @@ dialog.about .signoff{font-weight:650}
   <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. No cookies, and your quiz answers and practice ballot stay in this browser. This page is hosted on Cloudflare Pages. Cloudflare keeps its own standard server and network logs, and currently adds its Web Analytics script, which counts page visits without cookies. Corrections sent with the form in Methodology go through a Cloudflare Worker and are posted publicly as issues on GitHub. You can also <a href="https://github.com/christopher-talke/coffs-harbour-council-by-election/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> directly.</p>
   <!--AUTH-->
 <dialog id="about" class="cf-card about" aria-labelledby="aboutTitle">
-  <div class="about-head"><h2 class="cf-h3" id="aboutTitle">Hey, I'm Chris</h2><button class="cf-btn cf-btn--sm" id="aboutClose">Exit</button></div>
+  <div class="about-head"><h2 class="cf-h3" id="aboutTitle">Hey, I'm Chris</h2><button class="cf-btn cf-btn--main cf-btn--sm" id="aboutClose">Exit</button></div>
   <p>I&#39;m Christopher Talke Buscaino, and I put this together in my own time. I grew up here, went to school here, and I&#39;ve been a local for 25 years. I care about this place.</p>
   <p>I work in IT and have spent a lot of my career working for local businesses. I care about working for businesses that operate in the community and work for it. Where I can, I don&#39;t support big corporates like the big four banks or Woolies, and I try to shape my life around community-run everything. It&#39;s not always possible, but in my opinion it&#39;s the only way regional Australia stays sustainable.</p>
   <p>Nobody is paying me for this. I&#39;m not a member of any party, I&#39;m not working for any candidate or campaign, and I don&#39;t know any of the candidates personally.</p>
@@ -194,7 +194,7 @@ dialog.about .signoff{font-weight:650}
   <p>I care more about good information than sensationalism. If someone I lean towards does something wrong, I&#39;m not going to back it. People are people. We come together on values, and if nobody holds those values to account, what&#39;s the point? I care a lot about political freedom. I won&#39;t always agree with you, but right now being informed and fair matters more than anything.</p>
   <p>Do with that what you will. I built this selfishly, for me, but if it helps you make the most of your vote, then so be it.</p>
   <p class="signoff">Cheers, Chris :)</p>
-  <div class="about-foot"><button class="cf-btn" id="aboutClose2">Exit</button></div>
+  <div class="about-foot"><button class="cf-btn cf-btn--main cf-btn--sm" id="aboutClose2">Exit</button></div>
 </dialog>
 
 </main>
@@ -360,7 +360,7 @@ function closeFS(fromPop){ if(!fsOn())return; M.classList.remove("fs"); document
   if(!fromPop&&history.state&&history.state.fs) history.back();
   render(); M.scrollIntoView({block:"start",behavior:"instant"}); }
 window.addEventListener("popstate",()=>closeFS(true));
-const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--sm" id="exitfs" aria-label="Exit quiz and return to the page">Exit</button></div>`:"";
+const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--main cf-btn--sm" id="exitfs" aria-label="Exit quiz and return to the page">Exit</button></div>`:"";
 function wireExit(){ const b=document.getElementById("exitfs"); if(b) b.onclick=()=>closeFS(false); }
 function toTop(){ if(fsOn()){M.scrollTop=0;return;} const r=M.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.4) window.scrollTo({top:window.scrollY+r.top-12,behavior:"instant"}); }
 function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
