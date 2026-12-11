@@ -121,7 +121,7 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
 
   <section class="sec" id="issues">
     <header><h2 class="cf-h2">Local issues</h2><span class="cf-small cf-soft">6 issues</span></header>
-    <p>The background on each issue, then what each candidate has said. "No public statement" means none was found, not that they have no view.</p>
+    <p>The background on each issue, then what each candidate has said. "Could not find a public statement at this time" means none was found in the sources searched, not that they have no view.</p>
     <div class="issues" id="issueList"></div>
   </section>
 
@@ -142,11 +142,11 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
       <section class="pf"><h4 class="cf-label">4. Checking</h4>
         <p>Key facts were checked directly against the original sources, including the election dates and the Shire Bosses questionnaire. A separate artificial intelligence review then compared every sentence on this page against the research notes, looking for claims without a source, quotes that weren't exact, and any candidate being treated differently from the others. Problems it found were fixed or removed. Items that couldn't be checked were held back. The page was reviewed manually before publishing.</p></section>
       <section class="pf"><h4 class="cf-label">5. Building the page</h4>
-        <p>Scripts turn the checked information into this page, so every candidate is shown in the same format, with the same issues, and with "No public statement" wherever nothing was found. Candidates are shown in ballot paper order, and the circles beside their names are the same neutral outline for everyone so nothing reads as a party colour.</p></section>
+        <p>Scripts turn the checked information into this page, so every candidate is shown in the same format, with the same issues, and with "Could not find a public statement at this time" wherever nothing was found. Candidates are shown in ballot paper order, and the circles beside their names are the same neutral outline for everyone so nothing reads as a party colour.</p></section>
       <section class="pf"><h4 class="cf-label">6. The quiz</h4>
         <p>The quiz uses the same published statements, rewritten without names, pronouns or 2024-only positions, and shuffled as candidates A to E. Your result is how much you agreed with each candidate's statements, weighted by how much you said each issue matters. 50% is neutral. It runs entirely in your browser.</p></section>
       <section class="pf"><h4 class="cf-label">Limitations</h4>
-        <p>Candidates have said very different amounts in public, and some positions come only from short videos. "No public statement" means none was found in the sources searched, not that a candidate has no view. Something said in person, in print or late in the campaign may have been missed. This page does not recommend how to vote.</p></section>
+        <p>Candidates have said very different amounts in public, and some positions come only from short videos. "Could not find a public statement at this time" means none was found in the sources searched, not that a candidate has no view. Something said in person, in print or late in the campaign may have been missed. This page does not recommend how to vote.</p></section>
     </div>
   </section>
 
@@ -266,7 +266,7 @@ document.getElementById("issueList").innerHTML = CX.issues.map(iss=>{
    <div class="ctx"><span class="cf-label">Background</span><ul>${iss.context.map(x=>`<li>${esc(x.text)} ${x.sources.map(s=>src(s.url,s.title)).join(" ")}</li>`).join("")}</ul></div>
    <ul class="cf-rows cf-rows--solid stance">${C.map(c=>{const it=c.issues[iss.id]||{};const ok=said(c,iss.id);
      return `<li>${av(c,true)}<div class="cf-grow"><span class="who">${esc(c.name)}</span><span class="cf-meta">${c.ballot} on the ballot</span>
-       <div class="${ok?"":"none"}">${ok?esc(it.text)+" "+(it.urls||[]).map((u,i)=>src(u,"source "+(i+1))).join(" "):'<span class="cf-tag">No public statement</span>'}</div></div></li>`}).join("")}</ul>
+       <div class="${ok?"":"none"}">${ok?esc(it.text)+" "+(it.urls||[]).map((u,i)=>src(u,"source "+(i+1))).join(" "):'<span class="cf-tag">Could not find a public statement at this time</span>'}</div></div></li>`}).join("")}</ul>
   </details>`}).join("");
 
 /* 3. matcher */
@@ -309,7 +309,7 @@ function render(){
    ${w===undefined?`<p class="cf-small cf-soft" style="margin:0">Choose how much this matters to you to see what the candidates have said.</p>`:w===0?`<div class="cf-empty"><b>Skipped</b>This issue won't count towards your result.</div>`:order.map((k,i)=>{const c=B.cards[k];const v=S.votes[k];
      return `<div class="stmt"><span class="cf-label">Candidate ${L[i]}</span><p>${esc(c.text)}</p>
      <span class="cf-seg" role="group" aria-label="Your view on candidate ${L[i]}">${[[2,"Agree"],[0,"Unsure"],[-2,"Disagree"]].map(([val,l])=>`<button data-k="${k}" data-v="${val}" aria-pressed="${v===val}">${l}</button>`).join("")}</span></div>`}).join("")}
-   ${missing&&w?`<p class="cf-small cf-soft" style="margin:0">${missing} candidate${missing>1?"s have":" has"} no public statement on this.</p>`:""}
+   ${missing&&w?`<p class="cf-small cf-soft" style="margin:0">Could not find a public statement on this from ${missing} candidate${missing>1?"s":""} at this time.</p>`:""}
    <div class="nav"><button class="cf-btn" id="back">Back</button><button class="cf-btn cf-btn--main" id="next" ${w===undefined?"disabled":""}>${S.step===issues.length-1?"See my result":"Next issue"}</button></div>`;
   M.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.weights[iss.id]=+b.dataset.w;render()});
   M.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.votes[b.dataset.k]=+b.dataset.v;render()});
