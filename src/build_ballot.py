@@ -15,6 +15,9 @@ data = {
 }
 for c in data["cands"]:
     c.pop("flagged", None); c.pop("excluded", None)
+_bl=json.loads((R/"data"/"blind.json").read_text(encoding="utf-8"))
+_bad=[c["text"] for c in _bl["cards"] if any(w in c["text"].lower() for w in ("summary of a post","exact wording not"))]
+assert not _bad, f"quiz must not use summaries of posts: {_bad}"
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 css = (R / "campfire/campfire.css").read_text(encoding="utf-8")
 html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace('/*ENDPOINT*/""', json.dumps(CORRECTIONS_ENDPOINT)).replace("<!--AUTH-->", (f'<p class="foot">{AUTHORISATION}</p>' if AUTHORISATION else ""))
