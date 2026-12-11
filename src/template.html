@@ -3,7 +3,7 @@
 <head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Ballot · Coffs Harbour by-election</title>
+<title>Coffs Harbour council by-election</title>
 <style>/*CAMPFIRE*/</style>
 <style>
 /* page glue: --cf- tokens only */
@@ -77,7 +77,6 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
 </style></head>
 <body class="cf">
 <div class="cf-bar">
-  <span class="cf-logo"><i></i>Ballot</span>
   <nav class="cf-nav"><a href="#match">Your match</a><a href="#ballot">Candidates</a><a href="#issues">Issues</a></nav>
   <div class="cf-push"><span class="cf-seg" role="group" aria-label="Theme"><button data-theme-set="day" aria-pressed="true">Day</button><button data-theme-set="night" aria-pressed="false">Night</button></span></div>
 </div>
@@ -86,7 +85,7 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
   <div class="head">
     <span class="cf-label">Saturday 12 December 2026</span>
     <h1 class="cf-hero">Coffs Harbour council by-election</h1>
-    <p>Collated information about candidates and issues, all info linked from sources and double checked. Current to <span id="upd"></span>.</p>
+    <p>Collated information about candidates and issues, all info linked from sources and double checked.</p>
     <span id="ball"></span>
   </div>
   <div class="cf-phases" id="phases"></div>
@@ -138,7 +137,6 @@ function setTheme(t){document.documentElement.dataset.theme=t;document.querySele
 document.querySelectorAll("[data-theme-set]").forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
 setTheme(store.get("coffs-theme","day"));
 
-document.getElementById("upd").textContent = CX.election.updated;
 /* the ball: before 6pm on election day it's the viewer's move */
 (function(){
   const close = new Date("2026-12-12T18:00:00+11:00"), now = new Date(), el = document.getElementById("ball");
