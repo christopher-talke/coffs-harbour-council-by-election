@@ -470,8 +470,6 @@ button.mark{font:750 var(--cf-t-h2)/1 var(--cf-sans);color:var(--cf-ink);cursor:
 button.mark:hover{box-shadow:var(--cf-lift)}
 button.mark.drop{background:var(--cf-sunk)}
 .tray-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cf-s2) var(--cf-s3);padding:var(--cf-s3) 0;border-bottom:1px solid var(--cf-line);position:sticky;top:0;z-index:4;background:var(--cf-paper)}
-.mysum{flex-basis:100%;font-weight:650}
-.mysum .cf-soft{font-weight:500}
 button.mark:empty{border-style:dashed;border-color:var(--cf-line-mid)}
 button.mark:not(:empty){background:var(--cf-paper)}
 .tray-row>.cf-small{flex:1 1 260px}
@@ -534,7 +532,7 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
 .note{margin-top:var(--cf-s4)}
 .foot{margin-top:var(--cf-s6);color:var(--cf-soft);font-size:var(--cf-t-tiny);text-align:left}
 .foot+.foot{margin-top:var(--cf-s1)}
-@media (max-width:600px){.tray-row .hint{display:none}.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.tray .cf-chip{min-width:36px;min-height:32px}.tray{gap:6px}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.head{padding-top:var(--cf-s5)}}
+@media (max-width:600px){.tray-row .hint{flex-basis:100%}.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.tray .cf-chip{min-width:36px;min-height:32px}.tray{gap:6px}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.head{padding-top:var(--cf-s5)}}
 </style></head>
 <body class="cf">
 <div class="cf-bar">
@@ -563,8 +561,7 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
     <div class="cf-card cf-card--bold">
       <div class="paper-head"><span class="cf-label">Practice ballot paper · councillor</span><span class="cf-small cf-soft">City of Coffs Harbour · number at least one square</span></div>
       <div class="tray-row"><span class="cf-small cf-soft hint">Drag a number onto a square, or tap a number then a square. Tap a filled square to clear it.</span>
-        <span class="tray" id="tray" aria-label="Numbers"></span><button class="cf-btn cf-btn--quiet cf-btn--sm" id="clearMarks">Clear</button>
-        <span class="cf-small mysum" id="mysum" aria-live="polite"></span></div>
+        <span class="tray" id="tray" aria-label="Numbers"></span><button class="cf-btn cf-btn--quiet cf-btn--sm" id="clearMarks">Clear</button></div>
       <ul class="cf-rows cf-rows--solid ballot" id="rows"></ul>
     </div>
   </section>
@@ -653,10 +650,6 @@ function paintMarks(){
   document.querySelectorAll("button.mark").forEach(b=>{const n=marks[b.dataset.box];b.textContent=n||"";b.setAttribute("aria-label",`Square for ${byId[b.dataset.box].name}${n?`, marked ${n}`:""}`)});
   const used=new Set(Object.values(marks));
   document.getElementById("tray").innerHTML=Array.from({length:N},(_,i)=>i+1).map(n=>`<button class="cf-chip${used.has(n)?" used":""}" data-n="${n}" aria-pressed="${armed===n}">${n}</button>`).join("");
-  const order=Object.entries(marks).sort((a,b)=>a[1]-b[1]);
-  document.getElementById("mysum").innerHTML = order.length
-    ? "Your practice ballot: "+order.map(([k,n])=>`${n}. ${esc(byId[k].name)}`).join(" · ")+` <span class="cf-soft">· valid, at least one square numbered</span>`
-    : `<span class="cf-soft">Tap a square to number it, or drag a number on. On the real ballot, number at least one square.</span>`;
   bindTray(); store.set("coffs-marks",marks);
 }
 function place(slug,n){ for(const k in marks) if(marks[k]===n) delete marks[k]; marks[slug]=n; armed=null; paintMarks(); }
