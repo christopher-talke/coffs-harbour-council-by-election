@@ -2,7 +2,7 @@
 <html lang="en-AU" data-theme="day" data-density="roomy">
 <head><meta charset="utf-8">
 <script>if(location.hostname.endsWith(".pages.dev"))location.replace("https://coffs-by-election.talke.dev/"+location.hash)</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Coffs Harbour council by-election</title>
 <style>/* Campfire design system
@@ -531,6 +531,13 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
 /* matcher */
 .mt{display:grid;gap:var(--cf-s4);overflow-anchor:none}
 .row{display:flex;gap:var(--cf-s2);flex-wrap:wrap;align-items:center}
+/* phone: quiz takes over the screen */
+.fsbar{display:none}
+.mt.fs{position:fixed;inset:0;z-index:100;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--cf-paper);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 var(--cf-s4);height:100vh;height:100dvh}
+.mt.fs .fsbar{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1;background:var(--cf-paper);margin:0 calc(-1*var(--cf-s4));padding:calc(env(safe-area-inset-top) + var(--cf-s2)) var(--cf-s4) var(--cf-s2);border-bottom:1px solid var(--cf-line-mid)}
+.mt.fs>.nav{position:sticky;bottom:0;margin:auto calc(-1*var(--cf-s4)) 0;padding:var(--cf-s3) var(--cf-s4) calc(env(safe-area-inset-bottom) + var(--cf-s3));background:var(--cf-paper);border-top:1px solid var(--cf-line-mid)}
+.mt.fs>.nav .cf-btn{flex:1}
+html.fs-lock,html.fs-lock body{overflow:hidden;height:100%}
 .stmt{border:1px solid var(--cf-line-mid);border-radius:var(--cf-r-sm);padding:var(--cf-s3) var(--cf-s4);display:grid;gap:var(--cf-s2);background:var(--cf-paper)}
 .stmt p{margin:0}
 .nav{display:flex;justify-content:space-between;gap:var(--cf-s2)}
@@ -765,7 +772,16 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function phases(){}
 let inMatch=true;
 
-function toTop(){ const r=M.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.4) window.scrollTo({top:window.scrollY+r.top-12,behavior:"instant"}); }
+const phone=()=>matchMedia("(max-width:700px)").matches;
+const fsOn=()=>M.classList.contains("fs");
+function openFS(){ if(!phone()||fsOn())return; M.classList.add("fs"); document.documentElement.classList.add("fs-lock"); try{history.pushState({fs:1},"")}catch(e){} }
+function closeFS(fromPop){ if(!fsOn())return; M.classList.remove("fs"); document.documentElement.classList.remove("fs-lock");
+  if(!fromPop&&history.state&&history.state.fs) history.back();
+  render(); M.scrollIntoView({block:"start",behavior:"instant"}); }
+window.addEventListener("popstate",()=>closeFS(true));
+const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--quiet cf-btn--sm" id="exitfs">Exit</button></div>`:"";
+function wireExit(){ const b=document.getElementById("exitfs"); if(b) b.onclick=()=>closeFS(false); }
+function toTop(){ if(fsOn()){M.scrollTop=0;return;} const r=M.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.4) window.scrollTo({top:window.scrollY+r.top-12,behavior:"instant"}); }
 function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
 function start(){
   const saved = store.get("coffs-last",null);
@@ -785,12 +801,12 @@ function render(){
         <li><span class="cf-count">3</span><span class="cf-grow">See who you lined up with<span class="cf-meta">Names, sources and who said what are revealed at the end</span></span></li>
       </ul>
       <div class="nav"><span class="cf-small cf-soft" style="align-self:center">7 questions · about 3 minutes</span><button class="cf-btn cf-btn--main" id="begin">Start the questions</button></div>`;
-    document.getElementById("begin").onclick=()=>{S.step=0;render();toTop()};
+    document.getElementById("begin").onclick=()=>{S.step=0;openFS();render();toTop()};
     return;
   }
   const iss=issues[S.step], order=S.order[iss.id], w=S.weights[iss.id], L="ABCDE";
   const missing=5-order.length;
-  M.innerHTML = `<div class="row" style="justify-content:space-between"><span class="cf-label">Question ${S.step+1} of ${issues.length}</span><span class="cf-small cf-soft" id="ratedCount">${Object.keys(S.votes).length} rated</span></div>
+  M.innerHTML = fsbar()+`<div class="row" style="justify-content:space-between"><span class="cf-label">Question ${S.step+1} of ${issues.length}</span><span class="cf-small cf-soft" id="ratedCount">${Object.keys(S.votes).length} rated</span></div>
    <div class="cf-meter"><i style="width:${S.step/issues.length*100}%"></i></div>
    <div><h3 class="cf-h2">${esc(iss.title)}</h3><p class="cf-soft cf-small" style="margin:var(--cf-s1) 0 0">${esc(iss.prompt)}</p></div>
    <div class="row"><span class="cf-small" style="font-weight:650">How much does this matter to you?</span>
@@ -800,14 +816,15 @@ function render(){
      <span class="cf-seg" role="group" aria-label="Your view on candidate ${L[i]}">${[[2,"Agree"],[0,"Unsure"],[-2,"Disagree"]].map(([val,l])=>`<button data-k="${k}" data-v="${val}" aria-pressed="${v===val}">${l}</button>`).join("")}</span></div>`}).join("")}
    ${missing&&w?`<p class="cf-small cf-soft" style="margin:0">Could not find a public statement on this from ${missing} candidate${missing>1?"s":""} at this time.</p>`:""}
    <div class="nav"><button class="cf-btn" id="back">Back</button><button class="cf-btn cf-btn--main" id="next" ${w===undefined?"disabled":""}>${S.step===issues.length-1?"See my result":"Next issue"}</button></div>`;
-  M.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const y=window.scrollY;S.weights[iss.id]=+b.dataset.w;render();window.scrollTo({top:y,behavior:"instant"})});
+  M.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const f=fsOn(),y=f?M.scrollTop:window.scrollY;S.weights[iss.id]=+b.dataset.w;render();if(f)M.scrollTop=y;else window.scrollTo({top:y,behavior:"instant"})});
   M.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
     S.votes[b.dataset.k]=+b.dataset.v;
     b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
     const rc=document.getElementById("ratedCount"); if(rc) rc.textContent=`${Object.keys(S.votes).length} rated`;
   });
-  document.getElementById("back").onclick=()=>{S.step--;render();toTop()};
-  document.getElementById("next").onclick=()=>{S.step++;render();toTop()};
+  wireExit();
+  document.getElementById("back").onclick=()=>{if(S.step===0&&fsOn()){S.step=-1;closeFS(false);return}S.step--;if(S.step>=0)openFS();render();toTop()};
+  document.getElementById("next").onclick=()=>{S.step++;openFS();render();toTop()};
 }
 function score(st){
   const r=Object.fromEntries(C.map(c=>[c.slug,{got:0,max:0,n:0}]));
@@ -824,14 +841,15 @@ function results(){
   store.set("coffs-last",S);
   const rs=score(S), top=rs[0];
   const words={"2":"Agree","0":"Unsure","-2":"Disagree"};
-  M.innerHTML = `<div><span class="cf-label">Your result</span><h3 class="cf-h2" style="margin-top:var(--cf-s1)">${top&&top.pct!==null?`Closest to ${esc(top.c.name)}`:"Not enough answers yet"}</h3>
+  M.innerHTML = fsbar()+`<div><span class="cf-label">Your result</span><h3 class="cf-h2" style="margin-top:var(--cf-s1)">${top&&top.pct!==null?`Closest to ${esc(top.c.name)}`:"Not enough answers yet"}</h3>
      <p class="cf-small cf-soft" style="margin:var(--cf-s1) 0 0">How much you agreed with each candidate's statements, weighted by how much each issue matters to you. 50% is neutral.</p></div>
    ${resultRows(rs)}
    <details class="more"><summary>Who said what</summary><ul class="cf-rows cf-rows--solid" style="margin-top:var(--cf-s2)">${B.cards.map((c,k)=>({c,k})).filter(({c,k})=>S.votes[k]!==undefined&&(S.weights[c.issue]??1)).map(({c,k})=>
      `<li>${av(byId[c.cand],true)}<div class="cf-grow"><b>${esc(byId[c.cand].name)}</b> <span class="cf-tag">${words[S.votes[k]]}</span><span class="cf-meta">${esc(c.text)} ${src(c.url||(byId[c.cand].issues[c.issue]?.urls||[])[0],"source")}</span></div></li>`).join("")}</ul></details>
    <div class="nav"><button class="cf-btn" id="redo">Change answers</button><button class="cf-btn cf-btn--main" id="again">Start again</button></div>`;
-  document.getElementById("redo").onclick=()=>{S.step=0;render()};
-  document.getElementById("again").onclick=()=>{store.set("coffs-last",null);fresh();render();toTop()};
+  wireExit();
+  document.getElementById("redo").onclick=()=>{S.step=0;openFS();render();toTop()};
+  document.getElementById("again").onclick=()=>{store.set("coffs-last",null);fresh();if(fsOn())closeFS(false);else{render();toTop()}};
 }
 start();
 </script>
