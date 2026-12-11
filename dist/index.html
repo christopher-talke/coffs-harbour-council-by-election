@@ -469,16 +469,22 @@ rules they adjust. */
 .bx--s{width:32px;height:32px;font-size:var(--cf-t-small)}
 button.mark{font:750 var(--cf-t-h2)/1 var(--cf-sans);color:var(--cf-ink);cursor:pointer;padding:0}
 button.mark:hover{box-shadow:var(--cf-lift)}
-button.mark.drop{background:var(--cf-sunk)}
 .tray-row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cf-s2) var(--cf-s3);padding:var(--cf-s3) 0;border-bottom:1px solid var(--cf-line);position:sticky;top:0;z-index:4;background:var(--cf-paper)}
 button.mark:empty{border-style:dashed;border-color:var(--cf-line-mid)}
 button.mark:not(:empty){background:var(--cf-paper)}
+button.mark:empty::after{content:"?";color:var(--cf-soft);font-size:var(--cf-t-body);display:inline-block;animation:qwig 4.2s ease-in-out infinite}
+.ballot>li:nth-child(2) button.mark::after{animation-delay:.7s}.ballot>li:nth-child(3) button.mark::after{animation-delay:1.4s}.ballot>li:nth-child(4) button.mark::after{animation-delay:2.1s}.ballot>li:nth-child(5) button.mark::after{animation-delay:2.8s}
+@keyframes qwig{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-9deg)}92%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}98%{transform:rotate(2deg)}}
+.rp-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.12)}
+.rp{position:fixed;z-index:61;width:0;height:0}
+.rp button{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:2px solid var(--cf-line-strong);background:var(--cf-paper);color:var(--cf-ink);font:750 var(--cf-t-body)/1 var(--cf-sans);font-variant-numeric:tabular-nums;box-shadow:var(--cf-lift);cursor:pointer;transform:translate(0,0) scale(.4);opacity:0;transition:transform .22s cubic-bezier(.2,1.4,.4,1),opacity .15s}
+.rp.open button{opacity:1;transform:translate(var(--x),var(--y)) scale(1)}
+.rp button.used{color:var(--cf-soft);border-style:dashed}
+.rp button[aria-pressed="true"]{background:var(--cf-solid);color:var(--cf-on-solid);border-color:var(--cf-solid)}
+.rp button.rp-x{width:36px;height:36px;margin:-18px 0 0 -18px;font-size:var(--cf-t-small)}
+.rp button:focus-visible{outline:3px solid var(--cf-ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){button.mark:empty::after{animation:none}.rp button{transition:none}}
 .tray-row>.cf-small{flex:1 1 260px}
-.tray{display:flex;gap:var(--cf-s2)}
-.tray .cf-chip{min-width:40px;min-height:36px;cursor:grab;justify-content:center;font-size:var(--cf-t-small);touch-action:none;user-select:none}
-.tray .cf-chip[aria-pressed="true"]{--_bg:var(--cf-solid);--_fg:var(--cf-on-solid);--_edge:var(--cf-solid)}
-.tray .cf-chip.used{opacity:.35}
-.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%)}
 .ballot>li{align-items:flex-start;padding:var(--cf-s4) 0}
 .cname{display:flex;align-items:center;gap:var(--cf-s2);flex-wrap:wrap}
 .cname b{font-size:var(--cf-t-h3);letter-spacing:.01em}
@@ -559,7 +565,7 @@ dialog.about .signoff{font-weight:650}
 .aboutline{margin:var(--cf-s3) 0}
 .about-head{display:flex;justify-content:space-between;align-items:center;gap:var(--cf-s3)}
 .foot+.foot{margin-top:var(--cf-s1)}
-@media (max-width:600px){.tray-row .hint{flex-basis:100%}.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.tray .cf-chip{min-width:36px;min-height:32px}.tray{gap:6px}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.head{padding-top:var(--cf-s5)}}
+@media (max-width:600px){.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.head{padding-top:var(--cf-s5)}}
 </style></head>
 <body class="cf">
 <div class="cf-bar">
@@ -587,8 +593,8 @@ dialog.about .signoff{font-weight:650}
     <p>Open a candidate for their background and their own words.</p>
     <div class="cf-card cf-card--bold">
       <div class="paper-head"><span class="cf-label">Practice ballot paper · councillor</span><span class="cf-small cf-soft">City of Coffs Harbour · number at least one square</span></div>
-      <div class="tray-row"><span class="cf-small cf-soft hint">Drag a number onto a square, or tap a number then a square. Tap a filled square to clear it.</span>
-        <span class="tray" id="tray" aria-label="Numbers"></span><button class="cf-btn cf-btn--quiet cf-btn--sm" id="clearMarks">Clear</button></div>
+      <div class="tray-row"><span class="cf-small cf-soft hint">Tap a square to pick a number. Tap a filled square to change or clear it.</span>
+        <button class="cf-btn cf-btn--quiet cf-btn--sm" id="clearMarks">Clear</button></div>
       <ul class="cf-rows cf-rows--solid ballot" id="rows"></ul>
     </div>
   </section>
@@ -707,45 +713,52 @@ document.getElementById("rows").innerHTML = C.map(c=>{const n=parts(c);return `
   </div>
  </li>`}).join("");
 
-/* practice marks: drag or tap numbers into squares; kept only in this browser */
-let marks=store.get("coffs-marks",{}), armed=null;
+/* practice marks: tap a square, pick a number from the ring; kept only in this browser */
+let marks=store.get("coffs-marks",{});
 const N=C.length;
 function paintMarks(){
-  document.querySelectorAll("button.mark").forEach(b=>{const n=marks[b.dataset.box];b.textContent=n||"";b.setAttribute("aria-label",`Square for ${byId[b.dataset.box].name}${n?`, marked ${n}`:""}`)});
-  const used=new Set(Object.values(marks));
-  document.getElementById("tray").innerHTML=Array.from({length:N},(_,i)=>i+1).map(n=>`<button class="cf-chip${used.has(n)?" used":""}" data-n="${n}" aria-pressed="${armed===n}">${n}</button>`).join("");
-  bindTray(); store.set("coffs-marks",marks);
+  document.querySelectorAll("button.mark").forEach(b=>{const n=marks[b.dataset.box];b.textContent=n||"";b.setAttribute("aria-label",`Square for ${byId[b.dataset.box].name}${n?`, marked ${n}`:", empty"}. Choose a number`)});
+  store.set("coffs-marks",marks);
 }
-function place(slug,n){ for(const k in marks) if(marks[k]===n) delete marks[k]; marks[slug]=n; armed=null; paintMarks(); }
-function nextFree(){ const used=new Set(Object.values(marks)); for(let n=1;n<=N;n++) if(!used.has(n)) return n; return null; }
-document.querySelectorAll("button.mark").forEach(b=>b.onclick=()=>{
-  const s=b.dataset.box;
-  if(armed){ place(s,armed); return; }
-  if(marks[s]){ delete marks[s]; paintMarks(); return; }
-  const n=nextFree(); if(n) place(s,n);
-});
-document.getElementById("clearMarks").onclick=()=>{marks={};armed=null;paintMarks();};
-function bindTray(){
-  document.querySelectorAll("#tray .cf-chip").forEach(chip=>{
-    chip.onpointerdown=e=>{
-      const n=+chip.dataset.n, sx=e.clientX, sy=e.clientY; let ghost=null, over=null;
-      chip.setPointerCapture(e.pointerId);
-      chip.onpointermove=ev=>{
-        if(!ghost && Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){ ghost=chip.cloneNode(true); ghost.classList.add("ghost"); ghost.classList.remove("used"); document.body.appendChild(ghost); }
-        if(ghost){ ghost.style.left=ev.clientX+"px"; ghost.style.top=ev.clientY+"px";
-          const t=document.elementFromPoint(ev.clientX,ev.clientY)?.closest("button.mark");
-          if(over&&over!==t) over.classList.remove("drop"); over=t; if(t) t.classList.add("drop"); }
-      };
-      chip.onpointerup=ev=>{
-        chip.onpointermove=null; chip.onpointerup=null;
-        if(ghost){ ghost.remove(); if(over){ over.classList.remove("drop"); place(over.dataset.box,n);} }
-        else { armed = armed===n?null:n; paintMarks(); }
-        chip._ptr=true;
-      };
-    };
-    chip.onclick=()=>{ if(chip._ptr){chip._ptr=false;return} const n=+chip.dataset.n; armed = armed===n?null:n; paintMarks(); document.querySelector(`#tray .cf-chip[data-n="${n}"]`)?.focus(); };
-  });
+function place(slug,n){ for(const k in marks) if(marks[k]===n) delete marks[k]; marks[slug]=n; paintMarks(); }
+let rp=null;
+function closePicker(focusBox){ if(!rp) return; const {back,ring,box}=rp; rp=null; ring.classList.remove("open"); back.remove(); setTimeout(()=>ring.remove(),180); if(focusBox) box.focus(); }
+function openPicker(box){
+  closePicker(false);
+  const slug=box.dataset.box, cur=marks[slug], used=new Set(Object.values(marks));
+  const R=66;
+  const back=document.createElement("div"); back.className="rp-back";
+  const ring=document.createElement("div"); ring.className="rp"; ring.setAttribute("role","dialog"); ring.setAttribute("aria-label",`Choose a number for ${byId[slug].name}`);
+  let h="";
+  const br=box.getBoundingClientRect(), bx=br.left+br.width/2, need=R+30;
+  const full=bx>=need&&bx<=innerWidth-need, dir=bx<innerWidth/2?1:-1, span=200*Math.PI/180;
+  const ang=n=>full? -Math.PI/2+(n-1)*2*Math.PI/N : (dir>0?0:Math.PI)+dir*(-span/2+(n-1)*span/(N-1));
+  for(let n=1;n<=N;n++){ const a=ang(n);
+    h+=`<button type="button" data-n="${n}" class="${used.has(n)&&cur!==n?"used":""}" aria-pressed="${cur===n}" aria-label="${n}${used.has(n)&&cur!==n?", moves it from another square":""}" style="--x:${Math.round(Math.cos(a)*R)}px;--y:${Math.round(Math.sin(a)*R)}px;transition-delay:${(n-1)*25}ms">${n}</button>`; }
+  h+=`<button type="button" class="rp-x" data-n="0" aria-label="${cur?"Clear this square":"Close"}" style="--x:0px;--y:0px">${cur?"Clear":"✕"}</button>`;
+  ring.innerHTML=h; document.body.append(back,ring);
+  rp={back,ring,box}; placeRing();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ring.classList.add("open")));
+  back.onclick=()=>closePicker(true);
+  const btns=[...ring.querySelectorAll("button")];
+  btns.forEach(b=>b.onclick=e=>{e.stopPropagation(); const n=+b.dataset.n; if(n) place(slug,n); else if(cur){ delete marks[slug]; paintMarks(); } closePicker(true);});
+  ring.onkeydown=e=>{
+    const i=btns.indexOf(document.activeElement), nums=btns.slice(0,N);
+    if(e.key==="Escape"){e.preventDefault();closePicker(true);}
+    else if(/^[1-9]$/.test(e.key)&&+e.key<=N){e.preventDefault();place(slug,+e.key);closePicker(true);}
+    else if(["ArrowRight","ArrowDown"].includes(e.key)){e.preventDefault();nums[(Math.max(i,-1)+1)%N].focus();}
+    else if(["ArrowLeft","ArrowUp"].includes(e.key)){e.preventDefault();nums[(i<=0||i>=N?N:i)-1].focus();}
+    else if(e.key==="Tab"){e.preventDefault();btns[(i+(e.shiftKey?btns.length-1:1))%btns.length].focus();}
+  };
+  (btns[(cur||1)-1]).focus({preventScroll:true});
 }
+function placeRing(){ if(!rp) return; const r=rp.box.getBoundingClientRect(), pad=66+30;
+  rp.ring.style.left=(r.left+r.width/2)+"px";
+  rp.ring.style.top=Math.min(Math.max(r.top+r.height/2,pad),innerHeight-pad)+"px"; }
+addEventListener("scroll",placeRing,{passive:true});
+addEventListener("resize",placeRing);
+document.querySelectorAll("button.mark").forEach(b=>{b.setAttribute("aria-haspopup","dialog"); b.onclick=()=>openPicker(b);});
+document.getElementById("clearMarks").onclick=()=>{marks={};paintMarks();};
 paintMarks();
 
 /* corrections form: only shown when the Worker endpoint is set at build time */
