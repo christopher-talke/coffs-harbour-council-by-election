@@ -1,0 +1,222 @@
+{
+ "election": {
+  "title": "City of Coffs Harbour Council By-Election 2026",
+  "election_day": "Saturday 12 December 2026",
+  "updated": "12 December 2026",
+  "official_links": [
+   {
+    "title": "NSW Electoral Commission: 2026 City of Coffs Harbour Council by-election",
+    "url": "https://elections.nsw.gov.au/elections/local-government-elections/2026-city-of-coffs-harbour-council-by-election"
+   },
+   {
+    "title": "City of Coffs Harbour: Local Government By-Election 2026",
+    "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Local-Government-By-Election-2026"
+   },
+   {
+    "title": "NSW Electoral Commission: Election Notice 3",
+    "url": "https://elections.nsw.gov.au/bulletins/election-notice-3-city-of-coffs-harbour"
+   }
+  ],
+  "key_dates": [
+   [
+    "Enrolment closed",
+    "6pm Monday 2 November 2026"
+   ],
+   [
+    "Early voting",
+    "Saturday 5 December to 6pm Friday 11 December 2026"
+   ],
+   [
+    "Election day",
+    "Saturday 12 December 2026, 8am to 6pm"
+   ],
+   [
+    "Vacancies",
+    "One councillor"
+   ],
+   [
+    "Voting",
+    "Compulsory for enrolled residents of the Coffs Harbour LGA"
+   ],
+   [
+    "How to vote",
+    "Optional preferential: number at least one square"
+   ],
+   [
+    "Results",
+    "First counts from about 6:30pm tonight; result declared Thursday 31 December"
+   ]
+  ]
+ },
+ "why": [
+  {
+   "text": "Councillor and former Mayor Paul Amos resigned from City of Coffs Harbour Council in October 2026, leaving one of the nine councillor positions vacant.",
+   "sources": [
+    {
+     "title": "City of Coffs Harbour media release",
+     "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/Recognition-for-Cr-Paul-Amos-following-resignation"
+    },
+    {
+     "title": "The Mid North Coaster",
+     "url": "https://www.themidnorthcoaster.com.au/p/five-locals-enter-race-for-vacant-coffs-harbour-council-seat"
+    }
+   ]
+  },
+  {
+   "text": "One councillor position is being filled. Voting is compulsory for enrolled residents of the Coffs Harbour local government area.",
+   "sources": [
+    {
+     "title": "NSW Electoral Commission",
+     "url": "https://elections.nsw.gov.au/elections/local-government-elections/2026-city-of-coffs-harbour-council-by-election"
+    }
+   ]
+  },
+  {
+   "text": "The Mid North Coaster reported the cost of the by-election as more than $789,000.",
+   "sources": [
+    {
+     "title": "The Mid North Coaster (Instagram), 23 Nov 2026",
+     "url": "https://www.instagram.com/p/DgEU4KdE2Bw/"
+    }
+   ]
+  },
+  {
+   "text": "Five candidates nominated. All five declared on their official Candidate Information Sheets that they are not property developers.",
+   "sources": [
+    {
+     "title": "NSW Electoral Commission",
+     "url": "https://elections.nsw.gov.au/elections/local-government-elections/2026-city-of-coffs-harbour-council-by-election"
+    }
+   ]
+  }
+ ],
+ "councillors": [
+  "Mayor Nikki Williams",
+  "Cath Fowler",
+  "Les Oxford",
+  "Gurminder Saro",
+  "Julie Sechi",
+  "George Cecato",
+  "Tony Judge",
+  "Jonathan Cassell"
+ ],
+ "issues": [
+  {
+   "id": "1",
+   "title": "Council governance",
+   "context": [
+    {
+     "text": "The incoming councillor joins the eight sitting councillors: Mayor Nikki Williams, Cath Fowler, Les Oxford, Gurminder Saro, Julie Sechi, George Cecato, Tony Judge, Jonathan Cassell. Council decisions are made by majority vote.",
+     "sources": [
+      {
+       "title": "City of Coffs Harbour",
+       "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Local-Government-By-Election-2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Jetty Foreshores and Jetty Strip",
+   "context": [
+    {
+     "text": "On 22 October 2026 Council voted to progress a Voluntary Planning Agreement with Property and Development NSW covering a $10.85 million NSW Government investment in public infrastructure for the Jetty Foreshore Precinct. The draft agreement drew 187 public submissions.",
+     "sources": [
+      {
+       "title": "City of Coffs Harbour",
+       "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/Key-agreement-builds-funding-path-for-Jetty-Foreshores-revitalisation"
+      }
+     ]
+    },
+    {
+     "text": "In August 2026 Council adopted a contributions plan for the Harbour Drive Jetty Strip: $6,381.32 per lot or dwelling in the Jetty Strip and $789.10 across the rest of the LGA (excluding Woolgoolga), projected to raise about $8 million, roughly 25% of the upgrade cost.",
+     "sources": [
+      {
+       "title": "City of Coffs Harbour",
+       "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/Coffs-Harbour-cracking-on-with-Jetty-Strip-reimagination"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "After the bypass: city centre",
+   "context": [
+    {
+     "text": "With the Pacific Highway bypass opening, Council is planning the handover of the old highway. A September 2026 draft design guide covers street planting, median greening and new city entry gateways.",
+     "sources": [
+      {
+       "title": "City of Coffs Harbour",
+       "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/From-grey-to-green-as-Coffs-Harbour-reimagines-old-highway"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Housing affordability",
+   "context": [
+    {
+     "text": "Council's housing monitor reports 2,033 households (6.8%) in need of affordable housing, a June 2026 median house price of $925,000 and median weekly rents of $700 (houses) and $530 (units). Only 115 rentals (5%) were affordable for low-income households in the year to June 2026. In December 2026 Council endorsed a policy allowing water and sewer contribution waivers for qualifying social housing providers.",
+     "sources": [
+      {
+       "title": "City of Coffs Harbour",
+       "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/New-policy-to-support-affordable-housing-projects-in-Coffs-Harbour"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Water, roads and infrastructure",
+   "context": [
+    {
+     "text": "In June 2026 the Mayor said Council must prepare for significant investment in ageing infrastructure, particularly water and wastewater.",
+     "sources": [
+      {
+       "title": "Coffs Coast News Of The Area",
+       "url": "https://coffscoast.newsofthearea.com.au/city-of-coffs-council-releases-quarterly-progress-report"
+      }
+     ]
+    },
+    {
+     "text": "Council is duplicating the single trunk water main serving the Northern Beaches north of Woolgoolga. A $1.6 million Stage 4 contract was awarded in November 2026.",
+     "sources": [
+      {
+       "title": "Coffs Coast News Of The Area",
+       "url": "https://coffscoast.newsofthearea.com.au/coffs-harbour-water-security-project-reaches-key-milestone"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Finances, rates and parking",
+   "context": [
+    {
+     "text": "Council's Q3 2025-26 progress report showed a revised consolidated net surplus of $31 million and an operating surplus before capital revenue of $13.1 million.",
+     "sources": [
+      {
+       "title": "Coffs Coast News Of The Area",
+       "url": "https://coffscoast.newsofthearea.com.au/city-of-coffs-council-releases-quarterly-progress-report"
+      }
+     ]
+    },
+    {
+     "text": "Council's prior annual report showed residential rates income up nearly 6% and parking fine revenue up 28%.",
+     "sources": [
+      {
+       "title": "Coffs Coast News Of The Area",
+       "url": "https://coffscoast.newsofthearea.com.au/positive-picture-of-coffs-harbour-in-councils-annual-report"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

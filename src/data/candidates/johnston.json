@@ -1,0 +1,252 @@
+{
+ "slug": "johnston",
+ "name": "Sam Johnston",
+ "ballot": 2,
+ "official": {
+  "locality": "Coffs Harbour",
+  "ballot_affiliation": "Independent",
+  "party_membership": "None",
+  "property_developer": "Declared not a property developer",
+  "cis_url": "https://elections.nsw.gov.au/getmedia/5b0c14db-d2af-4bc3-937f-d71c4289575e/cis-coffs-harbour-johnston-sam-part-c-cropped.pdf"
+ },
+ "summary_line": "Describes himself as a local family man and small business owner standing as an independent to bring common sense, fresh ideas, fewer hurdles and more results to council decisions.",
+ "background": [
+  {
+   "text": "Johnston grew up in Toormina after his family moved to Coffs Harbour in 1999.",
+   "source_title": "Coffs Coast News Of The Area, Five candidates put their hands up for Coffs council",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+   "date": "2026",
+   "tier": "media"
+  },
+  {
+   "text": "He bought Eagle Boys Toormina in 2010 and ran it for six years, employing up to 15 locals.",
+   "source_title": "Sam Johnston for Council, magazine Q&A (Instagram)",
+   "url": "https://www.instagram.com/p/DgicXsRGOZp/",
+   "date": "2026-12-04",
+   "tier": "media"
+  },
+  {
+   "text": "He now owns and runs Vault Moving & Storage in Coffs Harbour.",
+   "source_title": "MoveDynamics",
+   "url": "https://www.movedynamics.com.au/vault-moving-storages-relationship-with-move-dynamics/",
+   "tier": "media"
+  },
+  {
+   "text": "His website says he has been in business in Coffs since 2010 and is standing as an independent.",
+   "source_title": "Sam Johnston campaign website",
+   "url": "https://samjohnston.com.au/",
+   "date": "2026-12-04",
+   "tier": "primary"
+  }
+ ],
+ "statements": [
+  {
+   "text": "I'm a local family man and small business owner, standing as an independent to bring common sense, fresh ideas, fewer hurdles and more results to the decisions shaping our community.",
+   "kind": "verbatim",
+   "topic": "General platform",
+   "source_title": "Sam Johnston campaign website",
+   "url": "https://samjohnston.com.au/",
+   "date": "2026-12-04",
+   "lead": "His campaign website says:"
+  },
+  {
+   "text": "I want a Coffs where it's easier for locals to build a business, a home and a future, with common sense decisions and less red tape.",
+   "kind": "verbatim",
+   "topic": "General platform",
+   "source_title": "Sam Johnston campaign website",
+   "url": "https://samjohnston.com.au/",
+   "date": "2026-12-04",
+   "lead": "He adds:"
+  },
+  {
+   "text": "For the past six years I've run a local business that employs around 15 locals. I know what it takes to back yourself, create jobs and keep things moving.",
+   "kind": "verbatim",
+   "topic": "Business background",
+   "source_title": "Sam Johnston campaign website",
+   "url": "https://samjohnston.com.au/",
+   "date": "2026-12-04",
+   "lead": "On his business:"
+  },
+  {
+   "kind": "verbatim",
+   "lead": "One of the values listed on his website is",
+   "quote": "Practical decisions, clear priorities and every ratepayer dollar spent wisely",
+   "text": "",
+   "source_title": "samjohnston.com.au",
+   "url": "https://samjohnston.com.au/"
+  },
+  {
+   "kind": "verbatim",
+   "lead": "His campaign slogan is",
+   "quote": "Let's keep Coffs moving.",
+   "text": "",
+   "source_title": "samjohnston.com.au",
+   "url": "https://samjohnston.com.au/"
+  },
+  {
+   "text": "In a Q&A video he said he is not running for mayor, that this is a by-election for one councillor seat, and that he would work with the existing eight councillors. He said \"Let's keep Coffs moving\" means keeping the city moving in a positive direction through responsible rate management and listening to the community, that as a small business owner he wants to make starting a business easy, and that he supports investment in everyday infrastructure such as playgrounds, facilities and paths.",
+   "kind": "paraphrase",
+   "topic": "Governance, rates, business, infrastructure",
+   "source_title": "Facebook reel, Q&A video",
+   "url": "https://www.facebook.com/reel/1846486576483372/",
+   "date": "2026-11-16"
+  },
+  {
+   "text": "In a launch video he introduced himself as a local business owner and said representing the community would be a privilege and an honour.",
+   "kind": "paraphrase",
+   "topic": "Launch",
+   "source_title": "Facebook reel, launch video",
+   "url": "https://www.facebook.com/reel/1146108834611468/",
+   "date": "2026-11-03"
+  },
+  {
+   "text": "In a video outside the St Vincent de Paul Pete's Place hub he said homelessness is becoming a bigger problem locally, that he spoke with frontline staff, and that council can do more by talking with the state government to ensure investment in organisations that help people get back on their feet. He also referred to tackling the housing crisis head-on and making housing affordable for all.",
+   "kind": "paraphrase",
+   "topic": "Housing and homelessness",
+   "source_title": "Facebook reel, Pete's Place video",
+   "url": "https://www.facebook.com/reel/2328720201246906/",
+   "date": "2026-12-02"
+  },
+  {
+   "text": "In a video about the Karangi to Coramba Road he said road safety is front of mind, that too many people have lost their lives or been seriously injured on that route in recent years, and that road safety infrastructure, speed limits and road condition should be looked into.",
+   "kind": "paraphrase",
+   "topic": "Roads",
+   "source_title": "Facebook reel, Karangi-Coramba Road video",
+   "url": "https://www.facebook.com/reel/1035899232891090/",
+   "date": "2026-11-25"
+  },
+  {
+   "text": "In a video at the Toormina skate park he said he used it as a child, that it now looks tired and could be better, and that it could become a family-friendly destination. He said that if elected, an upgrade is on his agenda.",
+   "kind": "paraphrase",
+   "topic": "Local facilities",
+   "source_title": "Facebook reel, Toormina skate park video",
+   "url": "https://www.facebook.com/reel/1551829343371793/",
+   "date": "2026-11-17"
+  },
+  {
+   "text": "In a Woolgoolga video he said the public toilets sit inside the playground and suggested they be moved outside the play area or restricted to adult use with child supervision. He also said the Woolgoolga Drive town entrance looks tired and could benefit from a facelift and investment in surrounding areas.",
+   "kind": "paraphrase",
+   "topic": "Local facilities",
+   "source_title": "Instagram reel, Woolgoolga video",
+   "url": "https://www.instagram.com/reel/DgY1CianbFP/",
+   "date": "2026-12-01"
+  },
+  {
+   "text": "In a parkrun video he said coastal paths are uneven and the public male toilets next to a new playground are in poor condition, and that he would put the toilets on his agenda.",
+   "kind": "paraphrase",
+   "topic": "Local facilities",
+   "source_title": "Facebook reel, parkrun video",
+   "url": "https://www.facebook.com/reel/1135520286005736/",
+   "date": "2026-11-20"
+  },
+  {
+   "text": "A campaign flyer says he is not a member of any political party and lists footpaths, parks and roads as practical issues.",
+   "kind": "paraphrase",
+   "topic": "Party status and priorities",
+   "source_title": "Facebook post, campaign flyer",
+   "url": "https://www.facebook.com/samjohnstonforcouncil/posts/pfbid0VpFPKGuGPEpmZqTRvXemhwMHb3vBw4MAzDgf929mF1apUW71a4S4T2ohQJvGvj27l",
+   "date": "2026-12-01"
+  },
+  {
+   "text": "In the Coffs Coast News piece he described himself as a family man and small-business owner bringing common sense to council, and said he wants a Coffs where it is easier for locals to build a business, a home and a future, with practical decisions, honest answers and less red tape. He said he is not going to pretend he has all the answers and framed the early campaign around listening.",
+   "kind": "paraphrase",
+   "topic": "General platform",
+   "source_title": "Coffs Coast News Of The Area",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+   "date": "2026"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "In the Shire Bosses questionnaire he said something needs to happen at the Jetty and he wants to work with the state government and the community. He did not take a definite position on the proposed development.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "He said he is running as an independent, is not a member of any party and has no party endorsements. His first step would be meeting the other eight councillors to understand where Council stands.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "On spending, he pointed to Council's delivery program and operational plan, wants the community to have a say before spending is locked in, and would work with other councillors to keep projects on budget.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "In a magazine Q&A he listed housing affordability for young families among his priorities.",
+   "source_title": "Sam Johnston for Council, magazine Q&A (Instagram)",
+   "url": "https://www.instagram.com/p/DgicXsRGOZp/",
+   "date": "2026-12-04"
+  }
+ ],
+ "issues": {
+  "1": {
+   "text": "Says he is independent, not a party member and has no party endorsements. His first step would be meeting the other eight councillors; offers phone and email contact and follow-up.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+    "https://www.facebook.com/reel/1846486576483372/"
+   ],
+   "year": "2026"
+  },
+  "2": {
+   "text": "Says something needs to happen at the Jetty and wants to work with the state government and the community. No definite position on the proposed development.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+   ],
+   "year": "2026"
+  },
+  "3": {
+   "text": "No public statement found",
+   "urls": [],
+   "year": "none"
+  },
+  "4": {
+   "text": "In a 2 Dec 2026 video outside Pete's Place he said homelessness is a growing local problem, that council can talk to the state government about investment in organisations helping people get back on their feet, and that he wants to tackle the housing crisis and make housing affordable. His website says he wants locals to be able to build a home and a future with less red tape. In a magazine Q&A he listed housing affordability for young families as a priority.",
+   "urls": [
+    "https://www.facebook.com/reel/2328720201246906/",
+    "https://samjohnston.com.au/",
+    "https://www.instagram.com/p/DgicXsRGOZp/"
+   ],
+   "year": "2026"
+  },
+  "5": {
+   "text": "No statement on water or wastewater. On roads, he called for road safety infrastructure, speed limit reassessment and a review of road condition on the Karangi to Coramba Road (25 Nov 2026), and lists footpaths and roads among his priorities. He also said a Toormina skate park upgrade is on his agenda.",
+   "urls": [
+    "https://www.facebook.com/reel/1035899232891090/",
+    "https://www.facebook.com/reel/1551829343371793/",
+    "https://www.facebook.com/samjohnstonforcouncil/posts/pfbid0VpFPKGuGPEpmZqTRvXemhwMHb3vBw4MAzDgf929mF1apUW71a4S4T2ohQJvGvj27l"
+   ],
+   "year": "2026"
+  },
+  "6": {
+   "text": "Wants the community to have a say on Council's delivery program before spending is locked in, and would work with other councillors to keep projects on budget. Speaks of responsible rate management and every ratepayer dollar spent wisely.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+    "https://samjohnston.com.au/"
+   ],
+   "year": "2026"
+  }
+ },
+ "history": [
+  {
+   "text": "This is his first run for local government. He did not contest the September 2024 council election.",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"
+  }
+ ],
+ "endorsements_preferences": [
+  {
+   "text": "His registered how-to-vote card marks 1 for JOHNSTON Sam and 2 for FOX Rodney.",
+   "url": "https://samjohnston.com.au/"
+  },
+  {
+   "text": "Motivational speaker Michael Crossland endorsed Johnston in a video reposted by the campaign on 9 November 2026.",
+   "url": "https://www.facebook.com/reel/1897067861127879/"
+  }
+ ],
+ "scrutiny": []
+}

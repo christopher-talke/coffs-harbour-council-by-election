@@ -1,0 +1,20 @@
+"""Build ballot.html: inlines data/*.json into template.html."""
+import json, pathlib
+R = pathlib.Path(__file__).parent
+
+# Required if published publicly during the election period: name and street address (no PO box).
+AUTHORISATION = "Authorised by Christopher Talke Buscaino, 5 Broadwater Street, Sandy Beach NSW 2450."  # e.g. "Authorised by Jane Citizen, 1 Example St, Coffs Harbour NSW 2450."
+order = ["rose", "johnston", "fox", "towells", "obrien"]
+data = {
+    "cands": [json.load(open(R / f"data/candidates/{s}.json")) for s in order],
+    "context": json.load(open(R / "data/context.json")),
+    "blind": json.load(open(R / "data/blind.json")),
+}
+for c in data["cands"]:
+    c.pop("flagged", None); c.pop("excluded", None)
+blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+css = (R / "campfire/campfire.css").read_text(encoding="utf-8")
+html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace("<!--AUTH-->", (f'<p class="foot"><b>{AUTHORISATION}</b></p>' if AUTHORISATION else ""))
+out = R.parent / "index.html"
+out.write_text(html, encoding="utf-8")
+print("wrote", out, len(html))

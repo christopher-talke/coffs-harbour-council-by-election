@@ -1,0 +1,258 @@
+{
+ "slug": "obrien",
+ "name": "John O'Brien",
+ "ballot": 5,
+ "official": {
+  "locality": "Coffs Harbour",
+  "ballot_affiliation": "Independent",
+  "party_membership": "None",
+  "property_developer": "Declared not a property developer",
+  "cis_url": "https://elections.nsw.gov.au/getmedia/a1a60419-19fd-42b2-8221-37cce4a040c4/cis-lg-236-cof-el-5331-candidate-information-sheet-john-obrien-with-stamp.pdf"
+ },
+ "summary_line": "Independent candidate and civil construction supervisor who campaigns on independent scrutiny of council decisions, paying attention to small business and the city centre after the bypass, and opposing paid parking, under the slogan \"Better decisions, better Coffs\".",
+ "background": [
+  {
+   "text": "O'Brien works as a civil construction supervisor.",
+   "source_title": "The Mid North Coaster, candidates report",
+   "url": "https://www.themidnorthcoaster.com.au/p/five-locals-enter-race-for-vacant-coffs-harbour-council-seat",
+   "date": "2026",
+   "tier": "media"
+  },
+  {
+   "text": "He is reported as having 15 years in infrastructure delivery, including leadership roles with the Tweed Shire Council flood restoration team.",
+   "source_title": "News Of The Area / Coffs Coast News Of The Area",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+   "date": "2026",
+   "tier": "media"
+  },
+  {
+   "text": "Replying to a comment on a 29 November 2026 video, he said he is not a businessman but a construction supervisor working on the bypass.",
+   "source_title": "Facebook video comments, 29 Nov 2026",
+   "url": "https://www.facebook.com/reel/1141012285464533/",
+   "date": "2026-11-29",
+   "tier": "primary"
+  },
+  {
+   "text": "His slogans include \"Coffs Harbour: Protect What We Have, Build What We Can Become\", \"Better decisions, better Coffs\" and \"Local leadership. No strings attached.\"",
+   "source_title": "Coffs Coast News Of The Area; campaign videos",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+   "date": "2026",
+   "tier": "media"
+  }
+ ],
+ "statements": [
+  {
+   "kind": "media_quote",
+   "lead": "Talking about the Jetty Foreshores and council decisions, he told local media",
+   "quote": "We don't need another 'yes' man",
+   "text": "",
+   "source_title": "Coffs Coast News Of The Area",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "He says major decisions need independent scrutiny, open debate and financial accountability, and that scrutiny means demanding better outcomes rather than simply saying no.",
+   "source_title": "Coffs Coast News Of The Area",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"
+  },
+  {
+   "text": "In his launch video at the Big Banana on 17 November, he said he would cover whether independents are truly independent, whether party politics belongs in local government, and why another election is needed.",
+   "kind": "paraphrase",
+   "topic": "Governance",
+   "source_title": "Launch video",
+   "url": "https://www.facebook.com/reel/1475215987886834/",
+   "date": "2026-11-17"
+  },
+  {
+   "text": "He says the by-election will cost an estimated $1.3 million and has proposed that NSW allow a countback instead, and that councils use wards.",
+   "kind": "paraphrase",
+   "topic": "Governance / by-election cost",
+   "source_title": "Instagram video, Sealy Lookout, 18 Nov",
+   "url": "https://www.instagram.com/reel/Df4H-X1NBhm/",
+   "date": "2026-11-18"
+  },
+  {
+   "text": "In a video on wards he said 47 of 128 NSW councils use them, so a resignation would only need one ward to vote again. He also raised Francis Street traffic and pedestrian safety.",
+   "kind": "paraphrase",
+   "topic": "Governance / local roads",
+   "source_title": "Video, Francis and Long Streets, 25 Nov",
+   "url": "https://www.facebook.com/reel/2928962537459156/",
+   "date": "2026-11-25"
+  },
+  {
+   "text": "He urges voters to ask candidates direct questions about their affiliations and to read council minutes themselves.",
+   "kind": "paraphrase",
+   "topic": "Governance",
+   "source_title": "Video outside council building, 28 Nov",
+   "url": "https://www.facebook.com/reel/1679127173602230/",
+   "date": "2026-11-28"
+  },
+  {
+   "text": "He calls the bypass a chance to reinvent Coffs Harbour, citing the Northern Rivers Rail Trail, and says Coffs could become a boutique destination like Bowral or Yass.",
+   "kind": "paraphrase",
+   "topic": "Post-bypass / CBD",
+   "source_title": "Launch video and Bondi Beach video, 17 and 20 Nov",
+   "url": "https://www.facebook.com/reel/2270455273528404/",
+   "date": "2026-11-20"
+  },
+  {
+   "text": "He says Harbour Drive should be the heart of the city, that businesses need more customers and fewer barriers, and that more inner-city housing would bring life back after hours. He says it has got worse since he raised it in 2024.",
+   "kind": "paraphrase",
+   "topic": "CBD / small business",
+   "source_title": "Harbour Drive video, 20 Nov",
+   "url": "https://www.facebook.com/reel/2322419521885540/",
+   "date": "2026-11-20"
+  },
+  {
+   "text": "He calls paid parking the wrong policy at the wrong time, saying it would deter customers.",
+   "kind": "paraphrase",
+   "topic": "Parking",
+   "source_title": "Harbour Drive video, 20 Nov",
+   "url": "https://www.facebook.com/reel/2322419521885540/",
+   "date": "2026-11-20"
+  },
+  {
+   "text": "Accused of scaremongering after an ABC interview, he pointed to council's discussion paper, which presents paid parking as a revenue option of $1.5 million to $2.5 million a year and also raises a special rate levy on commercial properties. He acknowledged council has made no final decision.",
+   "kind": "paraphrase",
+   "topic": "Parking / finances",
+   "source_title": "Video outside ABC Coffs Coast, 23 Nov",
+   "url": "https://www.facebook.com/reel/1477374264338383/",
+   "date": "2026-11-23"
+  },
+  {
+   "text": "He has questioned the cost of the Coffs Harbour Regional Boating Facility, citing sand build-up, safety risks and ongoing dredging, and says council must push the state government harder.",
+   "kind": "paraphrase",
+   "topic": "Infrastructure",
+   "source_title": "Boat ramp video, 30 Nov",
+   "url": "https://www.facebook.com/reel/1801296461171362/",
+   "date": "2026-11-30"
+  },
+  {
+   "text": "He answered a resident's question about delays to Park Avenue roadworks.",
+   "kind": "paraphrase",
+   "topic": "Roads",
+   "source_title": "Launch video, 17 Nov",
+   "url": "https://www.facebook.com/reel/1475215987886834/",
+   "date": "2026-11-17"
+  },
+  {
+   "text": "Asked whether he supports cutting council rates, he said he supports reductions where responsible.",
+   "kind": "paraphrase",
+   "topic": "Rates",
+   "source_title": "Bondi Beach video comments, 20 Nov",
+   "url": "https://www.facebook.com/reel/2270455273528404/",
+   "date": "2026-11-20"
+  },
+  {
+   "text": "He describes the race as a David and Goliath battle run by volunteers.",
+   "kind": "paraphrase",
+   "topic": "Campaign",
+   "source_title": "Corflute sign video, 3 Dec",
+   "url": "https://www.facebook.com/reel/1149612577929410/",
+   "date": "2026-12-03"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "In the Shire Bosses questionnaire he said he opposed the Jetty Foreshore development in 2024 and still does. If it goes ahead, he wants the developer, not ratepayers, to carry the financial and infrastructure risk, and would redirect the $8.2 million foreshore funding to reducing Council debt.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "He said he has never been a member of a political party and won't join a voting bloc. His first priority would be reviewing Council's major projects, spending and financial risks.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "He wants residents to see what a major project will cost, how it is funded, what alternatives were considered and who carries the risk before it is approved.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  }
+ ],
+ "issues": {
+  "1": {
+   "text": "Says he has never been a party member and won't join a voting bloc. Wants independent scrutiny, open debate and financial accountability, with his voting record as the measure. Proposes wards and countbacks instead of by-elections.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+    "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+    "https://www.facebook.com/reel/1679127173602230/",
+    "https://www.instagram.com/reel/Df4H-X1NBhm/",
+    "https://www.facebook.com/reel/2928962537459156/"
+   ],
+   "year": "2026"
+  },
+  "2": {
+   "text": "Opposed the development in 2024 and still does. If it goes ahead, wants the developer to carry the financial and infrastructure risk, and would redirect the $8.2 million foreshore funding to reducing Council debt.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+   ],
+   "year": "2026"
+  },
+  "3": {
+   "text": "Calls the bypass a once-in-a-generation opportunity to revitalise the city centre, cites the Northern Rivers Rail Trail as a model, and wants cheaper, easier business downtown and more inner-city housing to bring life after hours. Opposes paid parking in the centre.",
+   "urls": [
+    "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+    "https://www.facebook.com/reel/2270455273528404/",
+    "https://www.facebook.com/reel/2322419521885540/"
+   ],
+   "year": "2026"
+  },
+  "4": {
+   "text": "Told the press he wants serious consideration of dedicated housing for essential workers such as nurses, teachers, police and firefighters, and said in a video that more inner-city residential development would bring life to the centre after hours. His 2024 platform also covered rents, homelessness and CBD density.",
+   "urls": [
+    "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+    "https://www.facebook.com/reel/2322419521885540/",
+    "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"
+   ],
+   "year": "2026"
+  },
+  "5": {
+   "text": "No statement on water, wastewater or flood resilience. Answered a question about Park Avenue roadworks, and has raised Francis Street traffic and pedestrian safety, and the cost of the regional boating facility. His 2024 platform proposed pavement-monitoring technology for road maintenance.",
+   "urls": [
+    "https://www.facebook.com/reel/1475215987886834/",
+    "https://www.facebook.com/reel/2928962537459156/",
+    "https://www.facebook.com/reel/1801296461171362/",
+    "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"
+   ],
+   "year": "2026"
+  },
+  "6": {
+   "text": "Wants residents to see costs, funding, alternatives and who bears the risk before major projects are approved. Opposes paid parking because of the harm to small business, and supports rate reductions where responsible.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+    "https://www.facebook.com/reel/1477374264338383/",
+    "https://www.facebook.com/reel/2322419521885540/",
+    "https://www.facebook.com/reel/2270455273528404/",
+    "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"
+   ],
+   "year": "2026"
+  }
+ },
+ "history": [
+  {
+   "text": "He led Group C, with no party affiliation, at the September 2024 council election.",
+   "url": "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"
+  },
+  {
+   "text": "His 2024 platform, as reported, covered downward pressure on rates, rents and service costs, pavement-monitoring for road maintenance, shared zones in CBD laneways, and homelessness and safety in the CBD.",
+   "url": "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"
+  }
+ ],
+ "endorsements_preferences": [
+  {
+   "text": "His 3 December 2026 video shows an official how-to-vote card with his name at number 1.",
+   "url": "https://www.facebook.com/reel/1149612577929410/"
+  }
+ ],
+ "scrutiny": [
+  {
+   "text": "The Mid North Coaster reported his countback proposal, and stated that under the Local Government Act 1993 countbacks are only permitted within 18 months of the previous election, and that the by-election cost is more than $789,000.",
+   "url": "https://www.instagram.com/p/DgEU4KdE2Bw/",
+   "note": "His own estimate of $1.3 million is based on the 2024 election cost per voter."
+  }
+ ]
+}

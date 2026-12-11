@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="day" data-density="roomy">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ballot · Coffs Harbour by-election</title>
+<style>/*CAMPFIRE*/</style>
+<style>
+/* page glue: --cf- tokens only */
+.page{max-width:880px;margin:0 auto;padding:0 var(--cf-s4) var(--cf-s6)}
+.head{text-align:center;padding:var(--cf-s6) 0 var(--cf-s4);display:grid;gap:var(--cf-s3);justify-items:center}
+.head p{margin:0;color:var(--cf-soft)}
+.cf-phases{margin:var(--cf-s2) 0 var(--cf-s5)}
+.sec{margin-top:var(--cf-s6);scroll-margin-top:var(--cf-s6)}
+.sec>header{display:flex;align-items:baseline;justify-content:space-between;gap:var(--cf-s3);margin-bottom:var(--cf-s2)}
+.sec>p{margin:0 0 var(--cf-s4);color:var(--cf-soft);font-size:var(--cf-t-small)}
+/* ballot paper */
+.paper-head{text-align:center;padding-bottom:var(--cf-s3);border-bottom:2px solid var(--cf-line-strong);display:grid;gap:var(--cf-s1)}
+.av-n{background:var(--cf-paper);color:var(--cf-ink);box-shadow:inset 0 0 0 1.5px var(--cf-line-strong)}
+.bx{flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--cf-line-strong);border-radius:var(--cf-r-sm);font-weight:750;font-variant-numeric:tabular-nums;background:var(--cf-paper)}
+.bx.top{background:var(--cf-solid);color:var(--cf-on-solid);border-color:var(--cf-solid)}
+.bx--s{width:32px;height:32px;font-size:var(--cf-t-small)}
+.ballot>li{align-items:flex-start;padding:var(--cf-s4) 0}
+.cname{display:flex;align-items:center;gap:var(--cf-s2);flex-wrap:wrap}
+.cname b{font-size:var(--cf-t-h3);letter-spacing:.01em}
+.ballot p{margin:var(--cf-s1) 0 var(--cf-s2)}
+details.more>summary{cursor:pointer;font-weight:650;font-size:var(--cf-t-small);color:var(--cf-link);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+ "}
+details.more[open]>summary::before{content:"− "}
+details.pfd>summary{list-style:none;color:var(--cf-ink)}
+details.pfd>summary::-webkit-details-marker{display:none}
+details.more.pfd>summary::before,details.more.pfd[open]>summary::before{content:none}
+details.pfd>summary .x,details.pfd[open]>summary .o{display:none}
+details.pfd[open]>summary .x{display:inline}
+.prof{margin-top:var(--cf-s3);background:var(--cf-sunk);border:1px solid var(--cf-line-mid);border-radius:var(--cf-r);padding:var(--cf-s2) var(--cf-s4);display:grid}
+.pf{padding:var(--cf-s3) 0}
+.pf+.pf{border-top:1px solid var(--cf-line-mid)}
+.pf>h4{display:flex;align-items:center;gap:var(--cf-s2);margin:0 0 var(--cf-s1)}
+.pf .cf-rows>li:first-child{padding-top:var(--cf-s1)}
+.pf .cf-table--plain td{padding-top:var(--cf-s1);padding-bottom:var(--cf-s1);border-bottom:1px solid var(--cf-line);font-size:var(--cf-t-small)}
+.pf .cf-table--plain td:first-child{width:40%}
+.pf .cf-table--plain tr:last-child td{border-bottom:0}
+.pf>a.cf-small{display:inline-block;margin-top:var(--cf-s2)}
+.pf p{margin:0 0 var(--cf-s2);font-size:var(--cf-t-small);line-height:1.6}
+.pf p:last-child{margin-bottom:0}
+.pf q{font-weight:650}
+.pf sup{font-size:var(--cf-t-tiny);line-height:0;margin-left:1px}
+.pf sup a{font-weight:650}
+.srcs{margin:0;padding-left:var(--cf-s5);font-size:var(--cf-t-tiny);display:grid;gap:var(--cf-s1)}
+.srcs li:target{background:var(--cf-sunk);border-radius:var(--cf-r-sm)}
+q{quotes:"\201C" "\201D"}
+a.src{font-size:var(--cf-t-tiny);white-space:nowrap;margin-left:var(--cf-s1)}
+/* issues */
+.issues{display:grid;gap:var(--cf-s3)}
+details.issue>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--cf-s3)}
+details.issue>summary::-webkit-details-marker{display:none}
+details.issue>summary .cf-h3::before{content:"+ ";color:var(--cf-soft)}
+details.issue[open]>summary .cf-h3::before{content:"− "}
+.ctx{margin:var(--cf-s3) 0;padding:var(--cf-s3) var(--cf-s4);background:var(--cf-sunk);border-radius:var(--cf-r-sm);font-size:var(--cf-t-small)}
+.ctx ul{margin:var(--cf-s1) 0 0;padding-left:var(--cf-s4)}
+.stance .who{font-weight:700;font-size:var(--cf-t-small)}
+.stance .none{color:var(--cf-soft)}
+/* matcher */
+.mt{display:grid;gap:var(--cf-s4)}
+.row{display:flex;gap:var(--cf-s2);flex-wrap:wrap;align-items:center}
+.stmt{border:1px solid var(--cf-line-mid);border-radius:var(--cf-r-sm);padding:var(--cf-s3) var(--cf-s4);display:grid;gap:var(--cf-s2);background:var(--cf-paper)}
+.stmt p{margin:0}
+.nav{display:flex;justify-content:space-between;gap:var(--cf-s2)}
+.res li{align-items:center}
+.res .cf-meter{margin-top:var(--cf-s1)}
+.pct{font-weight:750;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cf-s4)}
+.note{margin-top:var(--cf-s4)}
+.foot{margin-top:var(--cf-s6);color:var(--cf-soft);font-size:var(--cf-t-tiny);text-align:center}
+@media (max-width:600px){.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.cf-bar .cf-nav{display:none}.head{padding-top:var(--cf-s5)}}
+</style></head>
+<body class="cf">
+<div class="cf-bar">
+  <span class="cf-logo"><i></i>Ballot</span>
+  <nav class="cf-nav"><a href="#match">Your match</a><a href="#ballot">Candidates</a><a href="#issues">Issues</a></nav>
+  <div class="cf-push"><span class="cf-seg" role="group" aria-label="Theme"><button data-theme-set="day" aria-pressed="true">Day</button><button data-theme-set="night" aria-pressed="false">Night</button></span></div>
+</div>
+
+<main class="page">
+  <div class="head">
+    <span class="cf-label">Saturday 12 December 2026</span>
+    <h1 class="cf-hero">Coffs Harbour council by-election</h1>
+    <p>Collated information about candidates and issues, all info linked from sources and double checked. Current to <span id="upd"></span>.</p>
+    <span id="ball"></span>
+  </div>
+  <div class="cf-phases" id="phases"></div>
+
+  <section class="sec" id="match">
+    <header><h2 class="cf-h2">Find your match</h2></header>
+    <p>Full profiles and issues are further down.</p>
+    <div class="cf-card cf-card--turn mt" id="matcher"></div>
+    <div class="cf-card note cf-small"><span class="cf-label">How to read the result</span>
+      <p style="margin:var(--cf-s2) 0 0">It's a rough guide, not a verdict. Candidates have said very different amounts in public. Some issues have only one or two statements, and summaries of videos are less exact than written policy. Each result shows how many statements it's based on. Read the profiles before you vote.</p></div>
+  </section>
+
+  <section class="sec" id="ballot">
+    <header><h2 class="cf-h2">The candidates</h2><span class="cf-small cf-soft">Ballot paper order</span></header>
+    <p>Open a candidate for their background and their own words.</p>
+    <div class="cf-card cf-card--bold">
+      <div class="paper-head"><span class="cf-label">Ballot paper · councillor</span><span class="cf-small cf-soft">City of Coffs Harbour · number at least one square</span></div>
+      <ul class="cf-rows cf-rows--solid ballot" id="rows"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="issues">
+    <header><h2 class="cf-h2">Local issues</h2><span class="cf-small cf-soft">6 issues</span></header>
+    <p>The background on each issue, then what each candidate has said. "No public statement" means none was found, not that they have no view.</p>
+    <div class="issues" id="issueList"></div>
+  </section>
+
+
+
+  <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. Your answers stay in this browser.</p>
+  <!--AUTH-->
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+const C = DATA.cands, CX = DATA.context, B = DATA.blind;
+const byId = Object.fromEntries(C.map(c=>[c.slug,c]));
+const esc = s => String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const src = (u,t) => u ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t||"source")}</a>` : "";
+const isrc = it => { let t = it.source_title || "source"; if (it.date && !t.includes(it.date)) t += ", " + it.date; return src(it.url, t); };
+const parts = c => { const p=c.name.split(" "); return {first:p.slice(0,-1).join(" "), last:p.slice(-1)[0]}; };
+const initials = c => { const p=parts(c); return (p.first[0]+p.last.replace(/[^A-Za-z]/g,"")[0]).toUpperCase(); };
+const av = (c,s) => `<span class="cf-av av-n${s?" cf-av--s":""}" aria-hidden="true">${initials(c)}</span>`;
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+               set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* theme: day by default, night only from the switch, remembered */
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.themeSet===t));store.set("coffs-theme",t)}
+document.querySelectorAll("[data-theme-set]").forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
+setTheme(store.get("coffs-theme","day"));
+
+document.getElementById("upd").textContent = CX.election.updated;
+/* the ball: before 6pm on election day it's the viewer's move */
+(function(){
+  const close = new Date("2026-12-12T18:00:00+11:00"), now = new Date(), el = document.getElementById("ball");
+  if (now < close) {
+    const day = now.toDateString()===close.toDateString();
+    el.className="cf-ball"; el.textContent = day ? "Vote before 6pm today" : "Vote on Saturday 12 December";
+  } else { el.className="cf-ball cf-ball--them"; el.textContent="Polls closed · with the NSW Electoral Commission for counting"; }
+})();
+
+/* 1. ballot paper */
+function profile(c){
+  const o=c.official, refs=[], idx={};
+  const cite=(url,title,kind)=>{ if(!url) return "";
+    if(!(url in idx)){ let t=title&&title!=="Source"?title:(()=>{try{return new URL(url).hostname.replace(/^www\./,"")}catch(e){return "Source"}})();
+      refs.push({url,title:t,kind:/^(Official|Their words|Quoted in media)$/.test(kind||"")?kind:""}); idx[url]=refs.length; }
+    return `<sup><a href="#s-${c.slug}-${idx[url]}" aria-label="source ${idx[url]}">${idx[url]}</a></sup>`; };
+  const title=it=>{let t=it.source_title||"Source";if(it.date&&!t.includes(it.date))t+=", "+it.date;return t};
+  const end=t=>{t=String(t||"").trim();return /[.!?"”)]$/.test(t)?t:t+"."};
+  const sent=(it,kind)=>esc(end(it.text))+cite(it.url,title(it),kind);
+  const n=parts(c), full=c.name;
+  const party=o.party_membership&&o.party_membership!=="None"?`membership of ${esc(o.party_membership.replace(/^The /,"the "))}`:"no party membership";
+  const aff=o.ballot_affiliation.toLowerCase().startsWith("blank")?"with no affiliation printed beside the name":"as an independent";
+  const intro=`${esc(full)} is enrolled in ${esc(o.locality)} and appears on the ballot ${aff}. ${esc(n.last)}'s official candidate sheet declares ${party}, and that ${esc(n.last)} is not a property developer.`+cite(o.cis_url,"NSW Electoral Commission candidate sheet","Official");
+  const paras=(arr,k)=>{const out=[];for(let i=0;i<arr.length;i+=k)out.push(`<p>${arr.slice(i,i+k).join(" ")}</p>`);return out.join("")};
+  const bg=(c.background||[]).map(x=>sent(x,""));
+  const quotes=(c.statements||[]).filter(x=>x.kind==="verbatim"||x.kind==="media_quote").map(x=>
+     (x.lead?esc(x.lead)+" ":"")+`<q>${esc(String(x.quote||x.text).replace(/^["“]|["”]$/g,""))}</q>`+(x.tail!==undefined?x.tail:(/[.!?]["\u201d]?$/.test(String(x.quote||x.text).trim())?"":"."))+cite(x.url,title(x),x.kind==="verbatim"?"Their words":"Quoted in media"));
+  const summ=(c.statements||[]).filter(x=>!(x.kind==="verbatim"||x.kind==="media_quote")).map(x=>sent(x,"Summary of post or video"));
+  const rec=[...(c.history||[]),...(c.endorsements_preferences||[])].map(x=>sent(x,"")).join(" ");
+  const media=(c.scrutiny||[]).map(x=>esc(end(x.text))+(x.note?" "+esc(end(x.note)):"")+cite(x.url,title(x),"Media")).join(" ");
+  const sec=(h,body)=>body?`<section class="pf"><h4 class="cf-label">${h}</h4>${body}</section>`:"";
+  const html=[
+    sec("Who they are",`<p>${intro}</p>`+paras(bg,2)),
+    sec("What they say",paras(quotes,2)+paras(summ,2)+`<p class="cf-small cf-soft">Words in quotation marks are exact. The rest summarises their posts, videos and interviews.</p>`),
+    sec("Track record and endorsements",rec?`<p>${rec}</p>`:""),
+    sec("Reported in the media",media?`<p>${media}</p>`:""),
+    `<section class="pf"><h4 class="cf-label">Sources <span class="cf-count">${refs.length}</span></h4><ol class="srcs">${refs.map((r,i)=>`<li id="s-${c.slug}-${i+1}"><a href="${esc(r.url)}" target="_blank" rel="noopener nofollow">${esc(r.title)}</a>${r.kind?` <span class="cf-soft">· ${esc(r.kind)}</span>`:""}</li>`).join("")}</ol></section>`
+  ];
+  return `<div class="prof">${html.join("")}</div>`;
+}
+document.getElementById("rows").innerHTML = C.map(c=>{const n=parts(c);return `
+ <li id="c-${c.slug}">
+  <span class="bx" data-box="${c.slug}" aria-label="Ballot position ${c.ballot}">${c.ballot}</span>
+  <div class="cf-grow">
+   <div class="cname">${av(c)}<b>${esc(n.last.toUpperCase())} ${esc(n.first)}</b><span class="cf-tag cf-tag--line">${esc(c.official.ballot_affiliation)}</span></div>
+   <span class="cf-meta">${esc(c.official.locality)} · Party membership: ${esc(c.official.party_membership)}</span>
+   <p>${esc(c.summary_line)}</p>
+   <details class="more pfd"><summary class="cf-btn cf-btn--sm"><span class="o">Background and own words</span><span class="x">Hide background</span></summary>${profile(c)}</details>
+  </div>
+ </li>`}).join("");
+
+/* 2. issues */
+const said = (c,id) => !/^no public statement/i.test(c.issues[id]?.text||"");
+document.getElementById("issueList").innerHTML = CX.issues.map(iss=>{
+  const n = C.filter(c=>said(c,iss.id)).length;
+  return `<details class="cf-card issue"><summary><span class="cf-h3">${esc(iss.title)}</span><span class="cf-small cf-soft"><span class="cf-count">${n} of 5</span> have spoken</span></summary>
+   <div class="ctx"><span class="cf-label">Background</span><ul>${iss.context.map(x=>`<li>${esc(x.text)} ${x.sources.map(s=>src(s.url,s.title)).join(" ")}</li>`).join("")}</ul></div>
+   <ul class="cf-rows cf-rows--solid stance">${C.map(c=>{const it=c.issues[iss.id]||{};const ok=said(c,iss.id);
+     return `<li>${av(c,true)}<div class="cf-grow"><span class="who">${esc(c.name)}</span><span class="cf-meta">${c.ballot} on the ballot</span>
+       <div class="${ok?"":"none"}">${ok?esc(it.text)+" "+(it.urls||[]).map((u,i)=>src(u,"source "+(i+1))).join(" "):'<span class="cf-tag">No public statement</span>'}</div></div></li>`}).join("")}</ul>
+  </details>`}).join("");
+
+/* 3. matcher */
+const issues = B.issues.filter(i=>B.cards.some(c=>c.issue===i.id));
+const M = document.getElementById("matcher");
+let S = null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function phases(stage){
+  const names=["Questions","Result","Candidates","Issues"];
+  document.getElementById("phases").innerHTML = names.map((n,i)=>`<span class="${i===stage?"is-now":(i<stage&&i<2)?"is-done":""}">${(i<stage&&i<2)?"✓ ":""}${n}</span>`).join("");
+}
+let inMatch=true;
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ if(e.target.id==="match") phases(S&&S.step>=issues.length?1:0); else phases({ballot:2,issues:3}[e.target.id]); }}),{threshold:.25});
+["match","ballot","issues"].forEach(id=>io.observe(document.getElementById(id)));
+
+function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
+function start(){
+  const saved = store.get("coffs-last",null);
+  if(saved&&saved.order){ S=saved; S.step=issues.length; }
+  else fresh();
+  render();
+}
+function render(){
+  if(S.step>=issues.length) return results();
+  phases(0);
+  if(S.step<0){
+    M.innerHTML=`<div><span class="cf-label">Before you start</span><h3 class="cf-h1" style="margin-top:var(--cf-s2)">Not sure who to vote for?</h3></div>
+      <p style="margin:0">If you're going in blind, start here. Each question shows what the candidates have said they'll do, with no names attached, so you can judge the ideas, not the people.</p>
+      <ul class="cf-rows cf-rows--solid">
+        <li><span class="bx bx--s">1</span><span class="cf-grow">Say how much each issue matters to you<span class="cf-meta">Skip anything you don't care about</span></span></li>
+        <li><span class="bx bx--s">2</span><span class="cf-grow">Agree, unsure or disagree with each statement<span class="cf-meta">Candidates are shown as A to E, shuffled each time</span></span></li>
+        <li><span class="bx bx--s">3</span><span class="cf-grow">See who you lined up with<span class="cf-meta">Names, sources and who said what are revealed at the end</span></span></li>
+      </ul>
+      <div class="nav"><span class="cf-small cf-soft" style="align-self:center">7 questions · about 3 minutes</span><button class="cf-btn cf-btn--main" id="begin">Start the questions</button></div>`;
+    document.getElementById("begin").onclick=()=>{S.step=0;render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+    return;
+  }
+  const iss=issues[S.step], order=S.order[iss.id], w=S.weights[iss.id], L="ABCDE";
+  const missing=5-order.length;
+  M.innerHTML = `<div class="row" style="justify-content:space-between"><span class="cf-label">Question ${S.step+1} of ${issues.length}</span><span class="cf-small cf-soft">${Object.keys(S.votes).length} rated</span></div>
+   <div class="cf-meter"><i style="width:${S.step/issues.length*100}%"></i></div>
+   <div><h3 class="cf-h2">${esc(iss.title)}</h3><p class="cf-soft cf-small" style="margin:var(--cf-s1) 0 0">${esc(iss.prompt)}</p></div>
+   <div class="row"><span class="cf-small" style="font-weight:650">How much does this matter to you?</span>
+     <span class="cf-seg" role="group" aria-label="Importance">${[[0,"Skip"],[1,"Somewhat"],[2,"A lot"]].map(([v,l])=>`<button data-w="${v}" aria-pressed="${w===v}">${l}</button>`).join("")}</span></div>
+   ${w===undefined?`<p class="cf-small cf-soft" style="margin:0">Choose how much this matters to you to see what the candidates have said.</p>`:w===0?`<div class="cf-empty"><b>Skipped</b>This issue won't count towards your result.</div>`:order.map((k,i)=>{const c=B.cards[k];const v=S.votes[k];
+     return `<div class="stmt"><span class="cf-label">Candidate ${L[i]}</span><p>${esc(c.text)}</p>
+     <span class="cf-seg" role="group" aria-label="Your view on candidate ${L[i]}">${[[2,"Agree"],[0,"Unsure"],[-2,"Disagree"]].map(([val,l])=>`<button data-k="${k}" data-v="${val}" aria-pressed="${v===val}">${l}</button>`).join("")}</span></div>`}).join("")}
+   ${missing&&w?`<p class="cf-small cf-soft" style="margin:0">${missing} candidate${missing>1?"s have":" has"} no public statement on this.</p>`:""}
+   <div class="nav"><button class="cf-btn" id="back">Back</button><button class="cf-btn cf-btn--main" id="next" ${w===undefined?"disabled":""}>${S.step===issues.length-1?"See my result":"Next issue"}</button></div>`;
+  M.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.weights[iss.id]=+b.dataset.w;render()});
+  M.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.votes[b.dataset.k]=+b.dataset.v;render()});
+  document.getElementById("back").onclick=()=>{S.step--;render()};
+  document.getElementById("next").onclick=()=>{S.step++;render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+}
+function score(st){
+  const r=Object.fromEntries(C.map(c=>[c.slug,{got:0,max:0,n:0}]));
+  B.cards.forEach((c,k)=>{const w=st.weights[c.issue]??1;const v=st.votes[k];if(!w||v===undefined)return;
+    const x=r[c.cand];x.got+=w*(v+2);x.max+=w*4;x.n++});
+  return C.map(c=>({c,...r[c.slug],pct:r[c.slug].max?Math.round(r[c.slug].got/r[c.slug].max*100):null}))
+          .sort((a,b)=>(b.pct??-1)-(a.pct??-1));
+}
+function resultRows(rs){return `<ul class="cf-rows cf-rows--solid res">${rs.map(r=>`<li><span class="bx bx--s">${r.c.ballot}</span>${av(r.c,true)}
+   <div class="cf-grow"><b>${esc(r.c.name)}</b><span class="cf-meta">Based on ${r.n} statement${r.n===1?"":"s"}</span><div class="cf-meter"><i style="width:${r.pct??0}%"></i></div></div>
+   <span class="pct">${r.pct===null?"n/a":r.pct+"%"}</span></li>`).join("")}</ul>`}
+function results(){
+  phases(1);
+  store.set("coffs-last",S);
+  const rs=score(S), top=rs[0];
+  document.querySelectorAll("[data-box]").forEach(b=>b.classList.toggle("top",!!top&&top.pct!==null&&b.dataset.box===top.c.slug));
+  const words={"2":"Agree","0":"Unsure","-2":"Disagree"};
+  M.innerHTML = `<div><span class="cf-label">Your result</span><h3 class="cf-h2" style="margin-top:var(--cf-s1)">${top&&top.pct!==null?`Closest to ${esc(top.c.name)}`:"Not enough answers yet"}</h3>
+     <p class="cf-small cf-soft" style="margin:var(--cf-s1) 0 0">How much you agreed with each candidate's statements, weighted by how much each issue matters to you. 50% is neutral.</p></div>
+   ${resultRows(rs)}
+   <details class="more"><summary>Who said what</summary><ul class="cf-rows cf-rows--solid" style="margin-top:var(--cf-s2)">${B.cards.map((c,k)=>({c,k})).filter(({c,k})=>S.votes[k]!==undefined&&(S.weights[c.issue]??1)).map(({c,k})=>
+     `<li>${av(byId[c.cand],true)}<div class="cf-grow"><b>${esc(byId[c.cand].name)}</b> <span class="cf-tag">${words[S.votes[k]]}</span><span class="cf-meta">${esc(c.text)} ${src(c.url||(byId[c.cand].issues[c.issue]?.urls||[])[0],"source")}</span></div></li>`).join("")}</ul></details>
+   <div class="nav"><button class="cf-btn" id="redo">Change answers</button><button class="cf-btn cf-btn--main" id="again">Start again</button></div>`;
+  document.getElementById("redo").onclick=()=>{S.step=0;render()};
+  document.getElementById("again").onclick=()=>{store.set("coffs-last",null);fresh();render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+}
+start();
+</script>
+</body></html>

@@ -1,0 +1,249 @@
+{
+ "slug": "rose",
+ "name": "Sarah Rose",
+ "ballot": 1,
+ "official": {
+  "locality": "Coramba",
+  "ballot_affiliation": "Independent",
+  "party_membership": "None",
+  "property_developer": "Declared not a property developer",
+  "cis_url": "https://elections.nsw.gov.au/getmedia/14e7c942-b512-4c1b-95fe-7c6c450033e5/cis-coffs-harbour-rose-sarah-part-c-cropped.pdf"
+ },
+ "summary_line": "Independent and local finance broker who says she wants a council that plans ahead, manages community funds responsibly and listens and reports back.",
+ "background": [
+  {
+   "text": "Rose has lived in the Coffs Harbour area since 2007 and lives in Coramba.",
+   "source_title": "Coffs Coast News Of The Area: Five candidates put their hands up for Coffs council",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+   "date": "2026",
+   "tier": "media"
+  },
+  {
+   "text": "She runs a mortgage and commercial finance business in Coramba.",
+   "source_title": "The Mid North Coaster",
+   "url": "https://www.themidnorthcoaster.com.au/p/five-locals-enter-race-for-vacant-coffs-harbour-council-seat",
+   "tier": "media"
+  },
+  {
+   "text": "The business trades as Sarah Rose Finance.",
+   "source_title": "Sarah Rose Finance website",
+   "url": "https://sarahrosefinance.com.au/",
+   "tier": "primary"
+  },
+  {
+   "text": "Her business website says she founded Sarah Rose Finance after a Commerce degree. It lists home loans, investment property loans, car and asset finance, business and commercial loans, equity release and refinancing.",
+   "source_title": "Sarah Rose Finance website",
+   "url": "https://sarahrosefinance.com.au/",
+   "date": "accessed 4 Dec 2026",
+   "tier": "primary"
+  },
+  {
+   "text": "In her launch video she describes herself as a former owner of the local business Brontosaurus and a current mortgage broker.",
+   "source_title": "Campaign launch video, Facebook reel",
+   "url": "https://www.facebook.com/reel/1119173457577498/",
+   "date": "9 Nov 2026",
+   "tier": "primary"
+  },
+  {
+   "text": "Her campaign website says she is a local business owner and finance broker who supports local sporting events and community activities.",
+   "source_title": "Sarah Rose for Council website",
+   "url": "https://sarahroseforcouncil.com.au/",
+   "date": "accessed 4 Dec 2026",
+   "tier": "primary"
+  },
+  {
+   "text": "She says she is involved with the Business Women's Network.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  }
+ ],
+ "statements": [
+  {
+   "text": "I want a council that plans ahead, manages community funds responsibly and delivers the infrastructure and services our region needs as it grows.",
+   "kind": "verbatim",
+   "topic": "Campaign website, general",
+   "source_title": "Sarah Rose for Council website",
+   "url": "https://sarahroseforcouncil.com.au/",
+   "date": "accessed 4 Dec 2026",
+   "lead": "Her campaign website says:"
+  },
+  {
+   "text": "I will work for practical growth, a strong local economy, well-maintained community facilities and a council that listens, explains its decisions and follows through across the whole Coffs Harbour Local Government Area.",
+   "kind": "verbatim",
+   "topic": "Campaign website, general",
+   "source_title": "Sarah Rose for Council website",
+   "url": "https://sarahroseforcouncil.com.au/",
+   "date": "accessed 4 Dec 2026",
+   "lead": "It goes on:"
+  },
+  {
+   "text": "Her five-point platform is to enhance community liveability, make responsible decisions, plan well for growth, back Coffs locals, and listen and report back.",
+   "kind": "paraphrase",
+   "topic": "Platform",
+   "source_title": "Five-point platform carousel, Facebook",
+   "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid02tLPXSHWAP12ydBiEjgTy67613WA425UJ4tBjK911ae8mFZVPxkqnUuesxbs17mMsl",
+   "date": "11 Nov 2026"
+  },
+  {
+   "text": "Her website objectives include well-maintained roads, parks, sporting grounds, footpaths and public spaces, and transparent budgeting, clear priorities and good stewardship of ratepayers' money.",
+   "kind": "paraphrase",
+   "topic": "Roads and finances",
+   "source_title": "Sarah Rose for Council website",
+   "url": "https://sarahroseforcouncil.com.au/",
+   "date": "accessed 4 Dec 2026"
+  },
+  {
+   "text": "She says liveability is about everyday essentials, that well-maintained roads, parks, sporting grounds and public spaces matter to families, and that council should listen and make practical, visible improvements.",
+   "kind": "paraphrase",
+   "topic": "Liveability",
+   "source_title": "Objective Spotlight Part 1, Facebook",
+   "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid02Zpe2cmhwCr4VGTnszrm5j8SVmWzo6p5LdMh7jBG1jQJMTSBVrKAgG9Ve9yTKQj6pl",
+   "date": "17 Nov 2026"
+  },
+  {
+   "text": "She says she will scrutinise how council decisions are funded, their ongoing costs and value for ratepayers, and that people should understand why council made a decision.",
+   "kind": "paraphrase",
+   "topic": "Responsible decisions",
+   "source_title": "Objective Spotlight Part 2, Facebook",
+   "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid028t9jNSEzx9K8uaokobf1onNrdtgoryVuhWtncqt52YbbLPMgYtER9qMrD2LBQdG9l",
+   "date": "17 Nov 2026"
+  },
+  {
+   "text": "Growth can bring opportunity, but the planning needs to keep up. I want council to advocate for the roads, services and community facilities people need as our area grows, and to work with other levels of government to make sure those needs are considered early.",
+   "kind": "verbatim",
+   "topic": "Growth",
+   "source_title": "Objective Spotlight Part 3, Facebook",
+   "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid0te5yGh4pbs95jNEgZLBuPtjvcNCJ8kA4d5FkQ6K8ZX1vBfwTFrpyNxLT5dBcfGG1l",
+   "date": "17 Nov 2026",
+   "lead": "On growth, she writes:"
+  },
+  {
+   "text": "She says local businesses, workers and community groups define the area, and wants council to engage early with them on decisions that affect them.",
+   "kind": "paraphrase",
+   "topic": "Back Coffs locals",
+   "source_title": "Objective Spotlight Part 4, Facebook",
+   "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid0eEr69TDNbJmADLd35CycBdE5u912Kf5qJsw3ts5sT5UGtbiXzSf8cCjpsKbUVa2fl",
+   "date": "17 Nov 2026"
+  },
+  {
+   "text": "People deserve to know their concerns have been heard and what happens next. I want to be approachable, follow up on issues residents raise and report back on progress, even when there are delays or council can't do exactly what people have asked.",
+   "kind": "verbatim",
+   "topic": "Listening and reporting back",
+   "source_title": "Objective Spotlight Part 5, Facebook",
+   "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid02CWpNoP8FmzVXBGGAbJuBszxHjm6KXJsEMVFUb7m2LAtMpfHEsAENicTJfxq6fKU7l",
+   "date": "17 Nov 2026",
+   "lead": "On listening to residents:"
+  },
+  {
+   "text": "In her launch video she says her work has taught her listening, seeing the bigger picture and making practical, responsible decisions.",
+   "kind": "paraphrase",
+   "topic": "Launch video",
+   "source_title": "Campaign launch video, Facebook reel",
+   "url": "https://www.facebook.com/reel/1119173457577498/",
+   "date": "9 Nov 2026"
+  },
+  {
+   "kind": "media_quote",
+   "quote": "I'm running because I don't want to sit on the sidelines. I want to understand the roadblocks and help find workable solutions for our whole community.",
+   "text": "",
+   "source_title": "Coffs Coast News Of The Area",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council",
+   "lead": "She told local media:"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "In the Shire Bosses questionnaire she said she supports revitalising the Jetty Foreshore with the NSW Government, and wants public access, open space, Gumbaynggirr heritage, views and local character protected, plus clear information on traffic, parking and costs.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "She wants full business cases for major spending published in plain language, covering ongoing costs, funding, risks and expected benefits, along with how councillors voted.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "She said she is standing as an independent and her decisions won't follow party direction. She offers contact by email or in person, including in villages and rural areas, and regular public updates on issues raised.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "kind": "paraphrase",
+   "text": "Her first priority would be clearer information on how rural road repairs are prioritised and scheduled.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  }
+ ],
+ "issues": {
+  "1": {
+   "text": "Says she is standing as an independent and won't follow party direction. Offers contact by email or in person, including in villages and rural areas, and regular public updates on issues raised, action taken and what is outstanding.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+    "https://sarahroseforcouncil.com.au/"
+   ],
+   "year": "2026"
+  },
+  "2": {
+   "text": "Supports revitalising the Jetty Foreshore with the NSW Government. Wants public access, open space, Gumbaynggirr heritage, views and local character protected, and clear information on traffic, parking and costs.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+   ],
+   "year": "2026"
+  },
+  "3": {
+   "text": "No public statement found",
+   "urls": [],
+   "year": "none"
+  },
+  "4": {
+   "text": "No public statement found",
+   "urls": [],
+   "year": "none"
+  },
+  "5": {
+   "text": "Supports well-maintained roads, parks, sporting grounds and public spaces, and infrastructure that keeps pace with growth. Her first priority would be clearer information on how rural road repairs are prioritised and scheduled.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+    "https://www.facebook.com/sarahroseforcouncil/posts/pfbid02Zpe2cmhwCr4VGTnszrm5j8SVmWzo6p5LdMh7jBG1jQJMTSBVrKAgG9Ve9yTKQj6pl",
+    "https://www.facebook.com/sarahroseforcouncil/posts/pfbid0te5yGh4pbs95jNEgZLBuPtjvcNCJ8kA4d5FkQ6K8ZX1vBfwTFrpyNxLT5dBcfGG1l",
+    "https://sarahroseforcouncil.com.au/"
+   ],
+   "year": "2026"
+  },
+  "6": {
+   "text": "Wants full business cases for major spending published in plain language (ongoing costs, funding, risks, expected benefits) and councillor votes made public. Says she will scrutinise ongoing costs and value for ratepayers.",
+   "urls": [
+    "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+    "https://sarahroseforcouncil.com.au/"
+   ],
+   "year": "2026"
+  }
+ },
+ "history": [
+  {
+   "text": "This is her first run for local government. She did not contest the September 2024 council election.",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"
+  }
+ ],
+ "endorsements_preferences": [
+  {
+   "text": "She says her how-to-vote card recommends no preferences.",
+   "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four",
+   "date": "2026-12-09"
+  },
+  {
+   "text": "An 8 December campaign video asks voters to put 1 next to her name, first on the ballot.",
+   "source_title": "Sarah Rose for Coffs Council, Facebook reel",
+   "url": "https://www.facebook.com/reel/1169390572154216/",
+   "date": "2026-12-08"
+  }
+ ],
+ "scrutiny": []
+}

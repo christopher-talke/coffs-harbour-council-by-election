@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="day" data-density="roomy">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ballot · Coffs Harbour by-election</title>
+<style>/* Campfire design system
+One stylesheet for every tool: client portals (Gatepost), ops panels (Dogwatch), small apps.
+Two switches on any ancestor (usually <html>):
+data-theme="day" | "night" (default: day; night only when the viewer picks it)
+data-density="roomy" | "compact" (default: roomy)
+Every class starts with cf- so it can sit next to an older stylesheet while a tool moves over. */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+/* surfaces */
+--cf-canvas: #f8f4ec;
+--cf-paper: #ffffff;
+--cf-sunk: #f1ebdf;
+--cf-line: #e6dfd1;
+--cf-line-mid: #bdb5a3; /* cards inside cards, where line is too faint and line-strong too heavy */
+--cf-line-strong: #1d1d1b;
+
+/* text */
+--cf-ink: #1d1d1b;
+--cf-soft: #6b665c;
+--cf-faint: #9a9487;
+--cf-link: #1f5fbf;
+
+/* the one loud colour: it's your turn */
+--cf-turn: #ffd84d;
+--cf-turn-ink: #1d1d1b; /* text and borders ON a yellow fill */
+--cf-turn-bg: #fff4c9; /* yellow washed into paper: a card or row waiting on you */
+--cf-turn-text: #765700; /* yellow-family text on paper, sunk or turn-bg; never use --cf-turn for text */
+
+/* states (bg / text pairs) */
+--cf-done: #1f8a4c; --cf-done-bg: #d8f0df; --cf-done-ink: #165c34;
+--cf-work: #2f6fd6; --cf-work-bg: #dde8fb; --cf-work-ink: #1b4593;
+--cf-wait-bg: #eee8db; --cf-wait-ink: #4f4a40;
+--cf-stop: #d64545; --cf-stop-bg: #fde2e2; --cf-stop-ink: #9b1c1c;
+--cf-fail-bg: #fff; --cf-fail-ink: #b3261e;
+
+/* actors */
+--cf-a1: #e0723a; --cf-a2: #3a7be0; --cf-a3: #8a4fd1; --cf-a4: #1f8a4c; --cf-a5: #c2410c; --cf-a6: #0f766e;
+--cf-solid: #1d1d1b; --cf-on-solid: #ffffff; --cf-fill: #1d1d1b; --cf-turn-wash: 28%;
+--cf-main: #1d1d1b; --cf-on-main: #ffffff;
+--cf-on-stop: #ffffff; --cf-on-work: #ffffff; /* text and icons on solid stop / work fills */
+--cf-agent: var(--cf-solid); --cf-agent-ink: #ffffff; --cf-agent-edge: 0 0 0 transparent;
+
+/* type */
+--cf-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+--cf-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+--cf-t-hero: 36px; --cf-t-h1: 28px; --cf-t-h2: 21px; --cf-t-h3: 17px;
+--cf-t-body: 17px; --cf-t-small: 14px; --cf-t-tiny: 12px;
+--cf-lh: 1.5;
+
+/* space and shape */
+--cf-s1: 4px; --cf-s2: 8px; --cf-s3: 12px; --cf-s4: 18px; --cf-s5: 26px; --cf-s6: 40px;
+--cf-r: 14px; --cf-r-sm: 8px; --cf-pill: 999px;
+--cf-control: 42px;
+--cf-shadow: 0 1px 0 var(--cf-line), 0 10px 34px rgba(60, 40, 0, .08);
+--cf-lift: 0 4px 18px rgba(60, 40, 0, .12);
+--cf-ease: cubic-bezier(.2, .7, .3, 1);
+--cf-edge: 0 0 0 transparent;
+color-scheme: light;
+}
+
+/* night: soft charcoal with a hint of warmth. Never brown, never blue-grey.
+Solid things (pressed tabs, meters, agent tiles) become raised grey, not inverted cream.
+Only the one main button stays light. Yellow stays yellow. */
+[data-theme="night"] {
+--cf-canvas: #121211; --cf-paper: #2a2926; --cf-sunk: #1d1c1a;
+--cf-line: #45433e; --cf-line-mid: #57554e; --cf-line-strong: #6a6862;
+--cf-ink: #e4e1da; --cf-soft: #a19e96; --cf-faint: #74716a; --cf-link: #8ab4ff;
+--cf-turn-bg: #37332a; --cf-turn-text: #ffdc66;
+--cf-solid: #45433e; --cf-on-solid: #ece9e2; --cf-fill: #8f8c85; --cf-turn-wash: 12%;
+--cf-main: #d9d5cb; --cf-on-main: #161614; --cf-on-stop: #161614; --cf-on-work: #161614;
+--cf-done-bg: #16301f; --cf-done-ink: #86dba2; --cf-done: #3fae66;
+--cf-work-bg: #1a2740; --cf-work-ink: #a3c2ff; --cf-work: #5b8fe8;
+--cf-wait-bg: #34332f; --cf-wait-ink: #c4c1b9;
+--cf-stop-bg: #3d1b1b; --cf-stop-ink: #ffb1ab; --cf-stop: #e5534b;
+--cf-fail-bg: transparent; --cf-fail-ink: #ff8f87;
+--cf-agent: #151514; --cf-agent-ink: #ece9e2; --cf-agent-edge: inset 0 0 0 1px #5a5852;
+--cf-shadow: 0 1px 0 rgba(0,0,0,.5), 0 12px 32px rgba(0,0,0,.45);
+--cf-edge: inset 0 1px 0 rgba(255,255,255,.06);
+--cf-lift: 0 6px 20px rgba(0,0,0,.55);
+color-scheme: dark;
+}
+/* compact: same look, ops density. For panels people stare at all day. */
+[data-density="compact"] {
+--cf-t-hero: 24px; --cf-t-h1: 20px; --cf-t-h2: 16px; --cf-t-h3: 14px;
+--cf-t-body: 14px; --cf-t-small: 12.5px; --cf-t-tiny: 12px;
+--cf-lh: 1.4;
+--cf-s1: 3px; --cf-s2: 6px; --cf-s3: 9px; --cf-s4: 12px; --cf-s5: 16px; --cf-s6: 24px;
+--cf-r: 10px; --cf-r-sm: 6px;
+--cf-control: 30px;
+}
+
+/* ---------- 2. Base ---------- */
+.cf, .cf * { box-sizing: border-box; }
+.cf { background: var(--cf-canvas); color: var(--cf-ink); font: var(--cf-t-body)/var(--cf-lh) var(--cf-sans); -webkit-font-smoothing: antialiased; }
+.cf a { color: var(--cf-link); text-decoration: none; }
+.cf a:hover { text-decoration: underline; }
+.cf :focus-visible { outline: 3px solid var(--cf-turn); outline-offset: 2px; border-radius: 4px; }
+.cf-mono { font-family: var(--cf-mono); font-size: max(12px, .9em); } /* never under 12px, in either density */
+.cf-soft { color: var(--cf-soft); }
+.cf-small { font-size: var(--cf-t-small); }
+.cf-label { font: 700 var(--cf-t-tiny)/1 var(--cf-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--cf-soft); }
+.cf-hero { font-size: var(--cf-t-hero); font-weight: 750; letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+.cf-h1 { font-size: var(--cf-t-h1); font-weight: 750; letter-spacing: -.015em; line-height: 1.15; margin: 0; }
+.cf-h2 { font-size: var(--cf-t-h2); font-weight: 700; margin: 0; }
+.cf-h3 { font-size: var(--cf-t-h3); font-weight: 700; margin: 0; }
+.cf-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- 3. Buttons ---------- */
+.cf-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--cf-s2); min-height: var(--cf-control); padding: 0 calc(var(--cf-s4) + 2px); border-radius: var(--cf-pill); border: 2px solid var(--cf-ink); background: var(--cf-paper); color: var(--cf-ink); font: 650 calc(var(--cf-t-small) + 1px)/1 var(--cf-sans); white-space: nowrap; cursor: pointer; text-decoration: none; transition: transform .12s var(--cf-ease), box-shadow .12s; }
+.cf-btn:hover { box-shadow: var(--cf-lift); text-decoration: none; }
+.cf-btn:active { transform: translateY(1px); }
+.cf-btn:disabled { opacity: .45; cursor: default; box-shadow: none; }
+.cf-btn--main { background: var(--cf-main); border-color: var(--cf-main); color: var(--cf-on-main); }
+.cf-btn--yes { background: var(--cf-done); border-color: var(--cf-done); color: #fff; }
+.cf-btn--turn { background: var(--cf-turn); border-color: var(--cf-turn-ink); color: var(--cf-turn-ink); }
+.cf-btn--quiet { border-color: transparent; background: transparent; color: var(--cf-link); padding-inline: var(--cf-s2); }
+.cf-btn--quiet:hover { box-shadow: none; text-decoration: underline; }
+.cf-btn--danger { border-color: var(--cf-stop); color: var(--cf-stop-ink); background: var(--cf-paper); }
+.cf-btn--kill { background: var(--cf-stop); border-color: var(--cf-stop); color: var(--cf-on-stop); letter-spacing: .02em; }
+.cf-btn--sm { min-height: calc(var(--cf-control) - 10px); padding: 0 var(--cf-s3); font-size: var(--cf-t-tiny); border-width: 1.5px; }
+.cf-btn--block { width: 100%; }
+/* segmented control: buttons filter (aria-pressed), links or buttons navigate (aria-current="page").
+It scrolls sideways rather than overflowing a narrow screen. */
+.cf-seg { display: inline-flex; max-width: 100%; min-width: 0; overflow-x: auto; scrollbar-width: none; background: var(--cf-sunk); border-radius: var(--cf-pill); padding: 3px; gap: 2px; }
+.cf-seg > button, .cf-seg > a { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; border: 0; background: transparent; color: var(--cf-soft); font: 600 var(--cf-t-small)/1 var(--cf-sans); padding: 0 var(--cf-s3); min-height: max(24px, calc(var(--cf-control) - 8px)); border-radius: var(--cf-pill); cursor: pointer; text-decoration: none; }
+.cf-seg > button:hover, .cf-seg > a:hover { color: var(--cf-ink); text-decoration: none; }
+.cf-seg > [aria-pressed="true"], .cf-seg > [aria-current="page"] { background: var(--cf-solid); color: var(--cf-on-solid); }
+.cf-seg > [aria-pressed="true"]:hover, .cf-seg > [aria-current="page"]:hover { color: var(--cf-on-solid); }
+.cf .cf-seg > :focus-visible { outline-offset: -3px; border-radius: var(--cf-pill); }
+
+/* ---------- 4. Tags, states, counts ---------- */
+.cf-tag { display: inline-flex; align-items: center; gap: 5px; font: 700 var(--cf-t-tiny)/1 var(--cf-sans); padding: 5px 9px; border-radius: var(--cf-pill); background: var(--cf-wait-bg); color: var(--cf-wait-ink); white-space: nowrap; vertical-align: middle; }
+.cf-tag--turn { background: var(--cf-turn); color: var(--cf-turn-ink); }
+.cf-tag--work { background: var(--cf-work-bg); color: var(--cf-work-ink); }
+.cf-tag--done { background: var(--cf-done-bg); color: var(--cf-done-ink); }
+.cf-tag--stop { background: var(--cf-stop-bg); color: var(--cf-stop-ink); }
+.cf-tag--fail { background: var(--cf-fail-bg); color: var(--cf-fail-ink); box-shadow: inset 0 0 0 1.5px currentColor; }
+.cf-tag--line { background: transparent; box-shadow: inset 0 0 0 1px var(--cf-line); color: var(--cf-soft); }
+.cf-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.cf-dot--live { animation: cf-pulse 1.6s var(--cf-ease) infinite; }
+@keyframes cf-pulse { 0% { box-shadow: 0 0 0 0 currentColor; } 70% { box-shadow: 0 0 0 6px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .cf-dot--live { animation: none; } .cf-btn { transition: none; } }
+.cf-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--cf-pill); background: var(--cf-sunk); color: var(--cf-soft); font: 700 var(--cf-t-tiny)/1 var(--cf-sans); }
+.cf-count--turn { background: var(--cf-turn); color: var(--cf-turn-ink); }
+
+/* chip: a tag you can press (a <button> or <a>). The border is what tells it apart from a tag.
+--turn waiting on you · --ok fine · --warn off, e.g. stale (outlined red, never yellow) · --stop stopped */
+.cf-chip { --_bg: var(--cf-wait-bg); --_fg: var(--cf-wait-ink); --_edge: var(--cf-line-mid); display: inline-flex; align-items: center; gap: 6px; min-height: max(24px, calc(var(--cf-control) - 12px)); padding: 0 10px; border: 0; border-radius: var(--cf-pill); background: var(--_bg); color: var(--_fg); box-shadow: inset 0 0 0 1.5px var(--_edge); font: 700 var(--cf-t-tiny)/1 var(--cf-sans); white-space: nowrap; vertical-align: middle; cursor: pointer; }
+.cf a.cf-chip { color: var(--_fg); }
+.cf-chip:hover, .cf a.cf-chip:hover { box-shadow: inset 0 0 0 1.5px currentColor, var(--cf-lift); text-decoration: none; }
+.cf-chip:active { transform: translateY(1px); }
+.cf-chip:disabled { opacity: .45; cursor: default; box-shadow: inset 0 0 0 1.5px var(--_edge); transform: none; }
+.cf .cf-chip:focus-visible { border-radius: var(--cf-pill); }
+.cf-chip--turn { --_bg: var(--cf-turn); --_fg: var(--cf-turn-ink); --_edge: var(--cf-turn-ink); }
+.cf-chip--ok { --_bg: var(--cf-done-bg); --_fg: var(--cf-done-ink); --_edge: var(--cf-done); }
+.cf-chip--warn { --_bg: var(--cf-fail-bg); --_fg: var(--cf-fail-ink); --_edge: currentColor; }
+.cf-chip--stop { --_bg: var(--cf-stop-bg); --_fg: var(--cf-stop-ink); --_edge: var(--cf-stop); }
+
+/* ---------- 5. Actors: people are circles, agents are squares, systems are outlines ---------- */
+.cf-av { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; font: 750 12px/1 var(--cf-sans); color: #fff; flex: none; background: var(--cf-a2); }
+.cf-av--s { width: 24px; height: 24px; font-size: 10px; }
+.cf-av--l { width: 44px; height: 44px; font-size: 15px; }
+.cf-av--agent { border-radius: 8px; background: var(--cf-agent); color: var(--cf-agent-ink); box-shadow: var(--cf-agent-edge); font-family: var(--cf-mono); }
+.cf-av--system { border-radius: 8px; background: transparent; color: var(--cf-soft); box-shadow: inset 0 0 0 1.5px var(--cf-line); }
+.cf-av[data-c="1"] { background: var(--cf-a1); } .cf-av[data-c="2"] { background: var(--cf-a2); } .cf-av[data-c="3"] { background: var(--cf-a3); }
+.cf-av[data-c="4"] { background: var(--cf-a4); } .cf-av[data-c="5"] { background: var(--cf-a5); } .cf-av[data-c="6"] { background: var(--cf-a6); }
+.cf-avs { display: inline-flex; }
+.cf-avs .cf-av { margin-left: -7px; box-shadow: 0 0 0 2px var(--cf-canvas); }
+.cf-avs .cf-av:first-child { margin-left: 0; }
+
+/* ---------- 6. Surfaces ---------- */
+.cf-bar { display: flex; align-items: center; gap: var(--cf-s5); padding: var(--cf-s3) var(--cf-s5); background: var(--cf-paper); border-bottom: 1px solid var(--cf-line); }
+.cf-logo { display: inline-flex; align-items: center; gap: var(--cf-s2); font-weight: 800; font-size: calc(var(--cf-t-body) + 1px); color: var(--cf-ink); }
+.cf-logo i { width: 22px; height: 22px; border-radius: 6px; background: var(--cf-turn); border: 2px solid var(--cf-ink); }
+.cf-nav { display: flex; gap: var(--cf-s4); font-weight: 650; font-size: var(--cf-t-small); }
+.cf-nav a { color: var(--cf-soft); display: inline-flex; gap: 6px; align-items: center; }
+.cf-nav a[aria-current="page"] { color: var(--cf-ink); }
+.cf-bar .cf-push { margin-left: auto; display: flex; gap: var(--cf-s3); align-items: center; }
+.cf-card { background: var(--cf-paper); border: 1px solid var(--cf-line); border-radius: var(--cf-r); padding: var(--cf-s4) var(--cf-s4); box-shadow: var(--cf-edge); }
+.cf-card--bold { border: 2px solid var(--cf-line-strong); }
+.cf-card--turn { border: 2px solid var(--cf-turn-ink); box-shadow: 6px 6px 0 var(--cf-turn); }
+.cf-card--stop { border: 2px solid var(--cf-stop); }
+
+/* tile: a card that previews a tool and links to it */
+.cf-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--cf-s4); }
+.cf-tile { background: var(--cf-paper); border: 1px solid var(--cf-line); border-radius: var(--cf-r); padding: var(--cf-s4) var(--cf-s4) var(--cf-s4); transition: box-shadow .15s var(--cf-ease); box-shadow: var(--cf-edge); }
+.cf-tile:hover { box-shadow: var(--cf-lift); }
+.cf-tile > h3 { font-size: var(--cf-t-h3); font-weight: 750; margin: 0 0 var(--cf-s3); text-align: center; }
+.cf-tile > h3 a { color: var(--cf-ink); }
+.cf-tile > h3 small { color: var(--cf-soft); font-weight: 500; margin-left: 4px; }
+.cf-tile--turn { border: 2px solid var(--cf-turn-ink); box-shadow: 5px 5px 0 var(--cf-turn); }
+
+/* rows: the list inside a tile, panel or page */
+.cf-rows { list-style: none; margin: 0; padding: 0; }
+.cf-rows > li { display: flex; gap: var(--cf-s3); align-items: flex-start; padding: var(--cf-s2) 0; font-size: calc(var(--cf-t-body) - 2px); line-height: 1.35; }
+.cf-rows > li + li { border-top: 1px dashed var(--cf-line); }
+.cf-rows .cf-grow { flex: 1; min-width: 0; }
+/* a quiet "waiting on you" marker for a meta or foot line: a small turn-coloured dot, no yellow fill */
+.cf-turnmark::before { content: ""; display: inline-block; flex: none; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--cf-turn); box-shadow: inset 0 0 0 1px var(--cf-turn-text); vertical-align: .05em; }
+.cf-foot.cf-turnmark::before { margin-right: 0; } /* the foot's own gap spaces it */
+/* read by screen readers only */
+.cf-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+.cf-rows .cf-meta { display: block; color: var(--cf-soft); font-size: var(--cf-t-tiny); margin-top: 2px; }
+.cf-rows--solid > li + li { border-top-style: solid; }
+.cf-rows--pad > li { padding: var(--cf-s3) var(--cf-s4); }
+
+/* the ball: who has to move next. Every screen leads with one. */
+.cf-ball { display: inline-flex; gap: var(--cf-s2); align-items: center; background: var(--cf-turn); color: var(--cf-turn-ink); padding: var(--cf-s2) var(--cf-s4); border-radius: var(--cf-pill); font-weight: 750; font-size: var(--cf-t-small); }
+.cf-ball--them { background: var(--cf-wait-bg); color: var(--cf-wait-ink); }
+.cf-ball--stop { background: var(--cf-stop); color: var(--cf-on-stop); }
+
+/* phases */
+.cf-phases { display: flex; background: var(--cf-paper); border-radius: var(--cf-pill); padding: 5px; border: 1px solid var(--cf-line); }
+.cf-phases > * { flex: 1; text-align: center; padding: var(--cf-s2); border-radius: var(--cf-pill); font-weight: 650; font-size: var(--cf-t-small); color: var(--cf-soft); white-space: nowrap; }
+.cf-phases .is-done { color: var(--cf-done); }
+.cf-phases .is-now { background: var(--cf-solid); color: var(--cf-on-solid); }
+
+/* gate: the one next decision, given its own bold card */
+.cf-gate { display: flex; gap: var(--cf-s4); align-items: center; flex-wrap: wrap; background: var(--cf-paper); border: 2px solid var(--cf-line-strong); border-radius: var(--cf-r); padding: var(--cf-s4) var(--cf-s5); }
+.cf-gate .cf-grow { flex: 1; min-width: 220px; }
+.cf-gate strong { display: block; font-size: var(--cf-t-h3); margin-top: 4px; }
+
+/* board: columns of cards (kanban). Columns share the width; an empty one shrinks so full ones get the room. */
+.cf-board { display: flex; gap: var(--cf-s3); overflow-x: auto; padding-bottom: var(--cf-s2); }
+.cf-col { flex: 1 1 220px; min-width: 220px; background: var(--cf-sunk); border-radius: var(--cf-r); padding: var(--cf-s3); min-height: 120px; }
+.cf-col--empty, .cf-col:not(:has(.cf-item)) { flex: 0 1 140px; min-width: 140px; }
+.cf-col > header, .cf-col > summary { display: flex; justify-content: space-between; align-items: center; gap: var(--cf-s2); margin: 0 2px var(--cf-s3); font-weight: 750; font-size: var(--cf-t-small); list-style: none; }
+.cf-col > summary::-webkit-details-marker { display: none; }
+.cf-col-name { flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* cut with an ellipsis; put the full name in title="" */
+.cf-col > header .cf-count, .cf-col > summary .cf-count { flex: none; }
+.cf-col--turn { background: color-mix(in srgb, var(--cf-turn) var(--cf-turn-wash), var(--cf-sunk)); }
+@media (min-width: 701px) { /* a <details> column is always open on wide screens */
+details.cf-col::details-content { content-visibility: visible; display: block; }
+details.cf-col > summary { pointer-events: none; }
+}
+@media (max-width: 700px) { /* phones: the board stacks; turn columns first; a column can fold to its name and count */
+.cf-board { flex-direction: column; overflow: visible; gap: var(--cf-s2); }
+.cf-col, .cf-col--empty, .cf-col:not(:has(.cf-item)) { flex: none; width: 100%; min-width: 0; min-height: 0; }
+.cf-col--turn { order: -1; }
+.cf-col > summary, .cf-col.is-shut > header { min-height: 44px; margin-bottom: 0; cursor: pointer; }
+details.cf-col[open] > summary { margin-bottom: var(--cf-s3); }
+.cf-col > summary::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 var(--cf-s1) 0 2px; border: solid var(--cf-soft); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform .12s; }
+details.cf-col[open] > summary::before { transform: rotate(45deg); }
+.cf-col.is-shut > :not(header) { display: none; } /* button-toggled variant: page script adds is-shut */
+}
+.cf-item { background: var(--cf-paper); border: 1px solid var(--cf-line); border-radius: var(--cf-r-sm); padding: var(--cf-s2) var(--cf-s3); font-size: var(--cf-t-small); line-height: 1.35; box-shadow: var(--cf-edge); }
+.cf-item + .cf-item { margin-top: var(--cf-s2); }
+.cf-item .cf-top { display: flex; justify-content: space-between; gap: var(--cf-s2); align-items: center; margin-bottom: 4px; }
+.cf-item .cf-foot { display: flex; gap: 6px; align-items: center; margin-top: 6px; color: var(--cf-soft); font-size: var(--cf-t-tiny); }
+.cf-item--turn { border: 2px solid var(--cf-turn-ink); box-shadow: 3px 3px 0 var(--cf-turn); }
+
+/* meter */
+.cf-meter { height: 8px; border-radius: var(--cf-pill); background: var(--cf-sunk); overflow: hidden; }
+.cf-meter > i { display: block; height: 100%; background: var(--cf-fill); border-radius: inherit; }
+.cf-meter--warn > i { background: var(--cf-turn); }
+.cf-meter--stop > i { background: var(--cf-stop); }
+.cf-meter--done > i { background: var(--cf-done); }
+.cf-nowrap { white-space: nowrap; }
+
+/* stat */
+.cf-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--cf-s3); }
+.cf-stat { background: var(--cf-paper); border: 1px solid var(--cf-line); border-radius: var(--cf-r); padding: var(--cf-s3) var(--cf-s4); box-shadow: var(--cf-edge); }
+.cf-stat b { display: block; font-size: var(--cf-t-h1); font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.cf-stat span { color: var(--cf-soft); font-size: var(--cf-t-small); }
+
+/* feed and log */
+.cf-feed > * { display: flex; gap: var(--cf-s3); padding: var(--cf-s3) 0; }
+.cf-feed > * + * { border-top: 1px solid var(--cf-line); }
+.cf-log { font: var(--cf-t-tiny)/1.6 var(--cf-mono); background: var(--cf-sunk); border-radius: var(--cf-r-sm); padding: var(--cf-s3); overflow: auto; }
+.cf-log > div { display: grid; grid-template-columns: 70px 90px 1fr; gap: var(--cf-s3); white-space: nowrap; }
+.cf-log time { color: var(--cf-faint); }
+.cf-log .is-turn { background: var(--cf-turn); color: var(--cf-turn-ink); border-radius: 3px; padding: 0 3px; }
+.cf-log .is-stop { color: var(--cf-stop-ink); }
+
+/* ---------- tables ----------
+A table sits edge to edge in a cf-tablecard, with an optional cf-tablebar on top.
+Rows are calm: light header, one hairline per row, a hover wash, and state shown by a tag or a left bar,
+never by colouring the whole row. Numbers are tabular and right-aligned. Under 640px a cf-table--stack
+turns each row into a small card (give each td a data-label). */
+.cf-tablecard { background: var(--cf-paper); border: 1px solid var(--cf-line); border-radius: var(--cf-r); overflow: hidden; box-shadow: var(--cf-edge); }
+.cf-tablebar { display: flex; flex-wrap: wrap; gap: var(--cf-s3); align-items: center; padding: var(--cf-s3) var(--cf-s4); border-bottom: 1px solid var(--cf-line); }
+.cf-tablebar .cf-input { min-height: calc(var(--cf-control) - 6px); max-width: 260px; font-size: var(--cf-t-small); }
+.cf-tablebar .cf-push { margin-left: auto; display: flex; gap: var(--cf-s2); align-items: center; color: var(--cf-soft); font-size: var(--cf-t-small); }
+.cf-table-wrap { overflow-x: auto; }
+.cf-tablecard .cf-table-wrap { max-height: var(--cf-table-max, none); overflow: auto; }
+.cf-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: var(--cf-t-small); font-variant-numeric: tabular-nums; }
+.cf-table th { text-align: left; white-space: nowrap; font: 650 var(--cf-t-tiny)/1.2 var(--cf-sans); color: var(--cf-soft); padding: var(--cf-s2) var(--cf-s3); background: var(--cf-sunk); border-bottom: 1px solid var(--cf-line); position: sticky; top: 0; z-index: 1; }
+.cf-table td { padding: var(--cf-s3); border-bottom: 1px solid var(--cf-line); vertical-align: middle; }
+.cf-table tr > :first-child { padding-left: var(--cf-s4); }
+.cf-table tr > :last-child { padding-right: var(--cf-s4); }
+.cf-table tbody tr:last-child > td { border-bottom: 0; }
+.cf-table tbody tr:hover > td { background: color-mix(in srgb, var(--cf-ink) 3.5%, var(--cf-paper)); }
+.cf-table .cf-r { text-align: right; }
+.cf-table .cf-fit { width: 1%; white-space: nowrap; }
+.cf-table .cf-nowrap { white-space: nowrap; }
+.cf-table .cf-faint { color: var(--cf-faint); }
+
+/* plain: a table with no card, for small reference tables inside cards and docs */
+.cf-table--plain th { background: none; position: static; padding-left: 0; border-bottom: 1px solid var(--cf-line-strong); }
+.cf-table--plain td { padding-left: 0; }
+.cf-table--plain tr > :first-child { padding-left: 0; }
+.cf-table--plain tbody tr:hover > td { background: none; }
+
+/* sorting: put a button in the th and set aria-sort on the th */
+.cf-sort { all: unset; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; border-radius: 4px; }
+.cf-sort::after { content: "↕"; opacity: .35; font-size: 10px; }
+th[aria-sort="ascending"] .cf-sort::after { content: "↑"; opacity: 1; }
+th[aria-sort="descending"] .cf-sort::after { content: "↓"; opacity: 1; }
+th[aria-sort] { color: var(--cf-ink); }
+.cf-sort:focus-visible { outline: 2px solid var(--cf-turn); outline-offset: 2px; }
+
+/* cells */
+.cf-table--prose .cf-cell-main > b, .cf-table--prose .cf-cell-main > span { white-space: normal; max-width: none; } /* prose wraps, it doesn't cut */
+.cf-cell-main { min-width: 180px; }
+.cf-cell-main > b { display: block; font-weight: 650; color: var(--cf-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 42ch; }
+.cf-cell-main > span { display: block; font-size: var(--cf-t-tiny); color: var(--cf-soft); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 52ch; }
+.cf-cell-who { display: inline-flex; gap: var(--cf-s2); align-items: center; white-space: nowrap; }
+.cf-cell-who .cf-av--asks { margin: 0 4px 0 2px; }
+.cf-pos { color: var(--cf-done-ink); }
+.cf-over { color: var(--cf-stop-ink); font-weight: 650; }
+
+/* row states: a left bar, never a full-row colour */
+.cf-table tr.is-turn > td:first-child { box-shadow: inset 4px 0 0 var(--cf-turn); }
+.cf-table tr.is-stop > td:first-child { box-shadow: inset 4px 0 0 var(--cf-stop); }
+.cf-table tr.is-done > td { color: var(--cf-soft); }
+.cf-table tr.is-done .cf-cell-main > b { color: var(--cf-soft); font-weight: 500; }
+.cf-table tr.is-selected > td { background: color-mix(in srgb, var(--cf-work) 10%, var(--cf-paper)); }
+.cf-table tr.cf-click { cursor: pointer; }
+
+/* row actions: quiet until the row is hovered or focused; always shown on touch */
+.cf-cell-act { width: 1%; white-space: nowrap; text-align: right; }
+.cf-cell-act :is(.cf-btn, button) { opacity: 0; transition: opacity .12s; }
+.cf-table tr:hover .cf-cell-act :is(.cf-btn, button), .cf-table tr:focus-within .cf-cell-act :is(.cf-btn, button) { opacity: 1; }
+.cf-cell-act button + button { margin-left: var(--cf-s1); }
+@media (hover: none) { .cf-cell-act :is(.cf-btn, button) { opacity: 1; } }
+.cf-check { width: 1%; }
+.cf-check input { width: 16px; height: 16px; accent-color: var(--cf-ink); margin: 0; vertical-align: middle; }
+
+/* groups, subtotals, totals */
+.cf-table tr.cf-group > td { background: var(--cf-sunk); font-weight: 700; font-size: var(--cf-t-tiny); color: var(--cf-soft); padding-top: var(--cf-s2); padding-bottom: var(--cf-s2); }
+.cf-table tr.cf-group > td .cf-r, .cf-table tr.cf-group > td.cf-r { color: var(--cf-ink); }
+.cf-table tfoot td { background: var(--cf-sunk); font-weight: 750; border-top: 1px solid var(--cf-line-strong); border-bottom: 0; }
+
+/* bulk bar: appears when rows are selected */
+.cf-bulk { display: flex; gap: var(--cf-s3); align-items: center; padding: var(--cf-s2) var(--cf-s4); background: var(--cf-solid); color: var(--cf-on-solid); font-size: var(--cf-t-small); font-weight: 650; }
+.cf-bulk .cf-btn { min-height: 30px; border-color: var(--cf-on-solid); background: transparent; color: var(--cf-on-solid); }
+.cf-bulk .cf-btn--quiet { border-color: transparent; }
+
+/* empty and loading */
+.cf-table td.cf-table-empty { text-align: center; padding: var(--cf-s6) var(--cf-s4); color: var(--cf-soft); }
+.cf-table td.cf-table-empty b { display: block; color: var(--cf-ink); font-size: var(--cf-t-h3); margin-bottom: 4px; }
+.cf-skel { display: inline-block; height: .8em; width: var(--w, 60%); border-radius: 4px; background: linear-gradient(90deg, var(--cf-sunk), color-mix(in srgb, var(--cf-ink) 8%, var(--cf-sunk)), var(--cf-sunk)); background-size: 200% 100%; animation: cf-skel 1.4s linear infinite; }
+@keyframes cf-skel { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .cf-skel { animation: none; } }
+
+/* phones: rows become cards */
+@media (max-width: 640px) {
+.cf-table--stack thead { display: none; }
+.cf-table--stack, .cf-table--stack tbody, .cf-table--stack tr, .cf-table--stack td { display: block; width: 100%; }
+.cf-table--stack tr { padding: var(--cf-s3) var(--cf-s4); border-bottom: 1px solid var(--cf-line); }
+.cf-table--stack tbody tr:last-child { border-bottom: 0; }
+.cf-table--stack td { border: 0; padding: 3px 0 !important; display: flex; justify-content: space-between; gap: var(--cf-s3); text-align: right; }
+.cf-table--stack td::before { content: attr(data-label); color: var(--cf-soft); font: 500 var(--cf-t-tiny)/1.4 var(--cf-sans); letter-spacing: 0; text-transform: none; text-align: left; }
+.cf-table--stack td.cf-cell-main { display: block; text-align: left; padding-bottom: 6px !important; }
+.cf-table--stack td.cf-cell-main::before, .cf-table--stack td.cf-check::before { content: none; }
+.cf-table--stack td.cf-check { display: none; }
+.cf-table--stack tr.is-turn { box-shadow: inset 4px 0 0 var(--cf-turn); }
+.cf-table--stack tr.is-turn > td:first-child { box-shadow: none; }
+.cf-table--stack tr.cf-group { padding: var(--cf-s2) var(--cf-s4); background: var(--cf-sunk); }
+.cf-table--stack tr > td, .cf-table--stack tbody tr:hover > td { background: none; }
+.cf-table--stack tr.is-selected { background: color-mix(in srgb, var(--cf-work) 10%, var(--cf-paper)); }
+.cf-table--stack tr.cf-group > td::before { content: none; }
+.cf-table--stack tfoot { display: block; }
+.cf-table--stack.cf-table--prose td { display: block; text-align: left; } /* label above the value, for sentences */
+.cf-table--stack.cf-table--prose td::before { display: block; margin-bottom: 1px; }
+.cf-table--stack .cf-cell-act :is(.cf-btn, button) { opacity: 1; }
+}
+
+/* forms */
+.cf-field { display: grid; gap: 6px; font-weight: 650; font-size: var(--cf-t-small); }
+.cf-input { font: 400 var(--cf-t-body) var(--cf-sans); min-height: var(--cf-control); padding: 0 var(--cf-s3); border-radius: var(--cf-r-sm); border: 2px solid var(--cf-line); background: var(--cf-paper); color: var(--cf-ink); width: 100%; }
+.cf-input:focus { border-color: var(--cf-ink); outline: none; }
+.cf-hint { font-weight: 400; color: var(--cf-soft); font-size: var(--cf-t-tiny); }
+
+/* banners, toasts, empty */
+.cf-banner { display: flex; gap: var(--cf-s3); align-items: center; padding: var(--cf-s3) var(--cf-s4); border-radius: var(--cf-r); background: var(--cf-paper); border: 1px solid var(--cf-line); border-left: 6px solid var(--cf-turn); flex-wrap: wrap; }
+.cf-banner--stop { border-left-color: var(--cf-stop); }
+.cf-banner--done { border-left-color: var(--cf-done); }
+.cf-banner .cf-grow { flex: 1; min-width: 200px; }
+.cf-strip { text-align: center; padding: 6px 12px; font: 700 var(--cf-t-tiny)/1.3 var(--cf-sans); background: var(--cf-solid); color: var(--cf-on-solid); }
+.cf-strip--turn { background: var(--cf-turn); color: var(--cf-turn-ink); }
+.cf-strip--stop { background: var(--cf-stop); color: var(--cf-on-stop); }
+.cf-toast { display: inline-flex; gap: var(--cf-s3); align-items: center; background: var(--cf-solid); color: var(--cf-on-solid); border-radius: var(--cf-pill); padding: var(--cf-s2) var(--cf-s2) var(--cf-s2) var(--cf-s4); box-shadow: var(--cf-lift); font-size: var(--cf-t-small); font-weight: 600; }
+.cf-toast .cf-btn { min-height: 30px; border-color: var(--cf-on-solid); background: transparent; color: var(--cf-on-solid); }
+.cf-empty { text-align: center; padding: var(--cf-s6) var(--cf-s4); color: var(--cf-soft); }
+.cf-empty b { display: block; font-size: var(--cf-t-h2); color: var(--cf-ink); margin-bottom: 4px; }
+
+/* kbd */
+.cf kbd { font: 600 var(--cf-t-tiny)/1 var(--cf-mono); border: 1px solid var(--cf-line); border-bottom-width: 2px; border-radius: 5px; padding: 2px 5px; background: var(--cf-paper); color: var(--cf-soft); }
+
+/* ---------- 7. Side nav (apps with many sections, e.g. SwiftCPQ) ---------- */
+.cf-shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; }
+.cf-side { background: var(--cf-paper); border-right: 1px solid var(--cf-line); padding: var(--cf-s4) var(--cf-s3); display: flex; flex-direction: column; gap: 2px; }
+.cf-side .cf-logo { padding: 0 var(--cf-s2) var(--cf-s4); }
+.cf-side a { display: flex; align-items: center; justify-content: space-between; gap: var(--cf-s2); padding: var(--cf-s2) var(--cf-s3); border-radius: var(--cf-r-sm); color: var(--cf-ink); font-weight: 600; font-size: var(--cf-t-small); }
+.cf-side a:hover { background: var(--cf-sunk); text-decoration: none; }
+.cf-side a[aria-current="page"] { background: var(--cf-solid); color: var(--cf-on-solid); }
+.cf-side a[aria-current="page"] .cf-count { background: var(--cf-on-solid); color: var(--cf-solid); }
+.cf-side hr { border: 0; border-top: 1px solid var(--cf-line); margin: var(--cf-s2) var(--cf-s2); width: auto; }
+.cf-side .cf-foot { margin-top: auto; }
+@media (max-width: 820px) {
+.cf-shell { grid-template-columns: 1fr; }
+.cf-side { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--cf-line); padding: var(--cf-s2); }
+.cf-side .cf-logo, .cf-side hr, .cf-side .cf-foot { display: none; }
+.cf-side a { white-space: nowrap; }
+}
+
+/* ---------- 8. Money ---------- */
+.cf-money { font-family: var(--cf-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cf-totals { display: grid; grid-template-columns: 1fr auto; gap: 6px 0; font-size: var(--cf-t-small); }
+.cf-totals dt { color: var(--cf-soft); } .cf-totals dd { margin: 0; text-align: right; padding-left: var(--cf-s4); }
+.cf-totals .is-total { font-size: var(--cf-t-h3); font-weight: 750; color: var(--cf-ink); border-top: 2px solid var(--cf-line-strong); padding-top: var(--cf-s2); }
+
+/* ---------- 9. Agents: The Pack ----------
+Drawings live in agents/pack.svg (paste once per page). Letters still work as a fallback. */
+.cf-av--agent svg { width: 80%; height: 80%; display: block; }
+.cf-av--agent .cf-k { fill: var(--cf-agent); }
+.cf-av--agent.cf-av--asks, .cf-av--asks { box-shadow: 0 0 0 3px var(--cf-turn), 0 0 0 4.5px var(--cf-turn-ink); }
+.cf-av--busy { position: relative; }
+.cf-av--busy::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--cf-work); box-shadow: 0 0 0 2px var(--cf-canvas); }
+
+/* ---------- 10. Compact polish ----------
+Tighter boxes for control rooms, and nothing under 12px. :where() keeps these as easy to override as the
+rules they adjust. */
+:where([data-density="compact"]) .cf-card { padding: var(--cf-s3) var(--cf-s3); }
+:where([data-density="compact"]) .cf-tile { padding: var(--cf-s3); }
+:where([data-density="compact"]) .cf-tile > h3 { margin-bottom: var(--cf-s2); }
+:where([data-density="compact"]) .cf-stat { padding: var(--cf-s2) var(--cf-s3); }
+:where([data-density="compact"]) .cf-rows > li { padding-block: var(--cf-s1); }
+:where([data-density="compact"]) .cf-rows--pad > li { padding: var(--cf-s2) var(--cf-s3); }
+:where([data-density="compact"]) .cf-table th { padding-block: var(--cf-s1); }
+:where([data-density="compact"]) .cf-table td { padding-block: var(--cf-s2); }
+:where([data-density="compact"]) .cf-tablebar { padding: var(--cf-s2) var(--cf-s3); }
+:where([data-density="compact"]) .cf-av--s { font-size: 12px; }
+:where([data-density="compact"]) .cf-tile > h3 small, :where([data-density="compact"]) .cf small { font-size: max(12px, .85em); }
+:where([data-density="compact"]) .cf-sort::after { font-size: 12px; }
+:where([data-density="compact"]) .cf-chip { padding: 0 8px; }
+</style>
+<style>
+/* page glue: --cf- tokens only */
+.page{max-width:880px;margin:0 auto;padding:0 var(--cf-s4) var(--cf-s6)}
+.head{text-align:center;padding:var(--cf-s6) 0 var(--cf-s4);display:grid;gap:var(--cf-s3);justify-items:center}
+.head p{margin:0;color:var(--cf-soft)}
+.cf-phases{margin:var(--cf-s2) 0 var(--cf-s5)}
+.sec{margin-top:var(--cf-s6);scroll-margin-top:var(--cf-s6)}
+.sec>header{display:flex;align-items:baseline;justify-content:space-between;gap:var(--cf-s3);margin-bottom:var(--cf-s2)}
+.sec>p{margin:0 0 var(--cf-s4);color:var(--cf-soft);font-size:var(--cf-t-small)}
+/* ballot paper */
+.paper-head{text-align:center;padding-bottom:var(--cf-s3);border-bottom:2px solid var(--cf-line-strong);display:grid;gap:var(--cf-s1)}
+.av-n{background:var(--cf-paper);color:var(--cf-ink);box-shadow:inset 0 0 0 1.5px var(--cf-line-strong)}
+.bx{flex:none;width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--cf-line-strong);border-radius:var(--cf-r-sm);font-weight:750;font-variant-numeric:tabular-nums;background:var(--cf-paper)}
+.bx.top{background:var(--cf-solid);color:var(--cf-on-solid);border-color:var(--cf-solid)}
+.bx--s{width:32px;height:32px;font-size:var(--cf-t-small)}
+.ballot>li{align-items:flex-start;padding:var(--cf-s4) 0}
+.cname{display:flex;align-items:center;gap:var(--cf-s2);flex-wrap:wrap}
+.cname b{font-size:var(--cf-t-h3);letter-spacing:.01em}
+.ballot p{margin:var(--cf-s1) 0 var(--cf-s2)}
+details.more>summary{cursor:pointer;font-weight:650;font-size:var(--cf-t-small);color:var(--cf-link);list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+ "}
+details.more[open]>summary::before{content:"− "}
+details.pfd>summary{list-style:none;color:var(--cf-ink)}
+details.pfd>summary::-webkit-details-marker{display:none}
+details.more.pfd>summary::before,details.more.pfd[open]>summary::before{content:none}
+details.pfd>summary .x,details.pfd[open]>summary .o{display:none}
+details.pfd[open]>summary .x{display:inline}
+.prof{margin-top:var(--cf-s3);background:var(--cf-sunk);border:1px solid var(--cf-line-mid);border-radius:var(--cf-r);padding:var(--cf-s2) var(--cf-s4);display:grid}
+.pf{padding:var(--cf-s3) 0}
+.pf+.pf{border-top:1px solid var(--cf-line-mid)}
+.pf>h4{display:flex;align-items:center;gap:var(--cf-s2);margin:0 0 var(--cf-s1)}
+.pf .cf-rows>li:first-child{padding-top:var(--cf-s1)}
+.pf .cf-table--plain td{padding-top:var(--cf-s1);padding-bottom:var(--cf-s1);border-bottom:1px solid var(--cf-line);font-size:var(--cf-t-small)}
+.pf .cf-table--plain td:first-child{width:40%}
+.pf .cf-table--plain tr:last-child td{border-bottom:0}
+.pf>a.cf-small{display:inline-block;margin-top:var(--cf-s2)}
+.pf p{margin:0 0 var(--cf-s2);font-size:var(--cf-t-small);line-height:1.6}
+.pf p:last-child{margin-bottom:0}
+.pf q{font-weight:650}
+.pf sup{font-size:var(--cf-t-tiny);line-height:0;margin-left:1px}
+.pf sup a{font-weight:650}
+.srcs{margin:0;padding-left:var(--cf-s5);font-size:var(--cf-t-tiny);display:grid;gap:var(--cf-s1)}
+.srcs li:target{background:var(--cf-sunk);border-radius:var(--cf-r-sm)}
+q{quotes:"\201C" "\201D"}
+a.src{font-size:var(--cf-t-tiny);white-space:nowrap;margin-left:var(--cf-s1)}
+/* issues */
+.issues{display:grid;gap:var(--cf-s3)}
+details.issue>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--cf-s3)}
+details.issue>summary::-webkit-details-marker{display:none}
+details.issue>summary .cf-h3::before{content:"+ ";color:var(--cf-soft)}
+details.issue[open]>summary .cf-h3::before{content:"− "}
+.ctx{margin:var(--cf-s3) 0;padding:var(--cf-s3) var(--cf-s4);background:var(--cf-sunk);border-radius:var(--cf-r-sm);font-size:var(--cf-t-small)}
+.ctx ul{margin:var(--cf-s1) 0 0;padding-left:var(--cf-s4)}
+.stance .who{font-weight:700;font-size:var(--cf-t-small)}
+.stance .none{color:var(--cf-soft)}
+/* matcher */
+.mt{display:grid;gap:var(--cf-s4)}
+.row{display:flex;gap:var(--cf-s2);flex-wrap:wrap;align-items:center}
+.stmt{border:1px solid var(--cf-line-mid);border-radius:var(--cf-r-sm);padding:var(--cf-s3) var(--cf-s4);display:grid;gap:var(--cf-s2);background:var(--cf-paper)}
+.stmt p{margin:0}
+.nav{display:flex;justify-content:space-between;gap:var(--cf-s2)}
+.res li{align-items:center}
+.res .cf-meter{margin-top:var(--cf-s1)}
+.pct{font-weight:750;font-variant-numeric:tabular-nums;min-width:3.5em;text-align:right}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cf-s4)}
+.note{margin-top:var(--cf-s4)}
+.foot{margin-top:var(--cf-s6);color:var(--cf-soft);font-size:var(--cf-t-tiny);text-align:center}
+@media (max-width:600px){.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.cf-bar .cf-nav{display:none}.head{padding-top:var(--cf-s5)}}
+</style></head>
+<body class="cf">
+<div class="cf-bar">
+  <span class="cf-logo"><i></i>Ballot</span>
+  <nav class="cf-nav"><a href="#match">Your match</a><a href="#ballot">Candidates</a><a href="#issues">Issues</a></nav>
+  <div class="cf-push"><span class="cf-seg" role="group" aria-label="Theme"><button data-theme-set="day" aria-pressed="true">Day</button><button data-theme-set="night" aria-pressed="false">Night</button></span></div>
+</div>
+
+<main class="page">
+  <div class="head">
+    <span class="cf-label">Saturday 12 December 2026</span>
+    <h1 class="cf-hero">Coffs Harbour council by-election</h1>
+    <p>Collated information about candidates and issues, all info linked from sources and double checked. Current to <span id="upd"></span>.</p>
+    <span id="ball"></span>
+  </div>
+  <div class="cf-phases" id="phases"></div>
+
+  <section class="sec" id="match">
+    <header><h2 class="cf-h2">Find your match</h2></header>
+    <p>Full profiles and issues are further down.</p>
+    <div class="cf-card cf-card--turn mt" id="matcher"></div>
+    <div class="cf-card note cf-small"><span class="cf-label">How to read the result</span>
+      <p style="margin:var(--cf-s2) 0 0">It's a rough guide, not a verdict. Candidates have said very different amounts in public. Some issues have only one or two statements, and summaries of videos are less exact than written policy. Each result shows how many statements it's based on. Read the profiles before you vote.</p></div>
+  </section>
+
+  <section class="sec" id="ballot">
+    <header><h2 class="cf-h2">The candidates</h2><span class="cf-small cf-soft">Ballot paper order</span></header>
+    <p>Open a candidate for their background and their own words.</p>
+    <div class="cf-card cf-card--bold">
+      <div class="paper-head"><span class="cf-label">Ballot paper · councillor</span><span class="cf-small cf-soft">City of Coffs Harbour · number at least one square</span></div>
+      <ul class="cf-rows cf-rows--solid ballot" id="rows"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="issues">
+    <header><h2 class="cf-h2">Local issues</h2><span class="cf-small cf-soft">6 issues</span></header>
+    <p>The background on each issue, then what each candidate has said. "No public statement" means none was found, not that they have no view.</p>
+    <div class="issues" id="issueList"></div>
+  </section>
+
+
+
+  <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. Your answers stay in this browser.</p>
+  <p class="foot"><b>Authorised by Christopher Talke Buscaino, 5 Broadwater Street, Sandy Beach NSW 2450.</b></p>
+</main>
+
+<script>
+const DATA = {"cands": [{"slug": "rose", "name": "Sarah Rose", "ballot": 1, "official": {"locality": "Coramba", "ballot_affiliation": "Independent", "party_membership": "None", "property_developer": "Declared not a property developer", "cis_url": "https://elections.nsw.gov.au/getmedia/14e7c942-b512-4c1b-95fe-7c6c450033e5/cis-coffs-harbour-rose-sarah-part-c-cropped.pdf"}, "summary_line": "Independent and local finance broker who says she wants a council that plans ahead, manages community funds responsibly and listens and reports back.", "background": [{"text": "Rose has lived in the Coffs Harbour area since 2007 and lives in Coramba.", "source_title": "Coffs Coast News Of The Area: Five candidates put their hands up for Coffs council", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "date": "2026", "tier": "media"}, {"text": "She runs a mortgage and commercial finance business in Coramba.", "source_title": "The Mid North Coaster", "url": "https://www.themidnorthcoaster.com.au/p/five-locals-enter-race-for-vacant-coffs-harbour-council-seat", "tier": "media"}, {"text": "The business trades as Sarah Rose Finance.", "source_title": "Sarah Rose Finance website", "url": "https://sarahrosefinance.com.au/", "tier": "primary"}, {"text": "Her business website says she founded Sarah Rose Finance after a Commerce degree. It lists home loans, investment property loans, car and asset finance, business and commercial loans, equity release and refinancing.", "source_title": "Sarah Rose Finance website", "url": "https://sarahrosefinance.com.au/", "date": "accessed 4 Dec 2026", "tier": "primary"}, {"text": "In her launch video she describes herself as a former owner of the local business Brontosaurus and a current mortgage broker.", "source_title": "Campaign launch video, Facebook reel", "url": "https://www.facebook.com/reel/1119173457577498/", "date": "9 Nov 2026", "tier": "primary"}, {"text": "Her campaign website says she is a local business owner and finance broker who supports local sporting events and community activities.", "source_title": "Sarah Rose for Council website", "url": "https://sarahroseforcouncil.com.au/", "date": "accessed 4 Dec 2026", "tier": "primary"}, {"text": "She says she is involved with the Business Women's Network.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}], "statements": [{"text": "I want a council that plans ahead, manages community funds responsibly and delivers the infrastructure and services our region needs as it grows.", "kind": "verbatim", "topic": "Campaign website, general", "source_title": "Sarah Rose for Council website", "url": "https://sarahroseforcouncil.com.au/", "date": "accessed 4 Dec 2026", "lead": "Her campaign website says:"}, {"text": "I will work for practical growth, a strong local economy, well-maintained community facilities and a council that listens, explains its decisions and follows through across the whole Coffs Harbour Local Government Area.", "kind": "verbatim", "topic": "Campaign website, general", "source_title": "Sarah Rose for Council website", "url": "https://sarahroseforcouncil.com.au/", "date": "accessed 4 Dec 2026", "lead": "It goes on:"}, {"text": "Her five-point platform is to enhance community liveability, make responsible decisions, plan well for growth, back Coffs locals, and listen and report back.", "kind": "paraphrase", "topic": "Platform", "source_title": "Five-point platform carousel, Facebook", "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid02tLPXSHWAP12ydBiEjgTy67613WA425UJ4tBjK911ae8mFZVPxkqnUuesxbs17mMsl", "date": "11 Nov 2026"}, {"text": "Her website objectives include well-maintained roads, parks, sporting grounds, footpaths and public spaces, and transparent budgeting, clear priorities and good stewardship of ratepayers' money.", "kind": "paraphrase", "topic": "Roads and finances", "source_title": "Sarah Rose for Council website", "url": "https://sarahroseforcouncil.com.au/", "date": "accessed 4 Dec 2026"}, {"text": "She says liveability is about everyday essentials, that well-maintained roads, parks, sporting grounds and public spaces matter to families, and that council should listen and make practical, visible improvements.", "kind": "paraphrase", "topic": "Liveability", "source_title": "Objective Spotlight Part 1, Facebook", "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid02Zpe2cmhwCr4VGTnszrm5j8SVmWzo6p5LdMh7jBG1jQJMTSBVrKAgG9Ve9yTKQj6pl", "date": "17 Nov 2026"}, {"text": "She says she will scrutinise how council decisions are funded, their ongoing costs and value for ratepayers, and that people should understand why council made a decision.", "kind": "paraphrase", "topic": "Responsible decisions", "source_title": "Objective Spotlight Part 2, Facebook", "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid028t9jNSEzx9K8uaokobf1onNrdtgoryVuhWtncqt52YbbLPMgYtER9qMrD2LBQdG9l", "date": "17 Nov 2026"}, {"text": "Growth can bring opportunity, but the planning needs to keep up. I want council to advocate for the roads, services and community facilities people need as our area grows, and to work with other levels of government to make sure those needs are considered early.", "kind": "verbatim", "topic": "Growth", "source_title": "Objective Spotlight Part 3, Facebook", "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid0te5yGh4pbs95jNEgZLBuPtjvcNCJ8kA4d5FkQ6K8ZX1vBfwTFrpyNxLT5dBcfGG1l", "date": "17 Nov 2026", "lead": "On growth, she writes:"}, {"text": "She says local businesses, workers and community groups define the area, and wants council to engage early with them on decisions that affect them.", "kind": "paraphrase", "topic": "Back Coffs locals", "source_title": "Objective Spotlight Part 4, Facebook", "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid0eEr69TDNbJmADLd35CycBdE5u912Kf5qJsw3ts5sT5UGtbiXzSf8cCjpsKbUVa2fl", "date": "17 Nov 2026"}, {"text": "People deserve to know their concerns have been heard and what happens next. I want to be approachable, follow up on issues residents raise and report back on progress, even when there are delays or council can't do exactly what people have asked.", "kind": "verbatim", "topic": "Listening and reporting back", "source_title": "Objective Spotlight Part 5, Facebook", "url": "https://www.facebook.com/sarahroseforcouncil/posts/pfbid02CWpNoP8FmzVXBGGAbJuBszxHjm6KXJsEMVFUb7m2LAtMpfHEsAENicTJfxq6fKU7l", "date": "17 Nov 2026", "lead": "On listening to residents:"}, {"text": "In her launch video she says her work has taught her listening, seeing the bigger picture and making practical, responsible decisions.", "kind": "paraphrase", "topic": "Launch video", "source_title": "Campaign launch video, Facebook reel", "url": "https://www.facebook.com/reel/1119173457577498/", "date": "9 Nov 2026"}, {"kind": "media_quote", "quote": "I'm running because I don't want to sit on the sidelines. I want to understand the roadblocks and help find workable solutions for our whole community.", "text": "", "source_title": "Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "lead": "She told local media:"}, {"kind": "paraphrase", "text": "In the Shire Bosses questionnaire she said she supports revitalising the Jetty Foreshore with the NSW Government, and wants public access, open space, Gumbaynggirr heritage, views and local character protected, plus clear information on traffic, parking and costs.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "She wants full business cases for major spending published in plain language, covering ongoing costs, funding, risks and expected benefits, along with how councillors voted.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "She said she is standing as an independent and her decisions won't follow party direction. She offers contact by email or in person, including in villages and rural areas, and regular public updates on issues raised.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "Her first priority would be clearer information on how rural road repairs are prioritised and scheduled.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}], "issues": {"1": {"text": "Says she is standing as an independent and won't follow party direction. Offers contact by email or in person, including in villages and rural areas, and regular public updates on issues raised, action taken and what is outstanding.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four", "https://sarahroseforcouncil.com.au/"], "year": "2026"}, "2": {"text": "Supports revitalising the Jetty Foreshore with the NSW Government. Wants public access, open space, Gumbaynggirr heritage, views and local character protected, and clear information on traffic, parking and costs.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four"], "year": "2026"}, "3": {"text": "No public statement found", "urls": [], "year": "none"}, "4": {"text": "No public statement found", "urls": [], "year": "none"}, "5": {"text": "Supports well-maintained roads, parks, sporting grounds and public spaces, and infrastructure that keeps pace with growth. Her first priority would be clearer information on how rural road repairs are prioritised and scheduled.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four", "https://www.facebook.com/sarahroseforcouncil/posts/pfbid02Zpe2cmhwCr4VGTnszrm5j8SVmWzo6p5LdMh7jBG1jQJMTSBVrKAgG9Ve9yTKQj6pl", "https://www.facebook.com/sarahroseforcouncil/posts/pfbid0te5yGh4pbs95jNEgZLBuPtjvcNCJ8kA4d5FkQ6K8ZX1vBfwTFrpyNxLT5dBcfGG1l", "https://sarahroseforcouncil.com.au/"], "year": "2026"}, "6": {"text": "Wants full business cases for major spending published in plain language (ongoing costs, funding, risks, expected benefits) and councillor votes made public. Says she will scrutinise ongoing costs and value for ratepayers.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four", "https://sarahroseforcouncil.com.au/"], "year": "2026"}}, "history": [{"text": "This is her first run for local government. She did not contest the September 2024 council election.", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"}], "endorsements_preferences": [{"text": "She says her how-to-vote card recommends no preferences.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"text": "An 8 December campaign video asks voters to put 1 next to her name, first on the ballot.", "source_title": "Sarah Rose for Coffs Council, Facebook reel", "url": "https://www.facebook.com/reel/1169390572154216/", "date": "2026-12-08"}], "scrutiny": []}, {"slug": "johnston", "name": "Sam Johnston", "ballot": 2, "official": {"locality": "Coffs Harbour", "ballot_affiliation": "Independent", "party_membership": "None", "property_developer": "Declared not a property developer", "cis_url": "https://elections.nsw.gov.au/getmedia/5b0c14db-d2af-4bc3-937f-d71c4289575e/cis-coffs-harbour-johnston-sam-part-c-cropped.pdf"}, "summary_line": "Describes himself as a local family man and small business owner standing as an independent to bring common sense, fresh ideas, fewer hurdles and more results to council decisions.", "background": [{"text": "Johnston grew up in Toormina after his family moved to Coffs Harbour in 1999.", "source_title": "Coffs Coast News Of The Area, Five candidates put their hands up for Coffs council", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "date": "2026", "tier": "media"}, {"text": "He bought Eagle Boys Toormina in 2010 and ran it for six years, employing up to 15 locals.", "source_title": "Sam Johnston for Council, magazine Q&A (Instagram)", "url": "https://www.instagram.com/p/DgicXsRGOZp/", "date": "2026-12-04", "tier": "media"}, {"text": "He now owns and runs Vault Moving & Storage in Coffs Harbour.", "source_title": "MoveDynamics", "url": "https://www.movedynamics.com.au/vault-moving-storages-relationship-with-move-dynamics/", "tier": "media"}, {"text": "His website says he has been in business in Coffs since 2010 and is standing as an independent.", "source_title": "Sam Johnston campaign website", "url": "https://samjohnston.com.au/", "date": "2026-12-04", "tier": "primary"}], "statements": [{"text": "I'm a local family man and small business owner, standing as an independent to bring common sense, fresh ideas, fewer hurdles and more results to the decisions shaping our community.", "kind": "verbatim", "topic": "General platform", "source_title": "Sam Johnston campaign website", "url": "https://samjohnston.com.au/", "date": "2026-12-04", "lead": "His campaign website says:"}, {"text": "I want a Coffs where it's easier for locals to build a business, a home and a future, with common sense decisions and less red tape.", "kind": "verbatim", "topic": "General platform", "source_title": "Sam Johnston campaign website", "url": "https://samjohnston.com.au/", "date": "2026-12-04", "lead": "He adds:"}, {"text": "For the past six years I've run a local business that employs around 15 locals. I know what it takes to back yourself, create jobs and keep things moving.", "kind": "verbatim", "topic": "Business background", "source_title": "Sam Johnston campaign website", "url": "https://samjohnston.com.au/", "date": "2026-12-04", "lead": "On his business:"}, {"kind": "verbatim", "lead": "One of the values listed on his website is", "quote": "Practical decisions, clear priorities and every ratepayer dollar spent wisely", "text": "", "source_title": "samjohnston.com.au", "url": "https://samjohnston.com.au/"}, {"kind": "verbatim", "lead": "His campaign slogan is", "quote": "Let's keep Coffs moving.", "text": "", "source_title": "samjohnston.com.au", "url": "https://samjohnston.com.au/"}, {"text": "In a Q&A video he said he is not running for mayor, that this is a by-election for one councillor seat, and that he would work with the existing eight councillors. He said \"Let's keep Coffs moving\" means keeping the city moving in a positive direction through responsible rate management and listening to the community, that as a small business owner he wants to make starting a business easy, and that he supports investment in everyday infrastructure such as playgrounds, facilities and paths.", "kind": "paraphrase", "topic": "Governance, rates, business, infrastructure", "source_title": "Facebook reel, Q&A video", "url": "https://www.facebook.com/reel/1846486576483372/", "date": "2026-11-16"}, {"text": "In a launch video he introduced himself as a local business owner and said representing the community would be a privilege and an honour.", "kind": "paraphrase", "topic": "Launch", "source_title": "Facebook reel, launch video", "url": "https://www.facebook.com/reel/1146108834611468/", "date": "2026-11-03"}, {"text": "In a video outside the St Vincent de Paul Pete's Place hub he said homelessness is becoming a bigger problem locally, that he spoke with frontline staff, and that council can do more by talking with the state government to ensure investment in organisations that help people get back on their feet. He also referred to tackling the housing crisis head-on and making housing affordable for all.", "kind": "paraphrase", "topic": "Housing and homelessness", "source_title": "Facebook reel, Pete's Place video", "url": "https://www.facebook.com/reel/2328720201246906/", "date": "2026-12-02"}, {"text": "In a video about the Karangi to Coramba Road he said road safety is front of mind, that too many people have lost their lives or been seriously injured on that route in recent years, and that road safety infrastructure, speed limits and road condition should be looked into.", "kind": "paraphrase", "topic": "Roads", "source_title": "Facebook reel, Karangi-Coramba Road video", "url": "https://www.facebook.com/reel/1035899232891090/", "date": "2026-11-25"}, {"text": "In a video at the Toormina skate park he said he used it as a child, that it now looks tired and could be better, and that it could become a family-friendly destination. He said that if elected, an upgrade is on his agenda.", "kind": "paraphrase", "topic": "Local facilities", "source_title": "Facebook reel, Toormina skate park video", "url": "https://www.facebook.com/reel/1551829343371793/", "date": "2026-11-17"}, {"text": "In a Woolgoolga video he said the public toilets sit inside the playground and suggested they be moved outside the play area or restricted to adult use with child supervision. He also said the Woolgoolga Drive town entrance looks tired and could benefit from a facelift and investment in surrounding areas.", "kind": "paraphrase", "topic": "Local facilities", "source_title": "Instagram reel, Woolgoolga video", "url": "https://www.instagram.com/reel/DgY1CianbFP/", "date": "2026-12-01"}, {"text": "In a parkrun video he said coastal paths are uneven and the public male toilets next to a new playground are in poor condition, and that he would put the toilets on his agenda.", "kind": "paraphrase", "topic": "Local facilities", "source_title": "Facebook reel, parkrun video", "url": "https://www.facebook.com/reel/1135520286005736/", "date": "2026-11-20"}, {"text": "A campaign flyer says he is not a member of any political party and lists footpaths, parks and roads as practical issues.", "kind": "paraphrase", "topic": "Party status and priorities", "source_title": "Facebook post, campaign flyer", "url": "https://www.facebook.com/samjohnstonforcouncil/posts/pfbid0VpFPKGuGPEpmZqTRvXemhwMHb3vBw4MAzDgf929mF1apUW71a4S4T2ohQJvGvj27l", "date": "2026-12-01"}, {"text": "In the Coffs Coast News piece he described himself as a family man and small-business owner bringing common sense to council, and said he wants a Coffs where it is easier for locals to build a business, a home and a future, with practical decisions, honest answers and less red tape. He said he is not going to pretend he has all the answers and framed the early campaign around listening.", "kind": "paraphrase", "topic": "General platform", "source_title": "Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "date": "2026"}, {"kind": "paraphrase", "text": "In the Shire Bosses questionnaire he said something needs to happen at the Jetty and he wants to work with the state government and the community. He did not take a definite position on the proposed development.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "He said he is running as an independent, is not a member of any party and has no party endorsements. His first step would be meeting the other eight councillors to understand where Council stands.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "On spending, he pointed to Council's delivery program and operational plan, wants the community to have a say before spending is locked in, and would work with other councillors to keep projects on budget.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "In a magazine Q&A he listed housing affordability for young families among his priorities.", "source_title": "Sam Johnston for Council, magazine Q&A (Instagram)", "url": "https://www.instagram.com/p/DgicXsRGOZp/", "date": "2026-12-04"}], "issues": {"1": {"text": "Says he is independent, not a party member and has no party endorsements. His first step would be meeting the other eight councillors; offers phone and email contact and follow-up.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four", "https://www.facebook.com/reel/1846486576483372/"], "year": "2026"}, "2": {"text": "Says something needs to happen at the Jetty and wants to work with the state government and the community. No definite position on the proposed development.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four"], "year": "2026"}, "3": {"text": "No public statement found", "urls": [], "year": "none"}, "4": {"text": "In a 2 Dec 2026 video outside Pete's Place he said homelessness is a growing local problem, that council can talk to the state government about investment in organisations helping people get back on their feet, and that he wants to tackle the housing crisis and make housing affordable. His website says he wants locals to be able to build a home and a future with less red tape. In a magazine Q&A he listed housing affordability for young families as a priority.", "urls": ["https://www.facebook.com/reel/2328720201246906/", "https://samjohnston.com.au/", "https://www.instagram.com/p/DgicXsRGOZp/"], "year": "2026"}, "5": {"text": "No statement on water or wastewater. On roads, he called for road safety infrastructure, speed limit reassessment and a review of road condition on the Karangi to Coramba Road (25 Nov 2026), and lists footpaths and roads among his priorities. He also said a Toormina skate park upgrade is on his agenda.", "urls": ["https://www.facebook.com/reel/1035899232891090/", "https://www.facebook.com/reel/1551829343371793/", "https://www.facebook.com/samjohnstonforcouncil/posts/pfbid0VpFPKGuGPEpmZqTRvXemhwMHb3vBw4MAzDgf929mF1apUW71a4S4T2ohQJvGvj27l"], "year": "2026"}, "6": {"text": "Wants the community to have a say on Council's delivery program before spending is locked in, and would work with other councillors to keep projects on budget. Speaks of responsible rate management and every ratepayer dollar spent wisely.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four", "https://samjohnston.com.au/"], "year": "2026"}}, "history": [{"text": "This is his first run for local government. He did not contest the September 2024 council election.", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"}], "endorsements_preferences": [{"text": "His registered how-to-vote card marks 1 for JOHNSTON Sam and 2 for FOX Rodney.", "url": "https://samjohnston.com.au/"}, {"text": "Motivational speaker Michael Crossland endorsed Johnston in a video reposted by the campaign on 9 November 2026.", "url": "https://www.facebook.com/reel/1897067861127879/"}], "scrutiny": []}, {"slug": "fox", "name": "Rodney Fox", "ballot": 3, "official": {"locality": "Coffs Harbour", "ballot_affiliation": "Independent", "party_membership": "The Family First Party", "property_developer": "Declared not a property developer", "cis_url": "https://elections.nsw.gov.au/getmedia/e0af16d9-6780-40a7-ada1-775dae5842b1/cis-coffs-harbour-fox-rodney-part-c-cropped.pdf"}, "summary_line": "Accountant and business owner who has lived in the Coffs Harbour area since 1977, running as an independent with the slogans \"Back to Basics, Forward Together\" and \"A Practical Voice for Coffs Harbour\".", "background": [{"text": "Fox has lived in the Coffs Harbour local government area since 1977.", "source_title": "NSW Electoral Commission Candidate Information Sheet", "url": "https://elections.nsw.gov.au/getmedia/e0af16d9-6780-40a7-ada1-775dae5842b1/cis-coffs-harbour-fox-rodney-part-c-cropped.pdf", "date": "2026", "tier": "primary"}, {"text": "His official sheet describes him as a full-time business owner, public accountant and member of the Institute of Public Accountants, with experience administering investment trusts, special disability trusts and self-managed super funds.", "source_title": "NSW Electoral Commission Candidate Information Sheet", "url": "https://elections.nsw.gov.au/getmedia/e0af16d9-6780-40a7-ada1-775dae5842b1/cis-coffs-harbour-fox-rodney-part-c-cropped.pdf", "date": "2026", "tier": "primary"}, {"text": "In replies on his campaign page, shown in screenshots shared in a community Facebook group on 2 December 2026, he said he is a Family First Party member but the party has not supported, financed or endorsed his campaign, and that he chose to run as an independent.", "source_title": "Community Facebook group, 2 Dec 2026", "url": "https://www.facebook.com/groups/944272909782594/permalink/2206970123512860/", "tier": "media"}, {"text": "He runs Rodney Fox Portfolio Services and Rodney Fox Private Wealth, and describes himself on LinkedIn as an SMSF specialist with over 30 years in accounting.", "source_title": "Rodney Fox LinkedIn profile", "url": "https://linkedin.com/in/rodney-fox-8a0613a", "date": "2026", "tier": "primary"}, {"text": "His 1 December 2026 magazine advertisement states he owns the narrowcast radio station The Fox FM (87.6).", "source_title": "Rodney Fox for Council advertisement shared in a Coffs Harbour community Facebook group", "url": "https://www.facebook.com/groups/2413918285538873/permalink/4359037397693609/", "date": "2026-12-01", "tier": "primary"}], "statements": [{"kind": "verbatim", "lead": "His 2026 posters carry the slogans", "quote": "Back to Basics, Forward Together", "text": "", "source_title": "Rodney Fox for Council", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02qL6rfjiSQyGa5BAGFcjXU7YDFZKemwGxcsexoPq9NRDuD8Vtq2AdE3JVijD5cwaRl&id=61563884439258", "tail": ""}, {"kind": "verbatim", "lead": "and", "quote": "A Practical Voice for Coffs Harbour", "text": "", "source_title": "Rodney Fox for Council", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02qL6rfjiSQyGa5BAGFcjXU7YDFZKemwGxcsexoPq9NRDuD8Vtq2AdE3JVijD5cwaRl&id=61563884439258", "tail": "."}, {"text": "In a campaign post, Fox says council's job is not to create a vibrant community directly but to foster the conditions for one, which he describes as including belonging, support for local businesses, jobs, responsive governance and accessible public facilities such as libraries and sporting fields. He says his financial expertise and business experience would help council with budgeting, priority-setting and service delivery.", "kind": "paraphrase", "topic": "Council role, finance and governance", "source_title": "Rodney Fox for Council, Facebook post", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid07DBEPturueMLMLf1TwekUYvpGC2bLHGHKgiRne4jcibFvw2KVDX7aRXGZhebfF7Vl&id=61563884439258", "date": "2026-11-23"}, {"text": "The same post expresses concern about young people leaving Coffs Harbour after school or study and calls for local employment pathways. It also says he would care for older residents, people with disabilities and disadvantaged families.", "kind": "paraphrase", "topic": "Youth employment and care", "source_title": "Rodney Fox for Council, Facebook post", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid07DBEPturueMLMLf1TwekUYvpGC2bLHGHKgiRne4jcibFvw2KVDX7aRXGZhebfF7Vl&id=61563884439258", "date": "2026-11-23"}, {"text": "A campaign poster lists six platform points: basic council services, accounting and business experience, professional judgment, community development, supporting local businesses without unnecessary costs, and encouraging tourism.", "kind": "paraphrase", "topic": "Platform", "source_title": "Rodney Fox for Council, Facebook image advertisement", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02xZMbmu2RhzHyHccKd8A6xxCgZ2Lxeg9uyAUKc4rYEHQWuQnombrCSrXzkqXyYpTsl&id=61563884439258", "date": "2026-11-26"}, {"text": "A magazine advertisement lists his priorities as housing affordability, supporting small business, getting the basics right (services, disability access, finances), transparency and accountability, and working together.", "kind": "paraphrase", "topic": "Platform", "source_title": "Rodney Fox for Council advertisement shared in a Coffs Harbour community Facebook group", "url": "https://www.facebook.com/groups/2413918285538873/permalink/4359037397693609/", "date": "2026-12-01"}, {"text": "Local media reported his 2026 priorities as bringing financial management skills to budgeting and back-to-basics services, creating local job pathways to keep young people in the area, and caring for older residents, people with disabilities and disadvantaged families.", "kind": "paraphrase", "topic": "Platform", "source_title": "Coffs Coast News Of The Area, five candidates put their hands up", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "date": "2026"}, {"text": "In 2024 he advocated continued engagement with the NSW Government on the Jetty Foreshores rather than a stalemate, while seeking state funding for urgent repairs to the Jetty.", "kind": "paraphrase", "topic": "Jetty Foreshores (2024)", "source_title": "News Of The Area, Accountant Rodney Fox to contest mayoral election", "url": "https://www.newsofthearea.com.au/accountant-rodney-fox-to-contest-mayoral-election", "date": "2024-09"}, {"text": "Also in 2024, he backed faster housing approvals, tackling homelessness through partnerships, and better parking and vehicle access for tourism and local business.", "kind": "paraphrase", "topic": "Housing and parking (2024)", "source_title": "News Of The Area, Accountant Rodney Fox to contest mayoral election", "url": "https://www.newsofthearea.com.au/accountant-rodney-fox-to-contest-mayoral-election", "date": "2024-09"}], "issues": {"1": {"text": "General governance language only: responsive governance, professional judgment, transparency and accountability, and working together.", "urls": ["https://www.facebook.com/permalink.php?story_fbid=pfbid07DBEPturueMLMLf1TwekUYvpGC2bLHGHKgiRne4jcibFvw2KVDX7aRXGZhebfF7Vl&id=61563884439258", "https://www.facebook.com/groups/2413918285538873/permalink/4359037397693609/"], "year": "2026"}, "2": {"text": "2026: a 4 December post on his campaign page, as summarised, calls for renewed community consultation on the Jetty Foreshores development. 2024: advocated continued engagement with the NSW Government rather than a stalemate, and state funding for urgent Jetty repairs.", "urls": ["https://www.facebook.com/permalink.php?story_fbid=pfbid0dvqVZWcY5u9zBjaomqUAg4CxpnaQbNfvpWS6atKuep2CoCdcXCcvnrvj44vFh2RZl&id=61563884439258", "https://www.newsofthearea.com.au/accountant-rodney-fox-to-contest-mayoral-election"], "year": "2026"}, "3": {"text": "No public statement found", "urls": [], "year": "none"}, "4": {"text": "2026: lists housing affordability as a priority in his 1 December advertisement. 2024: advocated streamlining housing approvals and addressing homelessness through partnerships.", "urls": ["https://www.facebook.com/groups/2413918285538873/permalink/4359037397693609/", "https://www.newsofthearea.com.au/accountant-rodney-fox-to-contest-mayoral-election"], "year": "2026"}, "5": {"text": "No public statement found", "urls": [], "year": "none"}, "6": {"text": "2026: says his accounting and financial management experience would help with budgeting, priority-setting and service delivery, and lists getting finances right among basic council priorities. No statement found on rates, parking or Yarrila Place specifically. 2024: said he would improve parking and vehicle access for tourism and local business.", "urls": ["https://www.facebook.com/permalink.php?story_fbid=pfbid07DBEPturueMLMLf1TwekUYvpGC2bLHGHKgiRne4jcibFvw2KVDX7aRXGZhebfF7Vl&id=61563884439258", "https://www.facebook.com/groups/2413918285538873/permalink/4359037397693609/", "https://www.newsofthearea.com.au/accountant-rodney-fox-to-contest-mayoral-election"], "year": "2026"}}, "history": [{"text": "He ran for Mayor in September 2024 as lead candidate of Group B, \"Back to Basics, Forward Together\".", "url": "https://www.newsofthearea.com.au/accountant-rodney-fox-to-contest-mayoral-election"}], "endorsements_preferences": [{"text": "His own how-to-vote card, shared in November and December 2026, puts 1 beside Rodney Fox and 2 beside Sam Johnston, with all other candidates blank.", "url": "https://www.facebook.com/groups/215212317364517/permalink/1442105854675151/"}], "scrutiny": [{"text": "Fox did not respond to the Shire Bosses questionnaire sent to all five candidates. The article says it will be updated if he replies.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}]}, {"slug": "towells", "name": "Kyal Towells", "ballot": 4, "official": {"locality": "Emerald Beach", "ballot_affiliation": "Blank (no affiliation printed)", "party_membership": "Australian Labor Party", "property_developer": "Declared not a property developer", "cis_url": "https://elections.nsw.gov.au/getmedia/f87d67e3-97b8-4bac-9d6f-f0d0786d447c/cis-coffs-harbour-towells-kyal-part-c-cropped.pdf"}, "summary_line": "Emerald Beach resident running on affordable housing, protecting the environment, more support for people experiencing hardship and opposing the proposed Jetty Foreshores development.", "background": [{"text": "Local media report he lives in Emerald Beach and has lived in Coffs Harbour since 2012.", "source_title": "Coffs Coast News Of The Area, Five candidates put their hands up for Coffs council", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "date": "2026-11", "tier": "media"}, {"text": "The Mid North Coaster describes him as an auto industry manager.", "source_title": "The Mid North Coaster, Five locals enter race for vacant Coffs Harbour council seat", "url": "https://www.themidnorthcoaster.com.au/p/five-locals-enter-race-for-vacant-coffs-harbour-council-seat", "date": "2026-11-12", "tier": "media"}], "statements": [{"kind": "verbatim", "lead": "His campaign graphics and how-to-vote flyer list his platform as", "quote": "advocating for more affordable housing, protecting the environment, more support for those experiencing hardship, and opposing the proposed development of the Jetty Foreshores.", "text": "", "source_title": "Kyal Towells campaign page", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Rj9UHCHBFv44NbvkUiumWxWLACCR8C4Zo4rqpXPWTvZozeBiavtB3P8hd47XmQBql&id=61596209018188"}, {"text": "His Q&A graphic says he is running to help create positive community change, stands with the community in rejecting the proposed Jetty Foreshores development, and will join community-organised Q&As.", "kind": "paraphrase", "topic": "Jetty Foreshores / campaign", "source_title": "Kyal Towells For Coffs Harbour Council, Facebook Q&A graphic", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Rj9UHCHBFv44NbvkUiumWxWLACCR8C4Zo4rqpXPWTvZozeBiavtB3P8hd47XmQBql&id=61596209018188", "date": "2026-11-18"}, {"text": "In a campaign reel filmed at an Emerald Beach bus stop, he says he has lived in Emerald Beach for 14 years, that residents there feel forgotten, and that if elected he will make sure residents are heard.", "kind": "paraphrase", "topic": "Northern Beaches / local infrastructure", "source_title": "Kyal Towells For Coffs Harbour Council, Facebook reel", "url": "https://www.facebook.com/reel/1368705469669742/", "date": "2026-11-19"}, {"text": "In a reel at Woolgoolga Beach Reserve, he invites locals to share concerns and mentions a nearby McDonald's and the Woopi Master Plan as topics.", "kind": "paraphrase", "topic": "Northern Beaches / Woolgoolga", "source_title": "Kyal Towells For Coffs Harbour Council, Facebook reel", "url": "https://www.facebook.com/reel/4256849251112024/", "date": "2026-11-27"}, {"kind": "paraphrase", "text": "In the Shire Bosses questionnaire he said he opposes the proposed Jetty Foreshores development and wants the foreshore protected for public use.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "He disclosed that he is a Labor Party member but said he did not seek the party's endorsement or support.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "He said residents should know about all major spending and he is open to ways to make it more transparent. He offers contact by social media, phone, text or in person, and says he will report back on any action he takes.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "In a 22 November video he opposed multi-level residential development at the Jetty, said the proposed affordable housing share was too small, and said he would accept development there only if it stays in public hands.", "source_title": "Kyal Towells for Coffs Harbour Council, Facebook reel", "url": "https://facebook.com/people/Kyal-Towells-For-Coffs-Harbour-Council/61596209018188/", "date": "2026-11-22"}], "issues": {"1": {"text": "Says he wants residents to feel heard and represented. Offers contact by social media, phone, text or in person and says he will report back on action taken. Discloses Labor Party membership but says he did not seek the party's endorsement or support.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four"], "year": "2026"}, "2": {"text": "Opposes the proposed development and wants the foreshore protected for public use. In a video he said he would accept development there only if it stays in public hands.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four", "https://www.facebook.com/permalink.php?story_fbid=pfbid0Rj9UHCHBFv44NbvkUiumWxWLACCR8C4Zo4rqpXPWTvZozeBiavtB3P8hd47XmQBql&id=61596209018188"], "year": "2026"}, "3": {"text": "No public statement found", "urls": [], "year": "none"}, "4": {"text": "Lists advocating for more affordable housing as a top priority.", "urls": ["https://www.facebook.com/permalink.php?story_fbid=pfbid0Rj9UHCHBFv44NbvkUiumWxWLACCR8C4Zo4rqpXPWTvZozeBiavtB3P8hd47XmQBql&id=61596209018188", "https://www.facebook.com/permalink.php?story_fbid=pfbid032f7M4DqhKey6H3EDWW7rmfuxLZ3NboG7CG6PW5ER8P3MtzP9nRi17twERL5QVDrFl&id=61596209018188"], "year": "2026"}, "5": {"text": "No statement on water, wastewater or roads. In an Emerald Beach reel he said residents there feel forgotten and that he would make sure they are heard", "urls": ["https://www.facebook.com/reel/1368705469669742/"], "year": "2026"}, "6": {"text": "Says residents should know about all major spending and he is open to ways to improve transparency.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four"], "year": "2026"}}, "history": [], "endorsements_preferences": [{"text": "Cr Tony Judge, a sitting Labor councillor, reposted Towells' campaign carousel on his own Facebook page on 27 November 2026. No formal Labor Party endorsement was found.", "url": "https://www.facebook.com/tony.judge.94/posts/pfbid02YBxfFuoc75oLuydwf5BTPywWnekwCtzCDa6CD73jGHsqpf1b3DESScp2HZtrD7Sul"}, {"text": "His how-to-vote flyer marks only himself as number 1 and gives no preference numbers for other candidates. It labels all five candidates as independent.", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid032f7M4DqhKey6H3EDWW7rmfuxLZ3NboG7CG6PW5ER8P3MtzP9nRi17twERL5QVDrFl&id=61596209018188"}], "scrutiny": []}, {"slug": "obrien", "name": "John O'Brien", "ballot": 5, "official": {"locality": "Coffs Harbour", "ballot_affiliation": "Independent", "party_membership": "None", "property_developer": "Declared not a property developer", "cis_url": "https://elections.nsw.gov.au/getmedia/a1a60419-19fd-42b2-8221-37cce4a040c4/cis-lg-236-cof-el-5331-candidate-information-sheet-john-obrien-with-stamp.pdf"}, "summary_line": "Independent candidate and civil construction supervisor who campaigns on independent scrutiny of council decisions, paying attention to small business and the city centre after the bypass, and opposing paid parking, under the slogan \"Better decisions, better Coffs\".", "background": [{"text": "O'Brien works as a civil construction supervisor.", "source_title": "The Mid North Coaster, candidates report", "url": "https://www.themidnorthcoaster.com.au/p/five-locals-enter-race-for-vacant-coffs-harbour-council-seat", "date": "2026", "tier": "media"}, {"text": "He is reported as having 15 years in infrastructure delivery, including leadership roles with the Tweed Shire Council flood restoration team.", "source_title": "News Of The Area / Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "date": "2026", "tier": "media"}, {"text": "Replying to a comment on a 29 November 2026 video, he said he is not a businessman but a construction supervisor working on the bypass.", "source_title": "Facebook video comments, 29 Nov 2026", "url": "https://www.facebook.com/reel/1141012285464533/", "date": "2026-11-29", "tier": "primary"}, {"text": "His slogans include \"Coffs Harbour: Protect What We Have, Build What We Can Become\", \"Better decisions, better Coffs\" and \"Local leadership. No strings attached.\"", "source_title": "Coffs Coast News Of The Area; campaign videos", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "date": "2026", "tier": "media"}], "statements": [{"kind": "media_quote", "lead": "Talking about the Jetty Foreshores and council decisions, he told local media", "quote": "We don't need another 'yes' man", "text": "", "source_title": "Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"}, {"kind": "paraphrase", "text": "He says major decisions need independent scrutiny, open debate and financial accountability, and that scrutiny means demanding better outcomes rather than simply saying no.", "source_title": "Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"}, {"text": "In his launch video at the Big Banana on 17 November, he said he would cover whether independents are truly independent, whether party politics belongs in local government, and why another election is needed.", "kind": "paraphrase", "topic": "Governance", "source_title": "Launch video", "url": "https://www.facebook.com/reel/1475215987886834/", "date": "2026-11-17"}, {"text": "He says the by-election will cost an estimated $1.3 million and has proposed that NSW allow a countback instead, and that councils use wards.", "kind": "paraphrase", "topic": "Governance / by-election cost", "source_title": "Instagram video, Sealy Lookout, 18 Nov", "url": "https://www.instagram.com/reel/Df4H-X1NBhm/", "date": "2026-11-18"}, {"text": "In a video on wards he said 47 of 128 NSW councils use them, so a resignation would only need one ward to vote again. He also raised Francis Street traffic and pedestrian safety.", "kind": "paraphrase", "topic": "Governance / local roads", "source_title": "Video, Francis and Long Streets, 25 Nov", "url": "https://www.facebook.com/reel/2928962537459156/", "date": "2026-11-25"}, {"text": "He urges voters to ask candidates direct questions about their affiliations and to read council minutes themselves.", "kind": "paraphrase", "topic": "Governance", "source_title": "Video outside council building, 28 Nov", "url": "https://www.facebook.com/reel/1679127173602230/", "date": "2026-11-28"}, {"text": "He calls the bypass a chance to reinvent Coffs Harbour, citing the Northern Rivers Rail Trail, and says Coffs could become a boutique destination like Bowral or Yass.", "kind": "paraphrase", "topic": "Post-bypass / CBD", "source_title": "Launch video and Bondi Beach video, 17 and 20 Nov", "url": "https://www.facebook.com/reel/2270455273528404/", "date": "2026-11-20"}, {"text": "He says Harbour Drive should be the heart of the city, that businesses need more customers and fewer barriers, and that more inner-city housing would bring life back after hours. He says it has got worse since he raised it in 2024.", "kind": "paraphrase", "topic": "CBD / small business", "source_title": "Harbour Drive video, 20 Nov", "url": "https://www.facebook.com/reel/2322419521885540/", "date": "2026-11-20"}, {"text": "He calls paid parking the wrong policy at the wrong time, saying it would deter customers.", "kind": "paraphrase", "topic": "Parking", "source_title": "Harbour Drive video, 20 Nov", "url": "https://www.facebook.com/reel/2322419521885540/", "date": "2026-11-20"}, {"text": "Accused of scaremongering after an ABC interview, he pointed to council's discussion paper, which presents paid parking as a revenue option of $1.5 million to $2.5 million a year and also raises a special rate levy on commercial properties. He acknowledged council has made no final decision.", "kind": "paraphrase", "topic": "Parking / finances", "source_title": "Video outside ABC Coffs Coast, 23 Nov", "url": "https://www.facebook.com/reel/1477374264338383/", "date": "2026-11-23"}, {"text": "He has questioned the cost of the Coffs Harbour Regional Boating Facility, citing sand build-up, safety risks and ongoing dredging, and says council must push the state government harder.", "kind": "paraphrase", "topic": "Infrastructure", "source_title": "Boat ramp video, 30 Nov", "url": "https://www.facebook.com/reel/1801296461171362/", "date": "2026-11-30"}, {"text": "He answered a resident's question about delays to Park Avenue roadworks.", "kind": "paraphrase", "topic": "Roads", "source_title": "Launch video, 17 Nov", "url": "https://www.facebook.com/reel/1475215987886834/", "date": "2026-11-17"}, {"text": "Asked whether he supports cutting council rates, he said he supports reductions where responsible.", "kind": "paraphrase", "topic": "Rates", "source_title": "Bondi Beach video comments, 20 Nov", "url": "https://www.facebook.com/reel/2270455273528404/", "date": "2026-11-20"}, {"text": "He describes the race as a David and Goliath battle run by volunteers.", "kind": "paraphrase", "topic": "Campaign", "source_title": "Corflute sign video, 3 Dec", "url": "https://www.facebook.com/reel/1149612577929410/", "date": "2026-12-03"}, {"kind": "paraphrase", "text": "In the Shire Bosses questionnaire he said he opposed the Jetty Foreshore development in 2024 and still does. If it goes ahead, he wants the developer, not ratepayers, to carry the financial and infrastructure risk, and would redirect the $8.2 million foreshore funding to reducing Council debt.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "He said he has never been a member of a political party and won't join a voting bloc. His first priority would be reviewing Council's major projects, spending and financial risks.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}, {"kind": "paraphrase", "text": "He wants residents to see what a major project will cost, how it is funded, what alternatives were considered and who carries the risk before it is approved.", "source_title": "Shire Bosses, Five candidates. Five questions. Four replies.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four", "date": "2026-12-09"}], "issues": {"1": {"text": "Says he has never been a party member and won't join a voting bloc. Wants independent scrutiny, open debate and financial accountability, with his voting record as the measure. Proposes wards and countbacks instead of by-elections.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four", "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "https://www.facebook.com/reel/1679127173602230/", "https://www.instagram.com/reel/Df4H-X1NBhm/", "https://www.facebook.com/reel/2928962537459156/"], "year": "2026"}, "2": {"text": "Opposed the development in 2024 and still does. If it goes ahead, wants the developer to carry the financial and infrastructure risk, and would redirect the $8.2 million foreshore funding to reducing Council debt.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four"], "year": "2026"}, "3": {"text": "Calls the bypass a once-in-a-generation opportunity to revitalise the city centre, cites the Northern Rivers Rail Trail as a model, and wants cheaper, easier business downtown and more inner-city housing to bring life after hours. Opposes paid parking in the centre.", "urls": ["https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "https://www.facebook.com/reel/2270455273528404/", "https://www.facebook.com/reel/2322419521885540/"], "year": "2026"}, "4": {"text": "Told the press he wants serious consideration of dedicated housing for essential workers such as nurses, teachers, police and firefighters, and said in a video that more inner-city residential development would bring life to the centre after hours. His 2024 platform also covered rents, homelessness and CBD density.", "urls": ["https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council", "https://www.facebook.com/reel/2322419521885540/", "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"], "year": "2026"}, "5": {"text": "No statement on water, wastewater or flood resilience. Answered a question about Park Avenue roadworks, and has raised Francis Street traffic and pedestrian safety, and the cost of the regional boating facility. His 2024 platform proposed pavement-monitoring technology for road maintenance.", "urls": ["https://www.facebook.com/reel/1475215987886834/", "https://www.facebook.com/reel/2928962537459156/", "https://www.facebook.com/reel/1801296461171362/", "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"], "year": "2026"}, "6": {"text": "Wants residents to see costs, funding, alternatives and who bears the risk before major projects are approved. Opposes paid parking because of the harm to small business, and supports rate reductions where responsible.", "urls": ["https://shirebosses.substack.com/p/five-candidates-five-questions-four", "https://www.facebook.com/reel/1477374264338383/", "https://www.facebook.com/reel/2322419521885540/", "https://www.facebook.com/reel/2270455273528404/", "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"], "year": "2026"}}, "history": [{"text": "He led Group C, with no party affiliation, at the September 2024 council election.", "url": "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"}, {"text": "His 2024 platform, as reported, covered downward pressure on rates, rents and service costs, pavement-monitoring for road maintenance, shared zones in CBD laneways, and homelessness and safety in the CBD.", "url": "https://www.newsofthearea.com.au/john-obrien-leads-independent-team-into-september-14-elections"}], "endorsements_preferences": [{"text": "His 3 December 2026 video shows an official how-to-vote card with his name at number 1.", "url": "https://www.facebook.com/reel/1149612577929410/"}], "scrutiny": [{"text": "The Mid North Coaster reported his countback proposal, and stated that under the Local Government Act 1993 countbacks are only permitted within 18 months of the previous election, and that the by-election cost is more than $789,000.", "url": "https://www.instagram.com/p/DgEU4KdE2Bw/", "note": "His own estimate of $1.3 million is based on the 2024 election cost per voter."}]}], "context": {"election": {"title": "City of Coffs Harbour Council By-Election 2026", "election_day": "Saturday 12 December 2026", "updated": "12 December 2026", "official_links": [{"title": "NSW Electoral Commission: 2026 City of Coffs Harbour Council by-election", "url": "https://elections.nsw.gov.au/elections/local-government-elections/2026-city-of-coffs-harbour-council-by-election"}, {"title": "City of Coffs Harbour: Local Government By-Election 2026", "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Local-Government-By-Election-2026"}, {"title": "NSW Electoral Commission: Election Notice 3", "url": "https://elections.nsw.gov.au/bulletins/election-notice-3-city-of-coffs-harbour"}], "key_dates": [["Enrolment closed", "6pm Monday 2 November 2026"], ["Early voting", "Saturday 5 December to 6pm Friday 11 December 2026"], ["Election day", "Saturday 12 December 2026, 8am to 6pm"], ["Vacancies", "One councillor"], ["Voting", "Compulsory for enrolled residents of the Coffs Harbour LGA"], ["How to vote", "Optional preferential: number at least one square"], ["Results", "First counts from about 6:30pm tonight; result declared Thursday 31 December"]]}, "why": [{"text": "Councillor and former Mayor Paul Amos resigned from City of Coffs Harbour Council in October 2026, leaving one of the nine councillor positions vacant.", "sources": [{"title": "City of Coffs Harbour media release", "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/Recognition-for-Cr-Paul-Amos-following-resignation"}, {"title": "The Mid North Coaster", "url": "https://www.themidnorthcoaster.com.au/p/five-locals-enter-race-for-vacant-coffs-harbour-council-seat"}]}, {"text": "One councillor position is being filled. Voting is compulsory for enrolled residents of the Coffs Harbour local government area.", "sources": [{"title": "NSW Electoral Commission", "url": "https://elections.nsw.gov.au/elections/local-government-elections/2026-city-of-coffs-harbour-council-by-election"}]}, {"text": "The Mid North Coaster reported the cost of the by-election as more than $789,000.", "sources": [{"title": "The Mid North Coaster (Instagram), 23 Nov 2026", "url": "https://www.instagram.com/p/DgEU4KdE2Bw/"}]}, {"text": "Five candidates nominated. All five declared on their official Candidate Information Sheets that they are not property developers.", "sources": [{"title": "NSW Electoral Commission", "url": "https://elections.nsw.gov.au/elections/local-government-elections/2026-city-of-coffs-harbour-council-by-election"}]}], "councillors": ["Mayor Nikki Williams", "Cath Fowler", "Les Oxford", "Gurminder Saro", "Julie Sechi", "George Cecato", "Tony Judge", "Jonathan Cassell"], "issues": [{"id": "1", "title": "Council governance", "context": [{"text": "The incoming councillor joins the eight sitting councillors: Mayor Nikki Williams, Cath Fowler, Les Oxford, Gurminder Saro, Julie Sechi, George Cecato, Tony Judge, Jonathan Cassell. Council decisions are made by majority vote.", "sources": [{"title": "City of Coffs Harbour", "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Local-Government-By-Election-2026"}]}]}, {"id": "2", "title": "Jetty Foreshores and Jetty Strip", "context": [{"text": "On 22 October 2026 Council voted to progress a Voluntary Planning Agreement with Property and Development NSW covering a $10.85 million NSW Government investment in public infrastructure for the Jetty Foreshore Precinct. The draft agreement drew 187 public submissions.", "sources": [{"title": "City of Coffs Harbour", "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/Key-agreement-builds-funding-path-for-Jetty-Foreshores-revitalisation"}]}, {"text": "In August 2026 Council adopted a contributions plan for the Harbour Drive Jetty Strip: $6,381.32 per lot or dwelling in the Jetty Strip and $789.10 across the rest of the LGA (excluding Woolgoolga), projected to raise about $8 million, roughly 25% of the upgrade cost.", "sources": [{"title": "City of Coffs Harbour", "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/Coffs-Harbour-cracking-on-with-Jetty-Strip-reimagination"}]}]}, {"id": "3", "title": "After the bypass: city centre", "context": [{"text": "With the Pacific Highway bypass opening, Council is planning the handover of the old highway. A September 2026 draft design guide covers street planting, median greening and new city entry gateways.", "sources": [{"title": "City of Coffs Harbour", "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/From-grey-to-green-as-Coffs-Harbour-reimagines-old-highway"}]}]}, {"id": "4", "title": "Housing affordability", "context": [{"text": "Council's housing monitor reports 2,033 households (6.8%) in need of affordable housing, a June 2026 median house price of $925,000 and median weekly rents of $700 (houses) and $530 (units). Only 115 rentals (5%) were affordable for low-income households in the year to June 2026. In December 2026 Council endorsed a policy allowing water and sewer contribution waivers for qualifying social housing providers.", "sources": [{"title": "City of Coffs Harbour", "url": "https://www.coffsharbour.nsw.gov.au/Your-Council/Newsroom/Media-Releases/New-policy-to-support-affordable-housing-projects-in-Coffs-Harbour"}]}]}, {"id": "5", "title": "Water, roads and infrastructure", "context": [{"text": "In June 2026 the Mayor said Council must prepare for significant investment in ageing infrastructure, particularly water and wastewater.", "sources": [{"title": "Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/city-of-coffs-council-releases-quarterly-progress-report"}]}, {"text": "Council is duplicating the single trunk water main serving the Northern Beaches north of Woolgoolga. A $1.6 million Stage 4 contract was awarded in November 2026.", "sources": [{"title": "Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/coffs-harbour-water-security-project-reaches-key-milestone"}]}]}, {"id": "6", "title": "Finances, rates and parking", "context": [{"text": "Council's Q3 2025-26 progress report showed a revised consolidated net surplus of $31 million and an operating surplus before capital revenue of $13.1 million.", "sources": [{"title": "Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/city-of-coffs-council-releases-quarterly-progress-report"}]}, {"text": "Council's prior annual report showed residential rates income up nearly 6% and parking fine revenue up 28%.", "sources": [{"title": "Coffs Coast News Of The Area", "url": "https://coffscoast.newsofthearea.com.au/positive-picture-of-coffs-harbour-in-councils-annual-report"}]}]}]}, "blind": {"note": "Neutral rewrites of each candidate's 2026 public statements, with names, pronouns and 2024-only positions removed. Source links come from the candidate JSON issue urls (or the listed url).", "issues": [{"id": "P", "title": "Overall priorities", "prompt": "What should a councillor focus on?"}, {"id": "1", "title": "How council is run", "prompt": "Governance, transparency and how decisions get made."}, {"id": "2", "title": "Jetty Foreshores", "prompt": "The proposed Jetty Foreshores development."}, {"id": "3", "title": "City centre after the bypass", "prompt": "Reviving the CBD now the highway goes around town."}, {"id": "4", "title": "Housing", "prompt": "Affordability, homelessness and where new housing goes."}, {"id": "5", "title": "Roads and infrastructure", "prompt": "Roads, paths, water and community facilities."}, {"id": "6", "title": "Rates, finances and parking", "prompt": "How council spends, charges and budgets."}], "cards": [{"issue": "P", "cand": "rose", "text": "Plan ahead for growth, manage community funds responsibly, back local businesses, and have councillors who listen and report back.", "url": "https://sarahroseforcouncil.com.au/"}, {"issue": "P", "cand": "johnston", "text": "Common sense, fewer hurdles and less red tape, so it is easier for locals to build a business, a home and a future.", "url": "https://samjohnston.com.au/"}, {"issue": "P", "cand": "fox", "text": "Back to basics: focus on core council services, sound financial management, support for small business without unnecessary costs, and encouraging tourism.", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02xZMbmu2RhzHyHccKd8A6xxCgZ2Lxeg9uyAUKc4rYEHQWuQnombrCSrXzkqXyYpTsl&id=61563884439258"}, {"issue": "P", "cand": "towells", "text": "More affordable housing, protecting the environment, more support for people experiencing hardship, and opposing the proposed Jetty Foreshores development.", "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Rj9UHCHBFv44NbvkUiumWxWLACCR8C4Zo4rqpXPWTvZozeBiavtB3P8hd47XmQBql&id=61596209018188"}, {"issue": "P", "cand": "obrien", "text": "Independent scrutiny of major council decisions, open debate and financial accountability, with attention on small business and the city centre.", "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"}, {"issue": "1", "cand": "rose", "text": "Council should listen, explain its decisions and follow through. Give residents regular public updates on issues raised, action taken and what is still outstanding.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "1", "cand": "johnston", "text": "Work alongside the existing eight councillors, starting by meeting them to understand where Council stands. Open decisions, straight answers, and owning the outcome.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "1", "cand": "fox", "text": "Responsive governance, professional judgment, transparency and accountability, and working together."}, {"issue": "1", "cand": "towells", "text": "Make residents feel heard and represented: be contactable by phone, text, social media or in person, and report back on any action taken.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "1", "cand": "obrien", "text": "Never join a voting bloc; decide each issue on its merits with independent scrutiny and financial accountability. Introduce wards, and fill vacancies by countback instead of costly by-elections.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "2", "cand": "rose", "text": "Support revitalising the Jetty Foreshore with the NSW Government, while protecting public access, open space, Gumbaynggirr heritage, views and local character, with clear information on traffic, parking and costs.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "2", "cand": "johnston", "text": "Something needs to happen at the Jetty. Work with the state government and listen to the community. No firm position on the proposed development.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "2", "cand": "fox", "text": "Hold renewed community consultation on the Jetty Foreshores development. (Summary of a post; exact wording not retrieved.)"}, {"issue": "2", "cand": "towells", "text": "Oppose the proposed development and protect the foreshore for public use. Development only if it stays in public hands.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "2", "cand": "obrien", "text": "Oppose the development. If it goes ahead, the developer should carry the financial and infrastructure risk, and the $8.2 million foreshore funding should go to reducing Council debt.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "3", "cand": "obrien", "text": "The bypass is a once-in-a-generation chance to revitalise the city centre, using the Northern Rivers Rail Trail as a model. Make doing business downtown cheaper and easier, add inner-city housing to bring life after hours, and no paid parking in the centre."}, {"issue": "4", "cand": "johnston", "text": "Homelessness is a growing local problem. Press the state government to fund organisations that help people get back on their feet, make housing affordable for young families, and cut red tape so locals can build a home.", "url": null}, {"issue": "4", "cand": "fox", "text": "Housing affordability is a priority. (Listed in an advertisement; no further detail given.)"}, {"issue": "4", "cand": "towells", "text": "Advocating for more affordable housing is a top priority."}, {"issue": "4", "cand": "obrien", "text": "Seriously consider dedicated housing for essential workers such as nurses, teachers, police and firefighters, and allow more inner-city residential development."}, {"issue": "5", "cand": "rose", "text": "Well-maintained roads, parks, sporting grounds and public spaces. First priority: clearer information on how rural road repairs are prioritised and scheduled.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "5", "cand": "johnston", "text": "Road safety upgrades, speed limit review and road condition review on the Karangi to Coramba Road; footpaths and roads as priorities; upgrade a run-down local skate park."}, {"issue": "5", "cand": "towells", "text": "Outlying communities such as Emerald Beach feel forgotten; make sure their residents are heard."}, {"issue": "5", "cand": "obrien", "text": "Fix local traffic and pedestrian safety problems such as Francis Street, and question the cost of the regional boating facility."}, {"issue": "6", "cand": "rose", "text": "Publish full business cases for major spending in plain language, covering ongoing costs, funding, risks and benefits, and make councillors' votes public.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "6", "cand": "johnston", "text": "Give the community a real say on Council's delivery program before spending is locked in, keep projects on budget, and spend every ratepayer dollar wisely.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "6", "cand": "fox", "text": "Bring accounting and financial management experience to budgeting, priority-setting and service delivery; get council finances right."}, {"issue": "6", "cand": "towells", "text": "Residents should know about all major spending; look for ways to make it more transparent.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}, {"issue": "6", "cand": "obrien", "text": "Show residents the cost, funding, alternatives and who carries the risk before major projects are approved. No paid parking in the centre, and rate cuts where responsible.", "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"}]}};
+const C = DATA.cands, CX = DATA.context, B = DATA.blind;
+const byId = Object.fromEntries(C.map(c=>[c.slug,c]));
+const esc = s => String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const src = (u,t) => u ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t||"source")}</a>` : "";
+const isrc = it => { let t = it.source_title || "source"; if (it.date && !t.includes(it.date)) t += ", " + it.date; return src(it.url, t); };
+const parts = c => { const p=c.name.split(" "); return {first:p.slice(0,-1).join(" "), last:p.slice(-1)[0]}; };
+const initials = c => { const p=parts(c); return (p.first[0]+p.last.replace(/[^A-Za-z]/g,"")[0]).toUpperCase(); };
+const av = (c,s) => `<span class="cf-av av-n${s?" cf-av--s":""}" aria-hidden="true">${initials(c)}</span>`;
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+               set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* theme: day by default, night only from the switch, remembered */
+function setTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.themeSet===t));store.set("coffs-theme",t)}
+document.querySelectorAll("[data-theme-set]").forEach(b=>b.onclick=()=>setTheme(b.dataset.themeSet));
+setTheme(store.get("coffs-theme","day"));
+
+document.getElementById("upd").textContent = CX.election.updated;
+/* the ball: before 6pm on election day it's the viewer's move */
+(function(){
+  const close = new Date("2026-12-12T18:00:00+11:00"), now = new Date(), el = document.getElementById("ball");
+  if (now < close) {
+    const day = now.toDateString()===close.toDateString();
+    el.className="cf-ball"; el.textContent = day ? "Vote before 6pm today" : "Vote on Saturday 12 December";
+  } else { el.className="cf-ball cf-ball--them"; el.textContent="Polls closed · with the NSW Electoral Commission for counting"; }
+})();
+
+/* 1. ballot paper */
+function profile(c){
+  const o=c.official, refs=[], idx={};
+  const cite=(url,title,kind)=>{ if(!url) return "";
+    if(!(url in idx)){ let t=title&&title!=="Source"?title:(()=>{try{return new URL(url).hostname.replace(/^www\./,"")}catch(e){return "Source"}})();
+      refs.push({url,title:t,kind:/^(Official|Their words|Quoted in media)$/.test(kind||"")?kind:""}); idx[url]=refs.length; }
+    return `<sup><a href="#s-${c.slug}-${idx[url]}" aria-label="source ${idx[url]}">${idx[url]}</a></sup>`; };
+  const title=it=>{let t=it.source_title||"Source";if(it.date&&!t.includes(it.date))t+=", "+it.date;return t};
+  const end=t=>{t=String(t||"").trim();return /[.!?"”)]$/.test(t)?t:t+"."};
+  const sent=(it,kind)=>esc(end(it.text))+cite(it.url,title(it),kind);
+  const n=parts(c), full=c.name;
+  const party=o.party_membership&&o.party_membership!=="None"?`membership of ${esc(o.party_membership.replace(/^The /,"the "))}`:"no party membership";
+  const aff=o.ballot_affiliation.toLowerCase().startsWith("blank")?"with no affiliation printed beside the name":"as an independent";
+  const intro=`${esc(full)} is enrolled in ${esc(o.locality)} and appears on the ballot ${aff}. ${esc(n.last)}'s official candidate sheet declares ${party}, and that ${esc(n.last)} is not a property developer.`+cite(o.cis_url,"NSW Electoral Commission candidate sheet","Official");
+  const paras=(arr,k)=>{const out=[];for(let i=0;i<arr.length;i+=k)out.push(`<p>${arr.slice(i,i+k).join(" ")}</p>`);return out.join("")};
+  const bg=(c.background||[]).map(x=>sent(x,""));
+  const quotes=(c.statements||[]).filter(x=>x.kind==="verbatim"||x.kind==="media_quote").map(x=>
+     (x.lead?esc(x.lead)+" ":"")+`<q>${esc(String(x.quote||x.text).replace(/^["“]|["”]$/g,""))}</q>`+(x.tail!==undefined?x.tail:(/[.!?]["\u201d]?$/.test(String(x.quote||x.text).trim())?"":"."))+cite(x.url,title(x),x.kind==="verbatim"?"Their words":"Quoted in media"));
+  const summ=(c.statements||[]).filter(x=>!(x.kind==="verbatim"||x.kind==="media_quote")).map(x=>sent(x,"Summary of post or video"));
+  const rec=[...(c.history||[]),...(c.endorsements_preferences||[])].map(x=>sent(x,"")).join(" ");
+  const media=(c.scrutiny||[]).map(x=>esc(end(x.text))+(x.note?" "+esc(end(x.note)):"")+cite(x.url,title(x),"Media")).join(" ");
+  const sec=(h,body)=>body?`<section class="pf"><h4 class="cf-label">${h}</h4>${body}</section>`:"";
+  const html=[
+    sec("Who they are",`<p>${intro}</p>`+paras(bg,2)),
+    sec("What they say",paras(quotes,2)+paras(summ,2)+`<p class="cf-small cf-soft">Words in quotation marks are exact. The rest summarises their posts, videos and interviews.</p>`),
+    sec("Track record and endorsements",rec?`<p>${rec}</p>`:""),
+    sec("Reported in the media",media?`<p>${media}</p>`:""),
+    `<section class="pf"><h4 class="cf-label">Sources <span class="cf-count">${refs.length}</span></h4><ol class="srcs">${refs.map((r,i)=>`<li id="s-${c.slug}-${i+1}"><a href="${esc(r.url)}" target="_blank" rel="noopener nofollow">${esc(r.title)}</a>${r.kind?` <span class="cf-soft">· ${esc(r.kind)}</span>`:""}</li>`).join("")}</ol></section>`
+  ];
+  return `<div class="prof">${html.join("")}</div>`;
+}
+document.getElementById("rows").innerHTML = C.map(c=>{const n=parts(c);return `
+ <li id="c-${c.slug}">
+  <span class="bx" data-box="${c.slug}" aria-label="Ballot position ${c.ballot}">${c.ballot}</span>
+  <div class="cf-grow">
+   <div class="cname">${av(c)}<b>${esc(n.last.toUpperCase())} ${esc(n.first)}</b><span class="cf-tag cf-tag--line">${esc(c.official.ballot_affiliation)}</span></div>
+   <span class="cf-meta">${esc(c.official.locality)} · Party membership: ${esc(c.official.party_membership)}</span>
+   <p>${esc(c.summary_line)}</p>
+   <details class="more pfd"><summary class="cf-btn cf-btn--sm"><span class="o">Background and own words</span><span class="x">Hide background</span></summary>${profile(c)}</details>
+  </div>
+ </li>`}).join("");
+
+/* 2. issues */
+const said = (c,id) => !/^no public statement/i.test(c.issues[id]?.text||"");
+document.getElementById("issueList").innerHTML = CX.issues.map(iss=>{
+  const n = C.filter(c=>said(c,iss.id)).length;
+  return `<details class="cf-card issue"><summary><span class="cf-h3">${esc(iss.title)}</span><span class="cf-small cf-soft"><span class="cf-count">${n} of 5</span> have spoken</span></summary>
+   <div class="ctx"><span class="cf-label">Background</span><ul>${iss.context.map(x=>`<li>${esc(x.text)} ${x.sources.map(s=>src(s.url,s.title)).join(" ")}</li>`).join("")}</ul></div>
+   <ul class="cf-rows cf-rows--solid stance">${C.map(c=>{const it=c.issues[iss.id]||{};const ok=said(c,iss.id);
+     return `<li>${av(c,true)}<div class="cf-grow"><span class="who">${esc(c.name)}</span><span class="cf-meta">${c.ballot} on the ballot</span>
+       <div class="${ok?"":"none"}">${ok?esc(it.text)+" "+(it.urls||[]).map((u,i)=>src(u,"source "+(i+1))).join(" "):'<span class="cf-tag">No public statement</span>'}</div></div></li>`}).join("")}</ul>
+  </details>`}).join("");
+
+/* 3. matcher */
+const issues = B.issues.filter(i=>B.cards.some(c=>c.issue===i.id));
+const M = document.getElementById("matcher");
+let S = null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function phases(stage){
+  const names=["Questions","Result","Candidates","Issues"];
+  document.getElementById("phases").innerHTML = names.map((n,i)=>`<span class="${i===stage?"is-now":(i<stage&&i<2)?"is-done":""}">${(i<stage&&i<2)?"✓ ":""}${n}</span>`).join("");
+}
+let inMatch=true;
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ if(e.target.id==="match") phases(S&&S.step>=issues.length?1:0); else phases({ballot:2,issues:3}[e.target.id]); }}),{threshold:.25});
+["match","ballot","issues"].forEach(id=>io.observe(document.getElementById(id)));
+
+function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
+function start(){
+  const saved = store.get("coffs-last",null);
+  if(saved&&saved.order){ S=saved; S.step=issues.length; }
+  else fresh();
+  render();
+}
+function render(){
+  if(S.step>=issues.length) return results();
+  phases(0);
+  if(S.step<0){
+    M.innerHTML=`<div><span class="cf-label">Before you start</span><h3 class="cf-h1" style="margin-top:var(--cf-s2)">Not sure who to vote for?</h3></div>
+      <p style="margin:0">If you're going in blind, start here. Each question shows what the candidates have said they'll do, with no names attached, so you can judge the ideas, not the people.</p>
+      <ul class="cf-rows cf-rows--solid">
+        <li><span class="bx bx--s">1</span><span class="cf-grow">Say how much each issue matters to you<span class="cf-meta">Skip anything you don't care about</span></span></li>
+        <li><span class="bx bx--s">2</span><span class="cf-grow">Agree, unsure or disagree with each statement<span class="cf-meta">Candidates are shown as A to E, shuffled each time</span></span></li>
+        <li><span class="bx bx--s">3</span><span class="cf-grow">See who you lined up with<span class="cf-meta">Names, sources and who said what are revealed at the end</span></span></li>
+      </ul>
+      <div class="nav"><span class="cf-small cf-soft" style="align-self:center">7 questions · about 3 minutes</span><button class="cf-btn cf-btn--main" id="begin">Start the questions</button></div>`;
+    document.getElementById("begin").onclick=()=>{S.step=0;render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+    return;
+  }
+  const iss=issues[S.step], order=S.order[iss.id], w=S.weights[iss.id], L="ABCDE";
+  const missing=5-order.length;
+  M.innerHTML = `<div class="row" style="justify-content:space-between"><span class="cf-label">Question ${S.step+1} of ${issues.length}</span><span class="cf-small cf-soft">${Object.keys(S.votes).length} rated</span></div>
+   <div class="cf-meter"><i style="width:${S.step/issues.length*100}%"></i></div>
+   <div><h3 class="cf-h2">${esc(iss.title)}</h3><p class="cf-soft cf-small" style="margin:var(--cf-s1) 0 0">${esc(iss.prompt)}</p></div>
+   <div class="row"><span class="cf-small" style="font-weight:650">How much does this matter to you?</span>
+     <span class="cf-seg" role="group" aria-label="Importance">${[[0,"Skip"],[1,"Somewhat"],[2,"A lot"]].map(([v,l])=>`<button data-w="${v}" aria-pressed="${w===v}">${l}</button>`).join("")}</span></div>
+   ${w===undefined?`<p class="cf-small cf-soft" style="margin:0">Choose how much this matters to you to see what the candidates have said.</p>`:w===0?`<div class="cf-empty"><b>Skipped</b>This issue won't count towards your result.</div>`:order.map((k,i)=>{const c=B.cards[k];const v=S.votes[k];
+     return `<div class="stmt"><span class="cf-label">Candidate ${L[i]}</span><p>${esc(c.text)}</p>
+     <span class="cf-seg" role="group" aria-label="Your view on candidate ${L[i]}">${[[2,"Agree"],[0,"Unsure"],[-2,"Disagree"]].map(([val,l])=>`<button data-k="${k}" data-v="${val}" aria-pressed="${v===val}">${l}</button>`).join("")}</span></div>`}).join("")}
+   ${missing&&w?`<p class="cf-small cf-soft" style="margin:0">${missing} candidate${missing>1?"s have":" has"} no public statement on this.</p>`:""}
+   <div class="nav"><button class="cf-btn" id="back">Back</button><button class="cf-btn cf-btn--main" id="next" ${w===undefined?"disabled":""}>${S.step===issues.length-1?"See my result":"Next issue"}</button></div>`;
+  M.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{S.weights[iss.id]=+b.dataset.w;render()});
+  M.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.votes[b.dataset.k]=+b.dataset.v;render()});
+  document.getElementById("back").onclick=()=>{S.step--;render()};
+  document.getElementById("next").onclick=()=>{S.step++;render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+}
+function score(st){
+  const r=Object.fromEntries(C.map(c=>[c.slug,{got:0,max:0,n:0}]));
+  B.cards.forEach((c,k)=>{const w=st.weights[c.issue]??1;const v=st.votes[k];if(!w||v===undefined)return;
+    const x=r[c.cand];x.got+=w*(v+2);x.max+=w*4;x.n++});
+  return C.map(c=>({c,...r[c.slug],pct:r[c.slug].max?Math.round(r[c.slug].got/r[c.slug].max*100):null}))
+          .sort((a,b)=>(b.pct??-1)-(a.pct??-1));
+}
+function resultRows(rs){return `<ul class="cf-rows cf-rows--solid res">${rs.map(r=>`<li><span class="bx bx--s">${r.c.ballot}</span>${av(r.c,true)}
+   <div class="cf-grow"><b>${esc(r.c.name)}</b><span class="cf-meta">Based on ${r.n} statement${r.n===1?"":"s"}</span><div class="cf-meter"><i style="width:${r.pct??0}%"></i></div></div>
+   <span class="pct">${r.pct===null?"n/a":r.pct+"%"}</span></li>`).join("")}</ul>`}
+function results(){
+  phases(1);
+  store.set("coffs-last",S);
+  const rs=score(S), top=rs[0];
+  document.querySelectorAll("[data-box]").forEach(b=>b.classList.toggle("top",!!top&&top.pct!==null&&b.dataset.box===top.c.slug));
+  const words={"2":"Agree","0":"Unsure","-2":"Disagree"};
+  M.innerHTML = `<div><span class="cf-label">Your result</span><h3 class="cf-h2" style="margin-top:var(--cf-s1)">${top&&top.pct!==null?`Closest to ${esc(top.c.name)}`:"Not enough answers yet"}</h3>
+     <p class="cf-small cf-soft" style="margin:var(--cf-s1) 0 0">How much you agreed with each candidate's statements, weighted by how much each issue matters to you. 50% is neutral.</p></div>
+   ${resultRows(rs)}
+   <details class="more"><summary>Who said what</summary><ul class="cf-rows cf-rows--solid" style="margin-top:var(--cf-s2)">${B.cards.map((c,k)=>({c,k})).filter(({c,k})=>S.votes[k]!==undefined&&(S.weights[c.issue]??1)).map(({c,k})=>
+     `<li>${av(byId[c.cand],true)}<div class="cf-grow"><b>${esc(byId[c.cand].name)}</b> <span class="cf-tag">${words[S.votes[k]]}</span><span class="cf-meta">${esc(c.text)} ${src(c.url||(byId[c.cand].issues[c.issue]?.urls||[])[0],"source")}</span></div></li>`).join("")}</ul></details>
+   <div class="nav"><button class="cf-btn" id="redo">Change answers</button><button class="cf-btn cf-btn--main" id="again">Start again</button></div>`;
+  document.getElementById("redo").onclick=()=>{S.step=0;render()};
+  document.getElementById("again").onclick=()=>{store.set("coffs-last",null);fresh();render();M.scrollIntoView({behavior:"smooth",block:"start"})};
+}
+start();
+</script>
+</body></html>

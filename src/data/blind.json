@@ -1,0 +1,206 @@
+{
+ "note": "Neutral rewrites of each candidate's 2026 public statements, with names, pronouns and 2024-only positions removed. Source links come from the candidate JSON issue urls (or the listed url).",
+ "issues": [
+  {
+   "id": "P",
+   "title": "Overall priorities",
+   "prompt": "What should a councillor focus on?"
+  },
+  {
+   "id": "1",
+   "title": "How council is run",
+   "prompt": "Governance, transparency and how decisions get made."
+  },
+  {
+   "id": "2",
+   "title": "Jetty Foreshores",
+   "prompt": "The proposed Jetty Foreshores development."
+  },
+  {
+   "id": "3",
+   "title": "City centre after the bypass",
+   "prompt": "Reviving the CBD now the highway goes around town."
+  },
+  {
+   "id": "4",
+   "title": "Housing",
+   "prompt": "Affordability, homelessness and where new housing goes."
+  },
+  {
+   "id": "5",
+   "title": "Roads and infrastructure",
+   "prompt": "Roads, paths, water and community facilities."
+  },
+  {
+   "id": "6",
+   "title": "Rates, finances and parking",
+   "prompt": "How council spends, charges and budgets."
+  }
+ ],
+ "cards": [
+  {
+   "issue": "P",
+   "cand": "rose",
+   "text": "Plan ahead for growth, manage community funds responsibly, back local businesses, and have councillors who listen and report back.",
+   "url": "https://sarahroseforcouncil.com.au/"
+  },
+  {
+   "issue": "P",
+   "cand": "johnston",
+   "text": "Common sense, fewer hurdles and less red tape, so it is easier for locals to build a business, a home and a future.",
+   "url": "https://samjohnston.com.au/"
+  },
+  {
+   "issue": "P",
+   "cand": "fox",
+   "text": "Back to basics: focus on core council services, sound financial management, support for small business without unnecessary costs, and encouraging tourism.",
+   "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02xZMbmu2RhzHyHccKd8A6xxCgZ2Lxeg9uyAUKc4rYEHQWuQnombrCSrXzkqXyYpTsl&id=61563884439258"
+  },
+  {
+   "issue": "P",
+   "cand": "towells",
+   "text": "More affordable housing, protecting the environment, more support for people experiencing hardship, and opposing the proposed Jetty Foreshores development.",
+   "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Rj9UHCHBFv44NbvkUiumWxWLACCR8C4Zo4rqpXPWTvZozeBiavtB3P8hd47XmQBql&id=61596209018188"
+  },
+  {
+   "issue": "P",
+   "cand": "obrien",
+   "text": "Independent scrutiny of major council decisions, open debate and financial accountability, with attention on small business and the city centre.",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"
+  },
+  {
+   "issue": "1",
+   "cand": "rose",
+   "text": "Council should listen, explain its decisions and follow through. Give residents regular public updates on issues raised, action taken and what is still outstanding.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "1",
+   "cand": "johnston",
+   "text": "Work alongside the existing eight councillors, starting by meeting them to understand where Council stands. Open decisions, straight answers, and owning the outcome.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "1",
+   "cand": "fox",
+   "text": "Responsive governance, professional judgment, transparency and accountability, and working together."
+  },
+  {
+   "issue": "1",
+   "cand": "towells",
+   "text": "Make residents feel heard and represented: be contactable by phone, text, social media or in person, and report back on any action taken.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "1",
+   "cand": "obrien",
+   "text": "Never join a voting bloc; decide each issue on its merits with independent scrutiny and financial accountability. Introduce wards, and fill vacancies by countback instead of costly by-elections.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "2",
+   "cand": "rose",
+   "text": "Support revitalising the Jetty Foreshore with the NSW Government, while protecting public access, open space, Gumbaynggirr heritage, views and local character, with clear information on traffic, parking and costs.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "2",
+   "cand": "johnston",
+   "text": "Something needs to happen at the Jetty. Work with the state government and listen to the community. No firm position on the proposed development.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "2",
+   "cand": "fox",
+   "text": "Hold renewed community consultation on the Jetty Foreshores development. (Summary of a post; exact wording not retrieved.)"
+  },
+  {
+   "issue": "2",
+   "cand": "towells",
+   "text": "Oppose the proposed development and protect the foreshore for public use. Development only if it stays in public hands.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "2",
+   "cand": "obrien",
+   "text": "Oppose the development. If it goes ahead, the developer should carry the financial and infrastructure risk, and the $8.2 million foreshore funding should go to reducing Council debt.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "3",
+   "cand": "obrien",
+   "text": "The bypass is a once-in-a-generation chance to revitalise the city centre, using the Northern Rivers Rail Trail as a model. Make doing business downtown cheaper and easier, add inner-city housing to bring life after hours, and no paid parking in the centre."
+  },
+  {
+   "issue": "4",
+   "cand": "johnston",
+   "text": "Homelessness is a growing local problem. Press the state government to fund organisations that help people get back on their feet, make housing affordable for young families, and cut red tape so locals can build a home.",
+   "url": null
+  },
+  {
+   "issue": "4",
+   "cand": "fox",
+   "text": "Housing affordability is a priority. (Listed in an advertisement; no further detail given.)"
+  },
+  {
+   "issue": "4",
+   "cand": "towells",
+   "text": "Advocating for more affordable housing is a top priority."
+  },
+  {
+   "issue": "4",
+   "cand": "obrien",
+   "text": "Seriously consider dedicated housing for essential workers such as nurses, teachers, police and firefighters, and allow more inner-city residential development."
+  },
+  {
+   "issue": "5",
+   "cand": "rose",
+   "text": "Well-maintained roads, parks, sporting grounds and public spaces. First priority: clearer information on how rural road repairs are prioritised and scheduled.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "5",
+   "cand": "johnston",
+   "text": "Road safety upgrades, speed limit review and road condition review on the Karangi to Coramba Road; footpaths and roads as priorities; upgrade a run-down local skate park."
+  },
+  {
+   "issue": "5",
+   "cand": "towells",
+   "text": "Outlying communities such as Emerald Beach feel forgotten; make sure their residents are heard."
+  },
+  {
+   "issue": "5",
+   "cand": "obrien",
+   "text": "Fix local traffic and pedestrian safety problems such as Francis Street, and question the cost of the regional boating facility."
+  },
+  {
+   "issue": "6",
+   "cand": "rose",
+   "text": "Publish full business cases for major spending in plain language, covering ongoing costs, funding, risks and benefits, and make councillors' votes public.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "6",
+   "cand": "johnston",
+   "text": "Give the community a real say on Council's delivery program before spending is locked in, keep projects on budget, and spend every ratepayer dollar wisely.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "6",
+   "cand": "fox",
+   "text": "Bring accounting and financial management experience to budgeting, priority-setting and service delivery; get council finances right."
+  },
+  {
+   "issue": "6",
+   "cand": "towells",
+   "text": "Residents should know about all major spending; look for ways to make it more transparent.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  },
+  {
+   "issue": "6",
+   "cand": "obrien",
+   "text": "Show residents the cost, funding, alternatives and who carries the risk before major projects are approved. No paid parking in the centre, and rate cuts where responsible.",
+   "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
+  }
+ ]
+}
