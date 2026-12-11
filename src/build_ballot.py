@@ -14,7 +14,7 @@ for c in data["cands"]:
     c.pop("flagged", None); c.pop("excluded", None)
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 css = (R / "campfire/campfire.css").read_text(encoding="utf-8")
-html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace("<!--AUTH-->", (f'<p class="foot"><b>{AUTHORISATION}</b></p>' if AUTHORISATION else ""))
+html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace("<!--AUTH-->", (f'<p class="foot">{AUTHORISATION}</p>' if AUTHORISATION else ""))
 out = R.parent / "index.html"
 out.write_text(html, encoding="utf-8")
 print("wrote", out, len(html))
