@@ -18,6 +18,7 @@ for c in data["cands"]:
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 css = (R / "campfire/campfire.css").read_text(encoding="utf-8")
 html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace('/*ENDPOINT*/""', json.dumps(CORRECTIONS_ENDPOINT)).replace("<!--AUTH-->", (f'<p class="foot">{AUTHORISATION}</p>' if AUTHORISATION else ""))
-out = R.parent / "index.html"
+out = R.parent / "dist" / "index.html"
+out.parent.mkdir(exist_ok=True)
 out.write_text(html, encoding="utf-8")
 print("wrote", out, len(html))

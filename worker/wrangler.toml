@@ -4,7 +4,11 @@ compatibility_date = "2026-12-01"
 
 [vars]
 GITHUB_REPO = "christopher-talke/coffs-harbour-council-by-election"
-ALLOWED_ORIGIN = "https://christopher-talke.github.io"
+ALLOWED_ORIGIN = "https://coffs-by-election-2026.pages.dev"
+
+[[kv_namespaces]]
+binding = "CONTACTS"
+id = "cbb330b58349423c8701e5fb0a63b087"
 
 # Secret (not in this file): GITHUB_TOKEN
 #   npx wrangler secret put GITHUB_TOKEN

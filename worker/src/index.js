@@ -1,8 +1,13 @@
 // Takes a correction from the guide's form and opens a GitHub issue.
-// Stores nothing. Does not log IP addresses or request bodies.
+// The submitter's email is NOT put in the issue. It is kept privately in the
+// CONTACTS KV namespace under a reference number, and deleted after 90 days.
+// Does not log IP addresses or request bodies.
 
 const REPO = "christopher-talke/coffs-harbour-council-by-election";
-const ORIGIN = "https://christopher-talke.github.io";
+const ORIGIN = "https://coffs-by-election-2026.pages.dev";
+
+const KEEP_SECONDS = 90 * 24 * 60 * 60;
+const EMAIL_RE = /^[^\s@<>()\[\],;:"]+@[^\s@<>()\[\],;:"]+\.[^\s@<>()\[\],;:"]{2,}$/;
 
 const TYPES = ["Correction", "Missing information", "Out of date", "Other"];
 const SECTIONS = [
@@ -33,12 +38,14 @@ export function validate(input) {
   const section = clean(input.section, 60);
   const message = clean(input.message, 2000);
   const source = clean(input.source, 500);
+  const email = clean(input.email, 254).toLowerCase();
   if (clean(input.website, 200)) return { spam: true };            // honeypot
   if (!TYPES.includes(type)) return { error: "Choose a type." };
   if (!SECTIONS.includes(section)) return { error: "Choose a section." };
   if (message.length < 10) return { error: "Please describe the problem in a sentence or two." };
   if (source && !/^https?:\/\/[^\s]+$/i.test(source)) return { error: "The source must be a web link starting with http." };
-  return { type, section, message, source };
+  if (!EMAIL_RE.test(email)) return { error: "Please enter a valid email address." };
+  return { type, section, message, source, email };
 }
 
 export function issueFor(v) {
@@ -48,6 +55,7 @@ export function issueFor(v) {
     `**Type:** ${v.type}`,
     `**Section:** ${v.section}`,
     `**Source:** ${v.source ? `<${v.source}>` : "none given"}`,
+    `**Reference:** ${v.ref} (submitter's email kept privately, not published)`,
     "",
     "**Message:**",
     fence,
@@ -68,12 +76,13 @@ export default {
     if (origin !== (env.ALLOWED_ORIGIN || ORIGIN)) return json({ ok: false, error: "Not allowed." }, 403, headers);
     if ((request.headers.get("Content-Type") || "").split(";")[0] !== "application/json") return json({ ok: false, error: "Bad request." }, 415, headers);
 
-    if (!env.GITHUB_TOKEN) return json({ ok: false, error: "Corrections are not set up yet." }, 503, headers);
+    if (!env.GITHUB_TOKEN || !env.CONTACTS) return json({ ok: false, error: "Corrections are not set up yet." }, 503, headers);
     let input;
     try { input = await request.json(); } catch { return json({ ok: false, error: "Bad request." }, 400, headers); }
     const v = validate(input || {});
     if (v.spam) return json({ ok: true }, 200, headers);                 // quietly drop bots
     if (v.error) return json({ ok: false, error: v.error }, 400, headers);
+    v.ref = crypto.randomUUID().slice(0, 8);
 
     const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO || REPO}/issues`, {
       method: "POST",
@@ -88,6 +97,9 @@ export default {
     });
     if (!res.ok) return json({ ok: false, error: "Could not send right now. Please try again later." }, 502, headers);
     const issue = await res.json();
+    await env.CONTACTS.put(`ref:${v.ref}`, JSON.stringify({
+      email: v.email, issue: issue.number, url: issue.html_url, received: new Date().toISOString(),
+    }), { expirationTtl: KEEP_SECONDS });
     return json({ ok: true, url: issue.html_url }, 200, headers);
   },
 };

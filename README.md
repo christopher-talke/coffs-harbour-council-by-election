@@ -1,5 +1,7 @@
 # Coffs Harbour council by-election 2026: candidate guide
 
+Live site: https://coffs-by-election-2026.pages.dev/ (the GitHub Pages address redirects there).
+
 A neutral, sourced guide to the five candidates in the City of Coffs Harbour council by-election (Saturday 12 December 2026), with a blind "find your match" quiz.
 
 - Every claim links to a public source: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, local media, and the Shire Bosses candidate questionnaire.
@@ -8,7 +10,7 @@ A neutral, sourced guide to the five candidates in the City of Coffs Harbour cou
 
 ## Build
 
-`index.html` is generated. Edit the data in `src/data/`, then:
+`dist/index.html` is generated and uploaded to Cloudflare Pages (project `coffs-by-election-2026`). The root `index.html` only redirects. Edit the data in `src/data/`, then:
 
 ```
 python src/build_ballot.py
