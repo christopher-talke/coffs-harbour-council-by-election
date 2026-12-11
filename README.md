@@ -15,3 +15,15 @@ python src/build_ballot.py
 ```
 
 Styling: Campfire design system (`src/campfire/campfire.css`), inlined at build time.
+
+## Corrections form (Cloudflare Worker)
+
+`worker/` is a small Cloudflare Worker that turns a correction submitted on the page into a GitHub issue on this repo. It stores nothing and does not log requests.
+
+```
+cd worker
+npx wrangler deploy
+npx wrangler secret put GITHUB_TOKEN   # fine-grained token: this repo only, Issues read and write
+```
+
+Then set `CORRECTIONS_ENDPOINT` in `src/build_ballot.py` to the Worker URL and rebuild. Until it is set, the page shows a GitHub link instead of the form.

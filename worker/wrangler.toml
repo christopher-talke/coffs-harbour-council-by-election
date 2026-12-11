@@ -1,0 +1,11 @@
+name = "coffs-corrections"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_REPO = "christopher-talke/coffs-harbour-council-by-election"
+ALLOWED_ORIGIN = "https://christopher-talke.github.io"
+
+# Secret (not in this file): GITHUB_TOKEN
+#   npx wrangler secret put GITHUB_TOKEN
+# Use a fine-grained token limited to this one repository with "Issues: Read and write" only.

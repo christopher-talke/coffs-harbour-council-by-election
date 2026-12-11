@@ -3,6 +3,9 @@ import json, pathlib
 R = pathlib.Path(__file__).parent
 
 # Required if published publicly during the election period: name and street address (no PO box).
+# Cloudflare Worker URL for the corrections form (see worker/). Empty = show the GitHub link instead.
+CORRECTIONS_ENDPOINT = ""
+
 AUTHORISATION = "Authorised by Christopher Talke Buscaino, 5 Broadwater Street, Sandy Beach NSW 2450."  # e.g. "Authorised by Jane Citizen, 1 Example St, Coffs Harbour NSW 2450."
 order = ["rose", "johnston", "fox", "towells", "obrien"]
 data = {
@@ -14,7 +17,7 @@ for c in data["cands"]:
     c.pop("flagged", None); c.pop("excluded", None)
 blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 css = (R / "campfire/campfire.css").read_text(encoding="utf-8")
-html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace("<!--AUTH-->", (f'<p class="foot">{AUTHORISATION}</p>' if AUTHORISATION else ""))
+html = (R / "template.html").read_text(encoding="utf-8").replace("/*CAMPFIRE*/", css).replace("/*DATA*/null", blob).replace('/*ENDPOINT*/""', json.dumps(CORRECTIONS_ENDPOINT)).replace("<!--AUTH-->", (f'<p class="foot">{AUTHORISATION}</p>' if AUTHORISATION else ""))
 out = R.parent / "index.html"
 out.write_text(html, encoding="utf-8")
 print("wrote", out, len(html))

@@ -511,6 +511,13 @@ q{quotes:"\201C" "\201D"}
 a.src{font-size:var(--cf-t-tiny);white-space:nowrap;margin-left:var(--cf-s1)}
 /* issues */
 .issues{display:grid;gap:var(--cf-s3)}
+.corr{display:grid;gap:var(--cf-s3);margin-top:var(--cf-s2)}
+.corr .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--cf-s3)}
+.corr textarea.cf-input{min-height:110px;padding:var(--cf-s2) var(--cf-s3);resize:vertical;font-size:var(--cf-t-small)}
+.corr select.cf-input{font-size:var(--cf-t-small)}
+.corr .hp{position:absolute;left:-9999px}
+.corr .nav{align-items:center}
+@media (max-width:600px){.corr .two{grid-template-columns:1fr}}
 .meth{padding-top:var(--cf-s1);padding-bottom:var(--cf-s1)}
 details.issue>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:var(--cf-s3)}
 details.issue>summary::-webkit-details-marker{display:none}
@@ -596,7 +603,8 @@ details.issue[open]>summary .cf-h3::before{content:"− "}
       <section class="pf"><h4 class="cf-label">Limitations</h4>
         <p>Candidates have said very different amounts in public, and some positions come only from short videos. "Could not find a public statement at this time" means none was found in the sources searched, not that a candidate has no view. Something said in person, in print or late in the campaign may have been missed. This page does not recommend how to vote.</p></section>
       <section class="pf"><h4 class="cf-label">Corrections and contact</h4>
-        <p>Spotted something wrong, missing or out of date? Please <a href="https://github.com/christopher-talke/coffs-harbour-council-by-election/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> with a link to the source, and it will be checked and fixed.</p></section>
+        <p>Spotted something wrong, missing or out of date? Let us know, with a link to the source if you have one, and it will be checked and fixed.</p>
+        <div id="corr"><p>Please <a href="https://github.com/christopher-talke/coffs-harbour-council-by-election/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a>.</p></div></section>
     </div>
   </section>
 
@@ -707,6 +715,35 @@ function bindTray(){
   });
 }
 paintMarks();
+
+/* corrections form: only shown when the Worker endpoint is set at build time */
+const ENDPOINT = "";
+if (ENDPOINT) {
+  const T=["Correction","Missing information","Out of date","Other"];
+  const SEC=["General",...C.map(c=>c.name),"Council governance","Jetty Foreshores","City centre after the bypass","Housing","Water, roads and infrastructure","Rates, finances and parking","Quiz","Methodology"];
+  const box=document.getElementById("corr");
+  box.innerHTML=`<form class="corr" id="corrForm" novalidate>
+    <div class="two"><label class="cf-field">Type<select class="cf-input" name="type">${T.map(t=>`<option>${esc(t)}</option>`).join("")}</select></label>
+      <label class="cf-field">About<select class="cf-input" name="section">${SEC.map(t=>`<option>${esc(t)}</option>`).join("")}</select></label></div>
+    <label class="cf-field">What's wrong or missing?<textarea class="cf-input" name="message" maxlength="2000" required></textarea></label>
+    <label class="cf-field">Source link <span class="cf-hint">Optional, but it helps</span><input class="cf-input" name="source" type="url" placeholder="https://"></label>
+    <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+    <p class="cf-small cf-soft" style="margin:0">What you send is posted publicly as an issue on GitHub. Don't include your name, contact details or anything personal.</p>
+    <div class="nav"><span class="cf-small" id="corrMsg" aria-live="polite"></span><button class="cf-btn cf-btn--sm" type="submit" id="corrBtn">Send correction</button></div></form>`;
+  const form=document.getElementById("corrForm"), msg=document.getElementById("corrMsg"), btn=document.getElementById("corrBtn");
+  form.onsubmit=async e=>{
+    e.preventDefault(); const data=Object.fromEntries(new FormData(form));
+    if((data.message||"").trim().length<10){ msg.textContent="Please describe the problem in a sentence or two."; return; }
+    btn.disabled=true; msg.textContent="Sending…";
+    try{
+      const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok&&j.ok){ form.reset(); msg.innerHTML=j.url?`Thanks, it's been logged. <a href="${esc(j.url)}" target="_blank" rel="noopener">View it on GitHub</a>.`:"Thanks, it's been logged."; }
+      else msg.textContent=j.error||"Could not send right now. Please try again later.";
+    }catch(err){ msg.textContent="Could not send right now. Please try again later."; }
+    btn.disabled=false;
+  };
+}
 
 /* 2. issues */
 const said = (c,id) => !/^no public statement/i.test(c.issues[id]?.text||"");
