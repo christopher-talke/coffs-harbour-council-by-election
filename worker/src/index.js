@@ -1,6 +1,9 @@
 // Takes a correction from the guide's form and opens a GitHub issue.
 // Stores nothing. Does not log IP addresses or request bodies.
 
+const REPO = "christopher-talke/coffs-harbour-council-by-election";
+const ORIGIN = "https://christopher-talke.github.io";
+
 const TYPES = ["Correction", "Missing information", "Out of date", "Other"];
 const SECTIONS = [
   "General", "Sarah Rose", "Sam Johnston", "Rodney Fox", "Kyal Towells", "John O'Brien",
@@ -9,9 +12,10 @@ const SECTIONS = [
 ];
 
 function cors(env, origin) {
-  const ok = origin === env.ALLOWED_ORIGIN;
+  const allowed = env.ALLOWED_ORIGIN || ORIGIN;
+  const ok = origin === allowed;
   return {
-    "Access-Control-Allow-Origin": ok ? origin : env.ALLOWED_ORIGIN,
+    "Access-Control-Allow-Origin": ok ? origin : allowed,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Vary": "Origin",
@@ -61,16 +65,17 @@ export default {
     const headers = cors(env, origin);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     if (request.method !== "POST") return json({ ok: false, error: "Not found." }, 404, headers);
-    if (origin !== env.ALLOWED_ORIGIN) return json({ ok: false, error: "Not allowed." }, 403, headers);
+    if (origin !== (env.ALLOWED_ORIGIN || ORIGIN)) return json({ ok: false, error: "Not allowed." }, 403, headers);
     if ((request.headers.get("Content-Type") || "").split(";")[0] !== "application/json") return json({ ok: false, error: "Bad request." }, 415, headers);
 
+    if (!env.GITHUB_TOKEN) return json({ ok: false, error: "Corrections are not set up yet." }, 503, headers);
     let input;
     try { input = await request.json(); } catch { return json({ ok: false, error: "Bad request." }, 400, headers); }
     const v = validate(input || {});
     if (v.spam) return json({ ok: true }, 200, headers);                 // quietly drop bots
     if (v.error) return json({ ok: false, error: v.error }, 400, headers);
 
-    const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO}/issues`, {
+    const res = await fetch(`https://api.github.com/repos/${env.GITHUB_REPO || REPO}/issues`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
