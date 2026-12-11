@@ -1,5 +1,5 @@
 {
- "note": "Neutral rewrites of each candidate's 2026 public statements, with names, pronouns and 2024-only positions removed. Source links come from the candidate JSON issue urls (or the listed url).",
+ "note": "Neutral rewrites of each candidate's 2026 public statements, with names, pronouns and 2024-only positions removed. Source links come from the candidate JSON issue urls (or the listed url). Issues with a statement from only one candidate are left out. Every card has a source url.",
  "issues": [
   {
    "id": "P",
@@ -15,11 +15,6 @@
    "id": "2",
    "title": "Jetty Foreshores",
    "prompt": "The proposed Jetty Foreshores development."
-  },
-  {
-   "id": "3",
-   "title": "City centre after the bypass",
-   "prompt": "Reviving the CBD now the highway goes around town."
   },
   {
    "id": "4",
@@ -53,7 +48,7 @@
   {
    "issue": "P",
    "cand": "fox",
-   "text": "Back to basics: focus on core council services, sound financial management, support for small business without unnecessary costs, and encouraging tourism.",
+   "text": "Focus on core council services, sound financial management, support for small business without unnecessary costs, and encouraging tourism.",
    "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid02xZMbmu2RhzHyHccKd8A6xxCgZ2Lxeg9uyAUKc4rYEHQWuQnombrCSrXzkqXyYpTsl&id=61563884439258"
   },
   {
@@ -83,7 +78,8 @@
   {
    "issue": "1",
    "cand": "fox",
-   "text": "Responsive governance, professional judgment, transparency and accountability, and working together."
+   "text": "Responsive governance, professional judgment, transparency and accountability, and working together.",
+   "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid07DBEPturueMLMLf1TwekUYvpGC2bLHGHKgiRne4jcibFvw2KVDX7aRXGZhebfF7Vl&id=61563884439258"
   },
   {
    "issue": "1",
@@ -118,55 +114,56 @@
   {
    "issue": "2",
    "cand": "obrien",
-   "text": "Oppose the development. If it goes ahead, the developer should carry the financial and infrastructure risk, and the $8.2 million foreshore funding should go to reducing Council debt.",
+   "text": "Oppose the development. If it goes ahead, the developer should carry the financial and infrastructure risk, and the foreshore funding (stated by the candidate as $8.2 million, not independently verified) should go to reducing Council debt.",
    "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
-  },
-  {
-   "issue": "3",
-   "cand": "obrien",
-   "text": "The bypass is a once-in-a-generation chance to revitalise the city centre, using the Northern Rivers Rail Trail as a model. Make doing business downtown cheaper and easier, add inner-city housing to bring life after hours, and no paid parking in the centre."
   },
   {
    "issue": "4",
    "cand": "johnston",
    "text": "Homelessness is a growing local problem. Press the state government to fund organisations that help people get back on their feet, make housing affordable for young families, and cut red tape so locals can build a home.",
-   "url": null
+   "url": "https://www.facebook.com/reel/2328720201246906/"
   },
   {
    "issue": "4",
    "cand": "fox",
-   "text": "Housing affordability is a priority. (Listed in an advertisement; no further detail given.)"
+   "text": "Housing affordability is a priority. (Listed in an advertisement; no further detail given.)",
+   "url": "https://www.facebook.com/groups/2413918285538873/permalink/4359037397693609/"
   },
   {
    "issue": "4",
    "cand": "towells",
-   "text": "Advocating for more affordable housing is a top priority."
+   "text": "Advocating for more affordable housing is a top priority.",
+   "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0Rj9UHCHBFv44NbvkUiumWxWLACCR8C4Zo4rqpXPWTvZozeBiavtB3P8hd47XmQBql&id=61596209018188"
   },
   {
    "issue": "4",
    "cand": "obrien",
-   "text": "Seriously consider dedicated housing for essential workers such as nurses, teachers, police and firefighters, and allow more inner-city residential development."
+   "text": "Seriously consider dedicated housing for essential workers such as nurses, teachers, police and firefighters, and allow more inner-city residential development.",
+   "url": "https://coffscoast.newsofthearea.com.au/five-candidates-put-their-hands-up-for-coffs-council"
   },
   {
    "issue": "5",
    "cand": "rose",
-   "text": "Well-maintained roads, parks, sporting grounds and public spaces. First priority: clearer information on how rural road repairs are prioritised and scheduled.",
+   "text": "Well-maintained roads, parks, sporting grounds and public spaces. First priority: clearer information on how local road repairs are prioritised and scheduled.",
    "url": "https://shirebosses.substack.com/p/five-candidates-five-questions-four"
   },
   {
    "issue": "5",
    "cand": "johnston",
-   "text": "Road safety upgrades, speed limit review and road condition review on the Karangi to Coramba Road; footpaths and roads as priorities; upgrade a run-down local skate park."
+   "text": "Road safety upgrades, speed limit review and road condition review on the Karangi to Coramba Road; footpaths and roads as priorities; upgrade a run-down local skate park.",
+   "url": "https://www.facebook.com/reel/1035899232891090/"
   },
   {
    "issue": "5",
    "cand": "towells",
-   "text": "Outlying communities such as Emerald Beach feel forgotten; make sure their residents are heard."
+   "text": "Outlying communities feel forgotten; make sure their residents are heard.",
+   "url": "https://www.facebook.com/reel/1368705469669742/"
   },
   {
    "issue": "5",
    "cand": "obrien",
-   "text": "Fix local traffic and pedestrian safety problems such as Francis Street, and question the cost of the regional boating facility."
+   "text": "Fix local traffic and pedestrian safety problems such as Francis Street, and question the cost of the regional boating facility.",
+   "url": "https://www.facebook.com/reel/1475215987886834/"
   },
   {
    "issue": "6",
@@ -183,7 +180,8 @@
   {
    "issue": "6",
    "cand": "fox",
-   "text": "Bring accounting and financial management experience to budgeting, priority-setting and service delivery; get council finances right."
+   "text": "Bring financial management experience to budgeting, priority-setting and service delivery; get council finances right.",
+   "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid07DBEPturueMLMLf1TwekUYvpGC2bLHGHKgiRne4jcibFvw2KVDX7aRXGZhebfF7Vl&id=61563884439258"
   },
   {
    "issue": "6",

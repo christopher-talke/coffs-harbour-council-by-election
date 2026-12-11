@@ -47,7 +47,7 @@ details.pfd[open]>summary .x{display:inline}
 .prof{margin-top:var(--cf-s3);background:var(--cf-sunk);border:1px solid var(--cf-line-mid);border-radius:var(--cf-r);padding:var(--cf-s2) var(--cf-s4);display:grid}
 .pf{padding:var(--cf-s3) 0}
 .pf+.pf{border-top:1px solid var(--cf-line-mid)}
-.pf>h4{display:flex;align-items:center;gap:var(--cf-s2);margin:0 0 var(--cf-s1)}
+.pf>h3{display:flex;align-items:center;gap:var(--cf-s2);margin:0 0 var(--cf-s1)}
 .pf .cf-rows>li:first-child{padding-top:var(--cf-s1)}
 .pf .cf-table--plain td{padding-top:var(--cf-s1);padding-bottom:var(--cf-s1);border-bottom:1px solid var(--cf-line);font-size:var(--cf-t-small)}
 .pf .cf-table--plain td:first-child{width:40%}
@@ -105,6 +105,8 @@ dialog.about{max-width:min(560px,calc(100vw - 2*var(--cf-s4)));max-height:calc(1
 @media (max-width:600px){dialog.about{padding:var(--cf-s5)}}
 dialog.about::backdrop{background:rgba(0,0,0,.45)}
 dialog.about p{margin:var(--cf-s4) 0 0;line-height:1.6;font-size:var(--cf-t-small)}
+.about-foot{display:flex;justify-content:flex-end;margin-top:var(--cf-s5)}
+dialog.about .signoff{font-weight:650}
 .about-head{display:flex;justify-content:space-between;align-items:center;gap:var(--cf-s3)}
 .foot+.foot{margin-top:var(--cf-s1)}
 @media (max-width:600px){.tray-row .hint{flex-basis:100%}.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.tray .cf-chip{min-width:36px;min-height:32px}.tray{gap:6px}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.head{padding-top:var(--cf-s5)}}
@@ -153,32 +155,37 @@ dialog.about p{margin:var(--cf-s4) 0 0;line-height:1.6;font-size:var(--cf-t-smal
     <header><h2 class="cf-h2">Methodology</h2></header>
     <p>How the information on this page was gathered, checked and cut down.</p>
     <div class="cf-card meth">
-      <section class="pf"><h4 class="cf-label">1. Gathering public information</h4>
+      <section class="pf"><h3 class="cf-label">1. Gathering public information</h3>
         <p>Only publicly available sources were used: the NSW Electoral Commission's candidate information sheets and election notices, the City of Coffs Harbour's media releases, candidates' own websites and public campaign pages on Facebook and Instagram, local media (Coffs Coast News Of The Area, The Mid North Coaster) and the Shire Bosses candidate questionnaire. No private groups, private messages or locked accounts were accessed.</p>
         <p>Artificial intelligence research tools were used to search these public sources and collate what they found into notes by candidate and by issue. Every item in those notes carried a link back to where it came from.</p></section>
-      <section class="pf"><h4 class="cf-label">2. Sorting and summarising</h4>
-        <p>Each candidate's material was reviewed separately, with the help of artificial intelligence, and sorted into three groups: <b>published</b> (a candidate's own public words or actions, an official record, or a local media report, with a link), <b>flagged</b> (credible but not confirmed, such as a summary of a video with no exact wording, or a single unconfirmed source), and <b>excluded</b>. Only published items appear on this page.</p>
+      <section class="pf"><h3 class="cf-label">2. Sorting and summarising</h3>
+        <p>Each candidate's material was reviewed separately, with the help of artificial intelligence, and sorted into three groups: <b>published</b> (a candidate's own public words or actions, an official record, or a local media report, with a link), <b>flagged</b> (a claim that could not be confirmed, or a source that could not be opened and checked), and <b>excluded</b> (personal information, and comments or allegations made by other people). Only published items appear on this page.</p>
+        <p>Many candidates campaign mainly through short videos and social media posts. Summaries of what a candidate says in their own public campaign videos and posts are included, and each one links to the video or post it came from.</p>
         <p>Words in quotation marks were copied exactly from a candidate's own post, graphic or website, or from a news report. Everything else is a summary and is labelled as one.</p></section>
-      <section class="pf"><h4 class="cf-label">3. Removing irrelevant personal information</h4>
-        <p>Anything about a candidate's personal or private life was stripped out, even where it was public. Nothing was inferred from what candidates like, follow or share, or from who they interact with online. Comments and allegations made by other people about candidates were left out.</p></section>
-      <section class="pf"><h4 class="cf-label">4. Checking</h4>
+      <section class="pf"><h3 class="cf-label">3. Removing irrelevant personal information</h3>
+        <p>Anything about a candidate's personal or private life was stripped out, even where it was public. Nothing was inferred from what candidates like, follow or share, or from who they interact with online. Comments and allegations made by other people about candidates were left out.</p>
+        <p>The same rule applies to every candidate. Included: what is on their official candidate sheet, what they say about themselves in their own campaign, local reporting on this election, and their record at the 2024 council election. Left out for everyone: religious roles or beliefs, and any other role or detail a candidate has not presented as part of their campaign, even if it is listed somewhere public. Any source that could not be opened and checked was held back, whatever its date.</p></section>
+      <section class="pf"><h3 class="cf-label">4. Checking</h3>
         <p>Key facts were checked directly against the original sources, including the election dates and the Shire Bosses questionnaire. A separate artificial intelligence review then compared every sentence on this page against the research notes, looking for claims without a source, quotes that weren't exact, and any candidate being treated differently from the others. Problems it found were fixed or removed. Items that couldn't be checked were held back. The page was reviewed manually before publishing.</p></section>
-      <section class="pf"><h4 class="cf-label">5. Building the page</h4>
+      <section class="pf"><h3 class="cf-label">5. Building the page</h3>
         <p>Scripts turn the checked information into this page, so every candidate is shown in the same format, with the same issues, and with "Could not find a public statement at this time" wherever nothing was found. Candidates are shown in ballot paper order, and the circles beside their names are the same neutral outline for everyone so nothing reads as a party colour.</p></section>
-      <section class="pf"><h4 class="cf-label">6. The quiz</h4>
-        <p>The quiz uses the same published statements, rewritten without names, pronouns or 2024-only positions, and shuffled as candidates A to E. Your result is how much you agreed with each candidate's statements, weighted by how much you said each issue matters. 50% is neutral. It runs entirely in your browser.</p></section>
-      <section class="pf"><h4 class="cf-label">Limitations</h4>
+      <section class="pf"><h3 class="cf-label">6. The quiz</h3>
+        <p>The quiz uses the same published statements, rewritten without names, pronouns or 2024-only positions, and shuffled as candidates A to E. Issues where only one candidate made a statement are left out of the quiz, so no one is singled out on a question of their own.</p>
+        <p>How the score works: each answer counts as Agree 4, Unsure 2 or Disagree 0 points out of 4, multiplied by how much the issue matters to you (Somewhat 1, A lot 2, Skip 0). Every candidate also starts with two neutral "Unsure" answers at weight 1. Their score is the total points divided by the most points possible. Those two neutral answers pull a candidate who made only one or two statements towards 50%, so they can't come out on top from a single answer you agreed with. 50% is neutral. "Closest to" is only shown when the top candidate is based on at least two of your answers. It runs entirely in your browser.</p></section>
+      <section class="pf"><h3 class="cf-label">About the author and disclosures</h3>
+        <p>Who built this page, and their own political views. <button type="button" class="cf-btn cf-btn--sm" id="aboutOpen" aria-haspopup="dialog">About the author and disclosures</button></p></section>
+      <section class="pf"><h3 class="cf-label">Limitations</h3>
         <p>Candidates have said very different amounts in public, and some positions come only from short videos. "Could not find a public statement at this time" means none was found in the sources searched, not that a candidate has no view. Something said in person, in print or late in the campaign may have been missed. This page does not recommend how to vote.</p></section>
-      <section class="pf"><h4 class="cf-label">Corrections and contact</h4>
+      <section class="pf"><h3 class="cf-label">Corrections and contact</h3>
         <p>Spotted something wrong, missing or out of date? Let us know, with a link to the source if you have one, and it will be checked and fixed.</p>
         <div id="corr"><p>Please <a href="https://github.com/christopher-talke/coffs-harbour-council-by-election/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a>.</p></div></section>
     </div>
   </section>
 
-  <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. No analytics, tracking or cookies. Your quiz answers and practice ballot stay in this browser. GitHub, which hosts this page, keeps its own standard server logs. Corrections: <a href="https://github.com/christopher-talke/coffs-harbour-council-by-election/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a>.</p>
+  <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. No cookies, and your quiz answers and practice ballot stay in this browser. This page is hosted on Cloudflare Pages. Cloudflare keeps its own standard server and network logs, and currently adds its Web Analytics script, which counts page visits without cookies. Corrections sent with the form in Methodology go through a Cloudflare Worker and are posted publicly as issues on GitHub. You can also <a href="https://github.com/christopher-talke/coffs-harbour-council-by-election/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a> directly.</p>
   <!--AUTH-->
 <dialog id="about" class="cf-card about" aria-labelledby="aboutTitle">
-  <div class="about-head"><h2 class="cf-h3" id="aboutTitle">Hey, I'm Chris</h2><button class="cf-btn cf-btn--main cf-btn--sm" id="aboutClose">Exit</button></div>
+  <div class="about-head"><h2 class="cf-h3" id="aboutTitle">Hey, I'm Chris</h2><button class="cf-btn cf-btn--sm" id="aboutClose">Exit</button></div>
   <p>I&#39;m Christopher Talke Buscaino, and I put this together in my own time. I grew up here, went to school here, and I&#39;ve been a local for 25 years. I care about this place.</p>
   <p>I work in IT and have spent a lot of my career working for local businesses. I care about working for businesses that operate in the community and work for it. Where I can, I don&#39;t support big corporates like the big four banks or Woolies, and I try to shape my life around community-run everything. It&#39;s not always possible, but in my opinion it&#39;s the only way regional Australia stays sustainable.</p>
   <p>Nobody is paying me for this. I&#39;m not a member of any party, I&#39;m not working for any candidate or campaign, and I don&#39;t know any of the candidates personally.</p>
@@ -186,6 +193,8 @@ dialog.about p{margin:var(--cf-s4) 0 0;line-height:1.6;font-size:var(--cf-t-smal
   <p>That&#39;s why I built it this way. Every claim links to its source, every candidate gets the same format, the quiz hides the names, and you can check the data or send me a correction. If you think I&#39;ve been unfair to anyone, tell me.</p>
   <p>I care more about good information than sensationalism. If someone I lean towards does something wrong, I&#39;m not going to back it. People are people. We come together on values, and if nobody holds those values to account, what&#39;s the point? I care a lot about political freedom. I won&#39;t always agree with you, but right now being informed and fair matters more than anything.</p>
   <p>Do with that what you will. I built this selfishly, for me, but if it helps you make the most of your vote, then so be it.</p>
+  <p class="signoff">Cheers, Chris :)</p>
+  <div class="about-foot"><button class="cf-btn" id="aboutClose2">Exit</button></div>
 </dialog>
 
 </main>
@@ -204,13 +213,10 @@ const store = {get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JS
                set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 
-/* the ball: before 6pm on election day it's the viewer's move */
-(function(){
-  const close = new Date("2026-12-12T18:00:00+11:00"), now = new Date(), el = document.getElementById("ball");
-  if (now < close) {
-    const day = now.toDateString()===close.toDateString();
-    el.className="cf-ball"; el.textContent = day ? "Vote before 6pm today" : "Vote on Saturday 12 December";
-  } else { el.className="cf-ball cf-ball--them"; el.textContent="Polls closed · with the NSW Electoral Commission for counting"; }
+/* the ball: static text, no device clock */
+(function(){ const el=document.getElementById("ball");
+  el.className="cf-ball"; el.textContent="Vote before 6pm today";
+  el.insertAdjacentHTML("afterend",'<p class="cf-small cf-soft" style="margin:var(--cf-s2) 0 0">Polls are open 8am to 6pm on Saturday 12 December 2026. For live updates and results, see the <a href="https://elections.nsw.gov.au" target="_blank" rel="noopener">NSW Electoral Commission</a>.</p>');
 })();
 
 /* 1. ballot paper */
@@ -234,13 +240,13 @@ function profile(c){
   const summ=(c.statements||[]).filter(x=>!(x.kind==="verbatim"||x.kind==="media_quote")).map(x=>sent(x,"Summary of post or video"));
   const rec=[...(c.history||[]),...(c.endorsements_preferences||[])].map(x=>sent(x,"")).join(" ");
   const media=(c.scrutiny||[]).map(x=>esc(end(x.text))+(x.note?" "+esc(end(x.note)):"")+cite(x.url,title(x),"Media")).join(" ");
-  const sec=(h,body)=>body?`<section class="pf"><h4 class="cf-label">${h}</h4>${body}</section>`:"";
+  const sec=(h,body)=>body?`<section class="pf"><h3 class="cf-label">${h}</h3>${body}</section>`:"";
   const html=[
     sec("Who they are",`<p>${intro}</p>`+paras(bg,2)),
     sec("What they say",paras(quotes,2)+paras(summ,2)+`<p class="cf-small cf-soft">Words in quotation marks are exact. The rest summarises their posts, videos and interviews.</p>`),
     sec("Track record and endorsements",rec?`<p>${rec}</p>`:""),
     sec("Reported in the media",media?`<p>${media}</p>`:""),
-    `<section class="pf"><h4 class="cf-label">Sources <span class="cf-count">${refs.length}</span></h4><ol class="srcs">${refs.map((r,i)=>`<li id="s-${c.slug}-${i+1}"><a href="${esc(r.url)}" target="_blank" rel="noopener nofollow">${esc(r.title)}</a>${r.kind?` <span class="cf-soft">· ${esc(r.kind)}</span>`:""}</li>`).join("")}</ol></section>`
+    `<section class="pf"><h3 class="cf-label">Sources <span class="cf-count">${refs.length}</span></h3><ol class="srcs">${refs.map((r,i)=>`<li id="s-${c.slug}-${i+1}"><a href="${esc(r.url)}" target="_blank" rel="noopener nofollow">${esc(r.title)}</a>${r.kind?` <span class="cf-soft">· ${esc(r.kind)}</span>`:""}</li>`).join("")}</ol></section>`
   ];
   return `<div class="prof">${html.join("")}</div>`;
 }
@@ -288,8 +294,10 @@ function bindTray(){
         chip.onpointermove=null; chip.onpointerup=null;
         if(ghost){ ghost.remove(); if(over){ over.classList.remove("drop"); place(over.dataset.box,n);} }
         else { armed = armed===n?null:n; paintMarks(); }
+        chip._ptr=true;
       };
     };
+    chip.onclick=()=>{ if(chip._ptr){chip._ptr=false;return} const n=+chip.dataset.n; armed = armed===n?null:n; paintMarks(); document.querySelector(`#tray .cf-chip[data-n="${n}"]`)?.focus(); };
   });
 }
 paintMarks();
@@ -305,13 +313,15 @@ if (ENDPOINT) {
       <label class="cf-field">About<select class="cf-input" name="section">${SEC.map(t=>`<option>${esc(t)}</option>`).join("")}</select></label></div>
     <label class="cf-field">What's wrong or missing?<textarea class="cf-input" name="message" maxlength="2000" required></textarea></label>
     <label class="cf-field">Source link <span class="cf-hint">Optional, but it helps</span><input class="cf-input" name="source" type="url" placeholder="https://"></label>
+    <label class="cf-field">Your email <span class="cf-hint">Required, never published</span><input class="cf-input" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
     <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-    <p class="cf-small cf-soft" style="margin:0">What you send is posted publicly as an issue on GitHub. Don't include your name, contact details or anything personal.</p>
+    <p class="cf-small cf-soft" style="margin:0">Your email is kept privately for 90 days so a correction can be followed up, and is never posted. Everything else you send is posted publicly as an issue on GitHub, so don't put your name or contact details in the message.</p>
     <div class="nav"><span class="cf-small" id="corrMsg" aria-live="polite"></span><button class="cf-btn cf-btn--sm" type="submit" id="corrBtn">Send correction</button></div></form>`;
   const form=document.getElementById("corrForm"), msg=document.getElementById("corrMsg"), btn=document.getElementById("corrBtn");
   form.onsubmit=async e=>{
     e.preventDefault(); const data=Object.fromEntries(new FormData(form));
     if((data.message||"").trim().length<10){ msg.textContent="Please describe the problem in a sentence or two."; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((data.email||"").trim())){ msg.textContent="Please enter a valid email address."; return; }
     btn.disabled=true; msg.textContent="Sending…";
     try{
       const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
@@ -349,7 +359,7 @@ function closeFS(fromPop){ if(!fsOn())return; M.classList.remove("fs"); document
   if(!fromPop&&history.state&&history.state.fs) history.back();
   render(); M.scrollIntoView({block:"start",behavior:"instant"}); }
 window.addEventListener("popstate",()=>closeFS(true));
-const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--main cf-btn--sm" id="exitfs" aria-label="Exit quiz and return to the page">Exit</button></div>`:"";
+const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--sm" id="exitfs" aria-label="Exit quiz and return to the page">Exit</button></div>`:"";
 function wireExit(){ const b=document.getElementById("exitfs"); if(b) b.onclick=()=>closeFS(false); }
 function toTop(){ if(fsOn()){M.scrollTop=0;return;} const r=M.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.4) window.scrollTo({top:window.scrollY+r.top-12,behavior:"instant"}); }
 function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
@@ -370,7 +380,7 @@ function render(){
         <li><span class="cf-count">2</span><span class="cf-grow">Agree, unsure or disagree with each statement<span class="cf-meta">Candidates are shown as A to E, shuffled each time</span></span></li>
         <li><span class="cf-count">3</span><span class="cf-grow">See who you lined up with<span class="cf-meta">Names, sources and who said what are revealed at the end</span></span></li>
       </ul>
-      <div class="nav"><span class="cf-small cf-soft" style="align-self:center">7 questions · about 3 minutes</span><button class="cf-btn cf-btn--main" id="begin">Start the questions</button></div>`;
+      <div class="nav"><span class="cf-small cf-soft" style="align-self:center">${issues.length} questions · about 3 minutes</span><button class="cf-btn cf-btn--main" id="begin">Start the questions</button></div>`;
     document.getElementById("begin").onclick=()=>{S.step=0;openFS();render();toTop()};
     return;
   }
@@ -400,7 +410,8 @@ function score(st){
   const r=Object.fromEntries(C.map(c=>[c.slug,{got:0,max:0,n:0}]));
   B.cards.forEach((c,k)=>{const w=st.weights[c.issue]??1;const v=st.votes[k];if(!w||v===undefined)return;
     const x=r[c.cand];x.got+=w*(v+2);x.max+=w*4;x.n++});
-  return C.map(c=>({c,...r[c.slug],pct:r[c.slug].max?Math.round(r[c.slug].got/r[c.slug].max*100):null}))
+  const PG=4, PM=8; /* two neutral "Unsure" answers at weight 1 */
+  return C.map(c=>({c,...r[c.slug],pct:r[c.slug].n?Math.round((r[c.slug].got+PG)/(r[c.slug].max+PM)*100):null}))
           .sort((a,b)=>(b.pct??-1)-(a.pct??-1));
 }
 function resultRows(rs){return `<ul class="cf-rows cf-rows--solid res">${rs.map(r=>`<li>${av(r.c,true)}
@@ -411,11 +422,12 @@ function results(){
   store.set("coffs-last",S);
   const rs=score(S), top=rs[0];
   const words={"2":"Agree","0":"Unsure","-2":"Disagree"};
-  M.innerHTML = fsbar()+`<div><span class="cf-label">Your result</span><h3 class="cf-h2" style="margin-top:var(--cf-s1)">${top&&top.pct!==null?`Closest to ${esc(top.c.name)}`:"Not enough answers yet"}</h3>
-     <p class="cf-small cf-soft" style="margin:var(--cf-s1) 0 0">How much you agreed with each candidate's statements, weighted by how much each issue matters to you. 50% is neutral.</p></div>
+  M.innerHTML = fsbar()+`<div><span class="cf-label">Your result</span><h3 class="cf-h2" style="margin-top:var(--cf-s1)">${top&&top.pct!==null&&top.n>=2?`Closest to ${esc(top.c.name)}`:"Not enough answers yet"}</h3>
+     <p class="cf-small cf-soft" style="margin:var(--cf-s1) 0 0">How much you agreed with each candidate's statements, weighted by how much each issue matters to you. Every candidate starts with two neutral answers, so a score based on only one or two statements stays close to 50%. 50% is neutral. See Methodology for the exact maths.</p></div>
    ${resultRows(rs)}
    <details class="more"><summary>Who said what</summary><ul class="cf-rows cf-rows--solid" style="margin-top:var(--cf-s2)">${B.cards.map((c,k)=>({c,k})).filter(({c,k})=>S.votes[k]!==undefined&&(S.weights[c.issue]??1)).map(({c,k})=>
-     `<li>${av(byId[c.cand],true)}<div class="cf-grow"><b>${esc(byId[c.cand].name)}</b> <span class="cf-tag">${words[S.votes[k]]}</span><span class="cf-meta">${esc(c.text)} ${src(c.url||(byId[c.cand].issues[c.issue]?.urls||[])[0],"source")}</span></div></li>`).join("")}</ul></details>
+     {const u=c.url||(byId[c.cand].issues[c.issue]?.urls||[])[0]||"";const soc=/facebook\.com|instagram\.com|youtube\.com|youtu\.be|tiktok\.com/.test(u);
+     return `<li>${av(byId[c.cand],true)}<div class="cf-grow"><b>${esc(byId[c.cand].name)}</b> <span class="cf-tag">${words[S.votes[k]]}</span>${soc?' <span class="cf-tag cf-tag--line" title="Summarised from a campaign video or social media post, not written policy">From a video or post</span>':""}<span class="cf-meta">${esc(c.text)} ${src(u,"source")}</span></div></li>`}).join("")}</ul></details>
    <div class="nav"><button class="cf-btn" id="redo">Change answers</button><button class="cf-btn cf-btn--main" id="again">Start again</button></div>`;
   wireExit();
   document.getElementById("redo").onclick=()=>{S.step=0;openFS();render();toTop()};
@@ -425,6 +437,8 @@ function results(){
 (()=>{const d=document.getElementById("about"),w=document.querySelector(".foot .who");if(!d||!w)return;
  w.onclick=()=>{try{d.showModal()}catch(e){d.setAttribute("open","")}};
  document.getElementById("aboutClose").onclick=()=>d.close();
+ const ao=document.getElementById("aboutOpen"); if(ao) ao.onclick=()=>{try{d.showModal()}catch(e){d.setAttribute("open","")}};
+ document.getElementById("aboutClose2").onclick=()=>d.close();
  d.addEventListener("click",e=>{if(e.target===d)d.close()});})();
 start();
 </script>
