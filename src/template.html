@@ -99,8 +99,8 @@ html.fs-lock,html.fs-lock body{overflow:hidden;height:100%}
 .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--cf-s4)}
 .note{margin-top:var(--cf-s4)}
 .foot{margin-top:var(--cf-s6);color:var(--cf-soft);font-size:var(--cf-t-tiny);text-align:left}
-.foot .who{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px;color:inherit}
-.foot .who:focus-visible{outline:2px solid var(--cf-ink);outline-offset:2px}
+.foot .who,.pf .who{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px;color:inherit}
+.foot .who:focus-visible,.pf .who:focus-visible{outline:2px solid var(--cf-ink);outline-offset:2px}
 dialog.about{max-width:min(560px,calc(100vw - 2*var(--cf-s4)));max-height:calc(100dvh - 2*var(--cf-s5));overflow:auto;padding:var(--cf-s5) var(--cf-s6);background:var(--cf-paper);color:var(--cf-ink)}
 @media (max-width:600px){dialog.about{padding:var(--cf-s5)}}
 dialog.about::backdrop{background:rgba(0,0,0,.45)}
@@ -173,7 +173,7 @@ dialog.about .signoff{font-weight:650}
         <p>The quiz uses the same published statements, rewritten without names, pronouns or 2024-only positions, and shuffled as candidates A to E. Issues where only one candidate made a statement are left out of the quiz, so no one is singled out on a question of their own.</p>
         <p>How the score works: each answer counts as Agree 4, Unsure 2 or Disagree 0 points out of 4, multiplied by how much the issue matters to you (Somewhat 1, A lot 2, Skip 0). Every candidate also starts with two neutral "Unsure" answers at weight 1. Their score is the total points divided by the most points possible. Those two neutral answers pull a candidate who made only one or two statements towards 50%, so they can't come out on top from a single answer you agreed with. 50% is neutral. "Closest to" is only shown when the top candidate is based on at least two of your answers. It runs entirely in your browser.</p></section>
       <section class="pf"><h3 class="cf-label">About the author and disclosures</h3>
-        <p>Who built this page, and their own political views. <button type="button" class="cf-btn cf-btn--sm" id="aboutOpen" aria-haspopup="dialog">About the author and disclosures</button></p></section>
+        <p>Who built this page, and their own political views. <button type="button" class="who" id="aboutOpen" aria-haspopup="dialog">About the author and disclosures</button></p></section>
       <section class="pf"><h3 class="cf-label">Limitations</h3>
         <p>Candidates have said very different amounts in public, and some positions come only from short videos. "Could not find a public statement at this time" means none was found in the sources searched, not that a candidate has no view. Something said in person, in print or late in the campaign may have been missed. This page does not recommend how to vote.</p></section>
       <section class="pf"><h3 class="cf-label">Corrections and contact</h3>
