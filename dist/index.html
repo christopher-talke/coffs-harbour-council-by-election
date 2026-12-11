@@ -549,9 +549,10 @@ html.fs-lock,html.fs-lock body{overflow:hidden;height:100%}
 .foot{margin-top:var(--cf-s6);color:var(--cf-soft);font-size:var(--cf-t-tiny);text-align:left}
 .foot .who{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:2px;color:inherit}
 .foot .who:focus-visible{outline:2px solid var(--cf-ink);outline-offset:2px}
-dialog.about{max-width:min(560px,calc(100vw - 2*var(--cf-s4)));max-height:calc(100dvh - 2*var(--cf-s5));overflow:auto;padding:var(--cf-s4) var(--cf-s5);background:var(--cf-paper);color:var(--cf-ink)}
+dialog.about{max-width:min(560px,calc(100vw - 2*var(--cf-s4)));max-height:calc(100dvh - 2*var(--cf-s5));overflow:auto;padding:var(--cf-s5) var(--cf-s6);background:var(--cf-paper);color:var(--cf-ink)}
+@media (max-width:600px){dialog.about{padding:var(--cf-s5)}}
 dialog.about::backdrop{background:rgba(0,0,0,.45)}
-dialog.about p{margin:var(--cf-s3) 0 0;font-size:var(--cf-t-small)}
+dialog.about p{margin:var(--cf-s4) 0 0;line-height:1.6;font-size:var(--cf-t-small)}
 .about-head{display:flex;justify-content:space-between;align-items:center;gap:var(--cf-s3)}
 .foot+.foot{margin-top:var(--cf-s1)}
 @media (max-width:600px){.tray-row .hint{flex-basis:100%}.tray-row{gap:var(--cf-s2);padding:var(--cf-s2) 0}.tray .cf-chip{min-width:36px;min-height:32px}.tray{gap:6px}.pfd .prof{margin-left:calc(-44px - var(--cf-s3));padding:var(--cf-s1) var(--cf-s3)}.pf .cf-table--plain td:first-child{width:45%}.cf-bar{gap:var(--cf-s3);padding:var(--cf-s2) var(--cf-s3)}.head{padding-top:var(--cf-s5)}}
@@ -625,10 +626,14 @@ dialog.about p{margin:var(--cf-s3) 0 0;font-size:var(--cf-t-small)}
   <p class="foot">Built from public sources: NSW Electoral Commission candidate sheets, candidates' own websites and campaign pages, and local media. Nothing is inferred from likes, follows or other people's comments. No analytics, tracking or cookies. Your quiz answers and practice ballot stay in this browser. GitHub, which hosts this page, keeps its own standard server logs. Corrections: <a href="https://github.com/christopher-talke/coffs-harbour-council-by-election/issues/new" target="_blank" rel="noopener">open an issue on GitHub</a>.</p>
   <p class="foot">Authorised by <button type="button" class="who" aria-haspopup="dialog">Christopher Talke Buscaino</button>, 5 Broadwater Street, Sandy Beach NSW 2450.</p>
 <dialog id="about" class="cf-card about" aria-labelledby="aboutTitle">
-  <div class="about-head"><h2 class="cf-h3" id="aboutTitle">Who made this</h2><button class="cf-btn cf-btn--sm" id="aboutClose"><span aria-hidden="true">✕</span>&nbsp;Close</button></div>
-  <p>Made by a local resident, Christopher Talke Buscaino, in my own time. I grew up here, went to school here and have lived in the area for 25 years, and I care about it. I'm not paid by, a member of, or working for any candidate, party or campaign, and I don't know any of the candidates personally.</p>
-  <p>I do have strong political views. I'm a Labor supporter (not a party member), and my views generally run against the Nationals and Liberals, who hold this area's state and federal seats. One candidate, Kyal Towells, is a declared Labor Party member. I have no connection to his campaign, and his profile is held to the same rules as everyone else's. That is why this page is built the way it is: every claim is linked to its source, every candidate gets the same format, the quiz hides names, and anyone can check the data or send a correction. If you think a candidate has been treated unfairly, please tell me.</p>
-  <p>I believe in information over sensationalism. If someone I lean towards politically does something wrong, I won't back it. People are people: we unite on values, and if those values aren't held to account, there is no point to any of it. I care deeply about political freedom. I won't always agree with views that oppose mine, but being informed and fair matters more to me than winning an argument.</p>
+  <div class="about-head"><h2 class="cf-h3" id="aboutTitle">Hey, I'm Chris</h2><button class="cf-btn cf-btn--main cf-btn--sm" id="aboutClose">Exit</button></div>
+  <p>I&#39;m Christopher Talke Buscaino, and I put this together in my own time. I grew up here, went to school here, and I&#39;ve been a local for 25 years. I care about this place.</p>
+  <p>I work in IT and have spent a lot of my career working for local businesses. I care about working for businesses that operate in the community and work for it. Where I can, I don&#39;t support big corporates like the big four banks or Woolies, and I try to shape my life around community-run everything. It&#39;s not always possible, but in my opinion it&#39;s the only way regional Australia stays sustainable.</p>
+  <p>Nobody is paying me for this. I&#39;m not a member of any party, I&#39;m not working for any candidate or campaign, and I don&#39;t know any of the candidates personally.</p>
+  <p>To be upfront, I&#39;ve got strong political views. I&#39;m a Labor supporter, and I&#39;ve never lined up with what the Nationals and Liberals have stood for in this area. One candidate, Kyal Towells, is a Labor Party member. I have nothing to do with his campaign, and his profile follows the same rules as everyone else&#39;s.</p>
+  <p>That&#39;s why I built it this way. Every claim links to its source, every candidate gets the same format, the quiz hides the names, and you can check the data or send me a correction. If you think I&#39;ve been unfair to anyone, tell me.</p>
+  <p>I care more about good information than sensationalism. If someone I lean towards does something wrong, I&#39;m not going to back it. People are people. We come together on values, and if nobody holds those values to account, what&#39;s the point? I care a lot about political freedom. I won&#39;t always agree with you, but right now being informed and fair matters more than anything.</p>
+  <p>Do with that what you will. I built this selfishly, for me, but if it helps you make the most of your vote, then so be it.</p>
 </dialog>
 
 </main>
@@ -792,7 +797,7 @@ function closeFS(fromPop){ if(!fsOn())return; M.classList.remove("fs"); document
   if(!fromPop&&history.state&&history.state.fs) history.back();
   render(); M.scrollIntoView({block:"start",behavior:"instant"}); }
 window.addEventListener("popstate",()=>closeFS(true));
-const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--sm" id="exitfs" aria-label="Exit quiz and return to the page"><span aria-hidden="true">✕</span>&nbsp;Exit quiz</button></div>`:"";
+const fsbar=()=>fsOn()?`<div class="fsbar"><span class="cf-label">Find your match</span><button class="cf-btn cf-btn--main cf-btn--sm" id="exitfs" aria-label="Exit quiz and return to the page">Exit</button></div>`:"";
 function wireExit(){ const b=document.getElementById("exitfs"); if(b) b.onclick=()=>closeFS(false); }
 function toTop(){ if(fsOn()){M.scrollTop=0;return;} const r=M.getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.4) window.scrollTo({top:window.scrollY+r.top-12,behavior:"instant"}); }
 function fresh(){ S={step:-1,weights:{},votes:{},order:Object.fromEntries(issues.map(i=>[i.id,shuffle(B.cards.map((c,k)=>k).filter(k=>B.cards[k].issue===i.id))]))}; }
